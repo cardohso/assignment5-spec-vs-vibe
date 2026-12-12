@@ -134,7 +134,7 @@ Detalhe da ronda 1 (desktop 1280×800 e 375×812):
 
 ## App 2 — Spec-Driven (Piloto: membro 2)
 
-**App:** Study Flashcards · **URL:** https://study-flashcards-spec.netlify.app
+**App:** Study Flashcards · **URL final:** https://flashcards-equipa9.netlify.app (o URL original, https://study-flashcards-spec.netlify.app, ficou com a versão sem a correção do selo)
 **Início:** 15:59 · **Fim:** 17:49 (site público) · **Pausas:** não declaradas (o piloto ainda tem de confirmar) → **110 min brutos** (94 min até ao último push, às 17:33)
 
 ### Resumo
@@ -194,7 +194,7 @@ Leitura: escrever os artefactos custou **~4 min de agente** (constitution → ta
 | 20 | 17:44 | deploy | "publica no Netlify" | Pede ao piloto para iniciar sessão | — | — |
 | 21 | 17:47 | deploy | "Sim, continua" | Netlify Drop da pasta `public` | — | — |
 | 22 | 17:48 | deploy | "Sim, continua" | Site público e verificado; selo a tapar o menu a 375px | — | DS4 |
-| DS5 | O URL do novo deploy (`flashcards-equipa9`) dá 404 na raiz: foi publicada a pasta `flashcards/` em vez de `flashcards/public/` | Todos (a app não abre no URL) | Teste final (ronda 2) | **Não.** É preciso voltar a publicar só `flashcards/public/` | Deploy (não é código) |
+| DS5 | O URL do novo deploy (`flashcards-equipa9`) dá 404 na raiz: foi publicada a pasta `flashcards/` em vez de `flashcards/public/` | Todos (a app não abre no URL) | Teste final (ronda 2) | **Sim, na ronda 3** (novo deploy só com `flashcards/public/`) | Deploy (não é código) |
 | (23) | 17:53 | deploy | Esconder o selo no Netlify | Só num plano pago; nada alterado | — | DS4 |
 
 O prompt 23 foi às 17:53, depois do fim (17:49). Conta-se como tentativa de corrigir DS4, mas não entra nos 22.
@@ -213,12 +213,15 @@ O prompt 23 foi às 17:53, depois do fim (17:49). Conta-se como tentativa de cor
 |---|---|---|---|
 | 1 | 22:40 | **6/7** (B1–B6 ✔, B7 ✘ a 375px) | DS4 (ainda presente) |
 | 2 | 23:05 | **6/7 no URL entregue** (7/7 em `/public/`) | DS5 |
+| 3 | 23:20 | **7/7** | — |
 
 **Ronda 2 (23:05):** o novo deploy foi feito num **site novo**, https://flashcards-equipa9.netlify.app, com a pasta `flashcards/` inteira em vez de `flashcards/public/`. Consequências:
 - a raiz do URL dá **404 "Page not found"**; a app só abre em https://flashcards-equipa9.netlify.app/public/;
 - o site publica também `specs/`, `tests/`, `package.json` e `playwright.config.js` (não há segredos; `.claude/` não é servido).
 
-Em `/public/`, a correção `bf92ac7` funciona: a 375px, Home, Study e History deixam de ficar tapados e o ecrã de estudo continua bem. O URL antigo (https://study-flashcards-spec.netlify.app) continua sem a correção.
+**Ronda 3 (23:20):** novo deploy com o conteúdo de `flashcards/public/` na raiz. A raiz responde 200 e `/public/`, `specs/` e `package.json` deixam de ser servidos. Com o `localStorage` limpo, em desktop: o cartão vira e volta, o Shuffle muda a primeira carta (4 diferentes em 5), o progresso vai de 1/8 a 8/8, o resumo bate com o marcado (4/4 e 0/8) e o Restart volta a 1/8. A 375px: sem scroll horizontal; nada fica tapado pelo selo na homepage, no ecrã de estudo nem no resumo. **7/7.**
+
+Na ronda 2, em `/public/`, a correção `bf92ac7` funciona: a 375px, Home, Study e History deixam de ficar tapados e o ecrã de estudo continua bem. O URL antigo (https://study-flashcards-spec.netlify.app) continua sem a correção.
 
 Detalhe da ronda 1 (desktop 1280×800 e 375×812):
 - **B1 ✔** 8 cartas com pergunta e resposta.
@@ -286,6 +289,8 @@ Detalhe da ronda 1 (desktop 1280×800 e 375×812):
 | Defeitos (durante) | 3 (todos de layout) | 4 (2 no protótipo, 1 num teste, 1 de alojamento) |
 | Defeitos (teste final, 1.ª ronda) | 1 (selo do Netlify) | 1 (selo do Netlify) |
 | Critérios OK à 2.ª ronda | 7/7 | 6/7 no URL entregue (404); 7/7 em `/public/` |
+| Critérios OK na ronda final | 7/7 (ronda 2) | 7/7 (ronda 3) |
+| Rondas de teste até 7/7 | 2 | 3 (a 2.ª falhou por erro de deploy, não de código) |
 | Critérios OK à 1.ª ronda | 6/7 | 6/7 |
 | Testes automáticos | 0 (só os testes manuais do agente no browser) | 78 |
 | Esforço / frustração (piloto) | 1 / 2 | 1 / 2 |
@@ -317,4 +322,4 @@ Detalhe da ronda 1 (desktop 1280×800 e 375×812):
 8. **Spec: o texto do guia para o `/speckit.plan` não foi usado** (pedido em linguagem natural); o plano escolheu a mesma stack.
 9. **Spec: plugins `superpowers` e `i-have-adhd` ativos**, com o brainstorming do `superpowers` a correr às 16:38, fora do fluxo do Spec Kit. *Por confirmar:* se a sessão Vibe tinha os mesmos plugins (a mesma máquina do membro 1 tem o `superpowers`). Se só um lado os tinha, é uma assimetria entre as condições.
 10. **Pausas da sessão Spec não confirmadas** pelo piloto; os 110 min são brutos.
-11. **Novo deploy dos Flashcards num site diferente** (`flashcards-equipa9` em vez de `study-flashcards-spec`), feito pelo membro 1 e com a pasta errada (ver DS5). O URL a entregar tem de ser decidido.
+11. **Novo deploy dos Flashcards num site diferente, por fim com a pasta certa (ronda 3)** (`flashcards-equipa9` em vez de `study-flashcards-spec`), feito pelo membro 1 e com a pasta errada (ver DS5). O URL a entregar tem de ser decidido.

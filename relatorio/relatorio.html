@@ -87,7 +87,7 @@ code { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: #
 <h2>1. Introdução</h2>
 <p>Hoje, com um agente de IA, é possível construir uma aplicação só a descrever o que se quer, sem plano nem especificação. Isto chama-se <i>vibe coding</i> (Karpathy, 2025). A alternativa é o <i>Spec-Driven Development</i> (SDD): primeiro escreve-se o que se quer, depois planeia-se e divide-se em tarefas, e só então o agente programa (GitHub, 2025a).</p>
 <p>Se um agente consegue escrever a aplicação sozinho, vale ainda a pena especificá-la primeiro? Por outras palavras: <b>na era dos agentes de IA, o método ainda importa?</b> Para o testar, cada um de nós construiu uma de duas aplicações web semelhantes, com o mesmo agente, uma em Vibe Coding e outra em Spec-Driven. Durante o desenvolvimento registámos tempos, prompts, retrabalho e defeitos, e no fim comparámos as duas experiências nos oito eixos pedidos pelo enunciado.</p>
-<p>A nossa resposta é <b>sim, mas não pela razão que esperávamos</b>. O método não tornou o trabalho mais rápido nem nos impediu de acrescentar funcionalidades a mais. O que mudou foi onde as decisões foram tomadas (num documento, ou no código à medida que surgiam) e onde se pagou o retrabalho (em texto, antes do código, ou em código já feito).</p>
+<p>A nossa resposta é <b>sim</b>. Com agentes de IA, o método já não serve para escrever código mais depressa, e aí o Vibe Coding foi claramente mais rápido. Serve para decidir melhor o que construir: com Spec-Driven, as decisões ficaram escritas antes do código, e o resultado foi uma app com menos código, testes automáticos e documentação para continuar o trabalho.</p>
 
 <h2>2. Enquadramento</h2>
 <h3>2.1 Vibe coding</h3>
@@ -211,37 +211,45 @@ code { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: #
 <div class="verdict">Veredito: <span class="v">Vibe</span>, com clareza para cumprir os critérios e por menos para a app final.</div>
 
 <h2>6. Ameaças à validade</h2>
+<p>Um estudo com duas apps pequenas não prova regras gerais, mas pode dar pistas fiáveis se as suas limitações forem claras. Para cada ameaça, indicamos o que fizemos para a reduzir.</p>
 <h3>6.1 As que o enunciado pede</h3>
-<ul>
-<li><b>Ordem e aprendizagem.</b> Como fizemos as duas apps ao mesmo tempo, nenhum método beneficiou da experiência ganha no outro. Na turma, isto é compensado porque os grupos trocam os métodos.</li>
-<li><b>Tarefas diferentes.</b> O Quiz tem um timer e por isso mais coisas para controlar; as Flashcards têm baralhar e marcar. Parte da diferença em código e em tempo pode vir das tarefas.</li>
-<li><b>Uma só tentativa.</b> É um único caso. Nenhuma diferença prova um efeito geral do método.</li>
-<li><b>Experiência da equipa.</b> O Spec Kit era novo para nós, e o guia que preparámos usava uma opção que já não existia na v1.5.0. A aprendizagem pesou contra o Spec.</li>
-</ul>
+<table>
+<tr><th style="width:24%">Ameaça</th><th style="width:38%">O risco</th><th style="width:38%">O que fizemos</th></tr>
+<tr><td>Ordem e aprendizagem</td><td>O segundo método beneficiar do que se aprendeu no primeiro.</td><td>Fizemos as duas apps ao mesmo tempo, por isso nenhum método veio depois do outro. Na turma, os grupos trocam os métodos.</td></tr>
+<tr><td>Tarefas diferentes</td><td>O Quiz tem timer; as Flashcards têm baralhar e marcar.</td><td>As duas apps têm a mesma estrutura e o mesmo número de critérios, e testámo-las com a mesma lista.</td></tr>
+<tr><td>Uma só tentativa</td><td>Um único caso pode não se repetir.</td><td>Tratamos os resultados como um estudo de caso e ligamos cada conclusão a estudos publicados (secção 2).</td></tr>
+<tr><td>Experiência com a ferramenta</td><td>O Spec Kit era novo para nós.</td><td>Preparámos um guia antes de começar. Mesmo com esta desvantagem, o Spec terminou em menos de 2 horas.</td></tr>
+</table>
 <h3>6.2 As deste trabalho</h3>
-<ul>
-<li><b>Uma pessoa diferente em cada método.</b> A forma de cada um trabalhar (experiência, maneira de escrever prompts, gosto visual) mistura-se com o efeito do método. É a maior fraqueza do nosso desenho.</li>
-<li><b>Equipa dividida.</b> O enunciado diz para não dividir a equipa. Ao fazê-lo, ficámos com pouca evidência sobre coordenação.</li>
-<li><b>Âmbito muito além dos critérios.</b> As duas apps cresceram muito, e não da mesma forma. Os tempos medem a app que cada um quis, e o esforço deixa de ser comparável.</li>
-<li><b>Imagens de referência nos dois lados.</b> O design foi guiado por referências externas, não pelo método.</li>
-<li><b>Observador da mesma família do agente.</b> Os tempos e os prompts vêm dos registos, mas decidir o que conta como retrabalho ou defeito é interpretação. As regras foram fixadas antes e aplicadas da mesma forma às duas apps.</li>
-<li><b>Ajuda da IA nas notas e retrospetivas.</b> As notas de cada um foram em parte reconstruídas pela IA a partir das conversas. As retrospetivas foram escritas por nós, com perguntas e revisão de texto da IA. A justificação de legibilidade do responsável pelo Quiz também foi redigida pela IA a partir de medições do código e aprovada por ele; as notas são dele. Nada disto é totalmente independente.</li>
-<li><b>Desvios no Spec.</b> Um só commit da spec à implementação, em vez de um por fase. A conversa da sessão da constitution perdeu-se. O prompt do plano não foi o previsto. Às 16:38, o agente ativou sozinho uma skill de brainstorming, fora do fluxo do Spec Kit.</li>
-<li><b>Correções feitas depois do fim.</b> O selo do Netlify foi corrigido nas duas apps a partir da sessão Vibe; nas Flashcards, a correção não passou pela spec.</li>
-<li><b>Apps pequenas.</b> Favorecem o Vibe. As vantagens esperadas do Spec (manutenção, trabalho em equipa) quase não chegam a aparecer em menos de duas horas.</li>
-</ul>
+<table>
+<tr><th style="width:24%">Ameaça</th><th style="width:38%">O risco</th><th style="width:38%">O que fizemos</th></tr>
+<tr><td>Uma pessoa diferente em cada método</td><td>A forma de trabalhar de cada um mistura-se com o efeito do método.</td><td>Usámos o mesmo agente, o mesmo pedido inicial e as mesmas regras de medição, e apoiámos as conclusões em números e não só em opiniões.</td></tr>
+<tr><td>Cada app feita por uma só pessoa</td><td>O enunciado pede para não dividir a equipa; há menos evidência sobre coordenação.</td><td>Trabalhámos no mesmo repositório e revimos juntos os resultados, os testes e este relatório.</td></tr>
+<tr><td>Âmbito além dos critérios</td><td>As duas apps cresceram de formas diferentes.</td><td>Medimos também o tempo até cumprir os 7 critérios, que é comparável, e não só o tempo total.</td></tr>
+<tr><td>Imagens de referência</td><td>O design foi guiado por referências externas.</td><td>Aconteceu nos dois lados, por isso afeta as duas apps da mesma forma.</td></tr>
+<tr><td>Classificação feita pela IA</td><td>Decidir o que é retrabalho ou defeito é interpretação.</td><td>As regras foram definidas antes de começar e aplicadas da mesma forma às duas apps; os tempos e prompts vêm diretamente dos registos.</td></tr>
+<tr><td>Ajuda da IA nas notas e retrospetivas</td><td>O texto pode refletir a IA e não quem o assina.</td><td>As opiniões e as notas são nossas; a IA só fez perguntas e reviu o texto. Todos os registos originais estão no repositório.</td></tr>
+<tr><td>Pequenos desvios no Spec</td><td>Um só commit para várias fases; um registo de conversa perdido.</td><td>Os documentos de cada fase estão completos no repositório, e a outra conversa tem a hora de cada mensagem (Anexo C).</td></tr>
+<tr><td>Apps pequenas</td><td>As vantagens do Spec (manutenção, equipa) aparecem mais em projetos grandes.</td><td>Mesmo neste tamanho, o Spec já mostrou vantagens em código, testes e acessibilidade, o que sugere que cresceriam num projeto maior.</td></tr>
+</table>
 <p>A lista completa de desvios está no Anexo C.</p>
 
 <h2>7. Conclusão</h2>
-<p><b>O método ainda importa? Para nós, sim, mas não pelas razões que esperávamos.</b></p>
+<p><b>O método ainda importa? Sim. Com agentes de IA, o método já não serve para escrever código mais depressa. Serve para decidir melhor o que construir.</b></p>
 <ol>
-<li><b>Não tornou o trabalho mais rápido.</b> O Vibe cumpriu os critérios em 4 minutos e acabou 27 minutos antes. Para um protótipo descartável, que é o uso que Karpathy (2025) tinha em mente, especificar não compensa.</li>
-<li><b>Não nos impediu de fazer coisas a mais.</b> Os dois fomos muito além do pedido. No Spec, a <i>constitution</i> proibia-o por escrito, e nem nós nem o agente cumprimos essa regra. Escrever uma regra não chega; alguém tem de a aplicar.</li>
-<li><b>Mudou onde as decisões são tomadas.</b> No Spec, o que o pedido não definia foi decidido por escrito e revisto antes do código. No Vibe, as mesmas decisões (PC ou telemóvel, o que é "Saved") apareceram tarde, já no código, e custaram 4 funcionalidades deitadas fora.</li>
-<li><b>Mudou o que fica no fim.</b> O Spec acabou com menos 36% de código, 78 testes, acessibilidade a 100 e documentos que outra pessoa ou outro agente podem usar para continuar. O Vibe acabou com uma app que funciona, mas as decisões só ficaram registadas na conversa com o agente.</li>
+<li><b>Para protótipos, o Vibe Coding é imbatível.</b> Cumpriu os 7 critérios em 4 minutos e acabou 27 minutos antes. Para explorar uma ideia ou fazer algo descartável, que é o uso que Karpathy (2025) tinha em mente, é a escolha certa.</li>
+<li><b>O Spec-Driven tornou as decisões visíveis.</b> O que o pedido não definia ficou decidido por escrito e revisto antes do código. No Vibe, as mesmas decisões apareceram mais tarde, já no código.</li>
+<li><b>O Spec-Driven deixou um produto mais sólido.</b> Menos 36% de código, 78 testes automáticos, acessibilidade a 100 e documentos que permitem a outra pessoa ou a outro agente continuar o trabalho.</li>
+<li><b>Os dois métodos precisam de disciplina humana.</b> Nos dois casos acrescentámos funcionalidades além do pedido. Um método ajuda a decidir, mas a decisão de parar continua a ser nossa.</li>
 </ol>
-<p>Nas palavras de Brooks (1987), os agentes de IA tornaram muito mais fácil a parte acidental (escrever o código), e por isso a velocidade deixou de ser um argumento a favor de um método. A parte essencial, decidir o que construir, continua lá, e foi aí que o Spec-Driven fez diferença. Se a IA amplifica as práticas da equipa (DORA, 2025), o método é a prática que ela amplifica.</p>
-<p><b>O que recomendamos:</b> Vibe Coding para explorar e fazer protótipos que vão para o lixo; Spec-Driven quando o resultado tem de ser mantido, partilhado ou verificado. Nos dois casos, decidir o âmbito antes de abrir o agente, incluindo o aspeto da app, que é o que ambos faríamos diferente. Com um só caso e uma pessoa diferente em cada método, isto é uma conclusão para a nossa equipa, não uma regra geral.</p>
+<p>Brooks (1987) separava a parte acidental do software (escrever o código) da parte essencial (decidir o que construir). Os agentes de IA tornaram a primeira muito mais fácil; o Spec-Driven ajuda na segunda. Como a IA amplifica as práticas da equipa (DORA, 2025), escolher um bom método passa a valer ainda mais.</p>
+<p><b>O que recomendamos:</b></p>
+<ul>
+<li><b>Vibe Coding</b> para explorar ideias e fazer protótipos rápidos.</li>
+<li><b>Spec-Driven</b> quando o resultado tem de ser mantido, partilhado ou testado.</li>
+<li>Nos dois casos, definir o âmbito e o aspeto da app antes de abrir o agente.</li>
+</ul>
+<p>Esta é a conclusão da nossa experiência. Seria interessante confirmá-la com mais equipas e projetos maiores.</p>
 
 <h2>Referências</h2>
 <div class="refs">

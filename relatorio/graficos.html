@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibe vs Spec — comparação</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-1: #ffffff;
+  --surface-2: #f6f6f4;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --grid: #e6e6e6;
+  --series-1: #257de0; /* Vibe */
+  --series-2: #f47230; /* Spec */
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-1: #191919; --surface-2: #222222;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #333333;
+    --series-1: #338ced; --series-2: #e76624;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-1: #191919; --surface-2: #222222;
+  --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #333333;
+  --series-1: #338ced; --series-2: #e76624;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root {
+  background: var(--surface-1); color: var(--text-primary);
+  font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  padding: 28px 32px 40px; min-height: 100vh;
+}
+h1 { font-size: 22px; margin: 0 0 4px; font-weight: 650; }
+.sub { color: var(--text-secondary); margin: 0 0 18px; }
+.legend { display: flex; gap: 18px; margin-bottom: 18px; color: var(--text-primary); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.card { background: var(--surface-2); border-radius: 10px; padding: 14px 14px 10px; }
+.card h2 { font-size: 13px; font-weight: 600; margin: 0 0 2px; }
+.card p { font-size: 12px; color: var(--text-secondary); margin: 0 0 8px; min-height: 2.8em; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+.val { font-size: 13px; font-weight: 600; fill: var(--text-primary); }
+.cat { font-size: 12px; fill: var(--text-secondary); }
+.bar { cursor: default; }
+.bar:hover, .bar:focus { opacity: .85; outline: none; }
+#tip {
+  position: fixed; pointer-events: none; background: var(--text-primary); color: var(--surface-1);
+  padding: 6px 8px; border-radius: 6px; font-size: 12px; opacity: 0; transition: opacity .1s; max-width: 240px;
+}
+.notes { margin-top: 18px; color: var(--text-secondary); font-size: 12px; }
+.notes li { margin: 2px 0; }
+details { margin-top: 18px; }
+summary { cursor: pointer; font-weight: 600; }
+table { border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+th, td { text-align: left; padding: 4px 14px 4px 0; border-bottom: 1px solid var(--grid); }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <h1>Vibe Coding vs Spec-Driven — equipa 9</h1>
+  <p class="sub">Flash Quiz (Vibe) e Study Flashcards (Spec), mesmo agente (Claude Code + Opus 5.5). Fonte: telemetria/telemetria.md e Lighthouse 12.</p>
+  <div class="legend" aria-hidden="true">
+    <span><i style="background:var(--series-1)"></i>Vibe (Quiz)</span>
+    <span><i style="background:var(--series-2)"></i>Spec (Flashcards)</span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <ul class="notes">
+    <li>Tempo total em relógio de parede, com pausas (Vibe: 4 min de pausa declarada; Spec: pausas por confirmar).</li>
+    <li>Linhas de código da app só (sem testes nem documentos). A Spec tem também 637 linhas de testes e 779 de artefactos de especificação.</li>
+    <li>Lighthouse mobile: mediana de 3 execuções. Uma execução do Quiz deu 62 (bloqueio pontual de 1,1 s); as outras deram 90 e 92.</li>
+    <li>Uma tentativa por método (n=1), pilotos diferentes e apps diferentes: ler como estudo de caso, não como medição geral.</li>
+  </ul>
+  <details>
+    <summary>Tabela de dados</summary>
+    <table id="tbl"><thead><tr><th>Métrica</th><th>Vibe</th><th>Spec</th></tr></thead><tbody></tbody></table>
+  </details>
+  <div id="tip" role="tooltip"></div>
+</div>
+<script>
+const th = new URLSearchParams(location.search).get("theme"); if (th) document.documentElement.dataset.theme = th;
+const M = [
+  { t: "Tempo total", u: "min", p: "Do primeiro prompt ao site publicado.", v: 76, s: 110 },
+  { t: "Até cumprir os 7 critérios", u: "min", p: "Primeira vez que todos os critérios passaram.", v: 4, s: 72 },
+  { t: "Prompts", u: "", p: "Mensagens do piloto ao agente até ao fim.", v: 36, s: 22 },
+  { t: "Episódios de retrabalho", u: "", p: "Algo feito pelo agente que foi refeito ou descartado.", v: 6, s: 4 },
+  { t: "Defeitos durante", u: "", p: "Detetados pelo piloto ou pelo agente antes do fim.", v: 3, s: 4 },
+  { t: "Linhas de código da app", u: "", p: "Sem testes nem documentos de spec.", v: 1994, s: 1273 },
+  { t: "Lighthouse mobile: Performance", u: "/100", p: "Mediana de 3 execuções.", v: 90, s: 100 },
+  { t: "Lighthouse mobile: Acessibilidade", u: "/100", p: "Quiz: contraste e botões sem nome.", v: 89, s: 100 },
+];
+const fmt = n => n.toLocaleString("pt-PT");
+const grid = document.getElementById("grid"), tip = document.getElementById("tip");
+const W = 220, H = 150, padTop = 22, base = 120, bw = 56, gap = 2;
+for (const m of M) {
+  const max = Math.max(m.v, m.s) * 1.0;
+  const card = document.createElement("div"); card.className = "card";
+  card.innerHTML = `<h2></h2><p></p>`;
+  card.querySelector("h2").textContent = m.t; card.querySelector("p").textContent = m.p;
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", `${m.t}: Vibe ${fmt(m.v)}${m.u}, Spec ${fmt(m.s)}${m.u}`);
+  const axis = document.createElementNS(ns, "line");
+  Object.entries({ x1: 20, x2: W - 20, y1: base, y2: base, stroke: "var(--grid)", "stroke-width": 1 }).forEach(([k, v]) => axis.setAttribute(k, v));
+  svg.appendChild(axis);
+  [["Vibe", m.v, "var(--series-1)"], ["Spec", m.s, "var(--series-2)"]].forEach(([name, val, col], i) => {
+    const h = Math.max(2, (val / max) * (base - padTop));
+    const x = W / 2 - bw - gap / 2 + i * (bw + gap);
+    const r = 4, y = base - h;
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("d", `M${x},${base} V${y + r} Q${x},${y} ${x + r},${y} H${x + bw - r} Q${x + bw},${y} ${x + bw},${y + r} V${base} Z`);
+    path.setAttribute("fill", col); path.setAttribute("class", "bar"); path.setAttribute("tabindex", "0");
+    const show = e => {
+      tip.textContent = `${name}: ${fmt(val)}${m.u ? " " + m.u : ""}`;
+      tip.style.opacity = 1;
+      const bx = e.clientX ?? path.getBoundingClientRect().left, by = e.clientY ?? path.getBoundingClientRect().top;
+      tip.style.left = (bx + 12) + "px"; tip.style.top = (by - 28) + "px";
+    };
+    path.addEventListener("mousemove", show); path.addEventListener("focus", show);
+    path.addEventListener("mouseleave", () => tip.style.opacity = 0); path.addEventListener("blur", () => tip.style.opacity = 0);
+    svg.appendChild(path);
+    const lv = document.createElementNS(ns, "text");
+    lv.setAttribute("x", x + bw / 2); lv.setAttribute("y", y - 6); lv.setAttribute("text-anchor", "middle"); lv.setAttribute("class", "val");
+    lv.textContent = fmt(val); svg.appendChild(lv);
+    const lc = document.createElementNS(ns, "text");
+    lc.setAttribute("x", x + bw / 2); lc.setAttribute("y", base + 16); lc.setAttribute("text-anchor", "middle"); lc.setAttribute("class", "cat");
+    lc.textContent = name; svg.appendChild(lc);
+  });
+  card.appendChild(svg); grid.appendChild(card);
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td></td><td class="n"></td><td class="n"></td>`;
+  tr.children[0].textContent = m.t + (m.u ? ` (${m.u})` : "");
+  tr.children[1].textContent = fmt(m.v); tr.children[2].textContent = fmt(m.s);
+  document.querySelector("#tbl tbody").appendChild(tr);
+}
+</script>
+</body>
+</html>

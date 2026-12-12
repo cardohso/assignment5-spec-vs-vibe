@@ -295,9 +295,25 @@ Detalhe da ronda 1 (desktop 1280×800 e 375×812):
 | Testes automáticos | 0 (só os testes manuais do agente no browser) | 78 |
 | Esforço / frustração (piloto) | 1 / 2 | 1 / 2 |
 | Linhas de código / nº de ficheiros | 1990 / 4 (maior: `style.css`, 890; `app.js`, 807) | 1269 / 4 (maior: `style.css`, 785; `app.js`, 302) + 636 de testes + 771 de artefactos |
-| Lighthouse (Perf / A11y / BP) | _por medir_ | _por medir_ |
+| Lighthouse mobile (Perf / A11y / BP / SEO) | 90* / 89 / 100 / 100 | 100 / 100 / 100 / 90 |
+| Lighthouse desktop (Perf / A11y / BP / SEO) | 96 / 96 / 100 / 100 | 100 / 100 / 100 / 90 |
+| Peso da página | 88 KiB | 85 KiB |
+| Funções em `app.js` (aprox.) | 38 em 808 linhas | 28 em 303 linhas |
 | Legibilidade (média das 2 notas) | _por medir_ | _por medir_ |
 | *(opc.)* Teste de manutenção: prompts / tempo / defeitos | | |
+
+\* Mediana de 3 execuções em mobile (62, 90, 92). A de 62 teve um bloqueio pontual de 1,1 s no thread principal, que não se repetiu.
+
+### Lighthouse (12/12, ~22:50; relatórios em `evidencias/lighthouse/`)
+- **Quiz:** a acessibilidade perde pontos por **contraste de cor insuficiente** e, em mobile, por **botões sem nome acessível** (ícones do menu e cartões). O LCP em mobile ronda os 3 s (as Flashcards ficam em 1,3 s).
+- **Flashcards:** 100 em tudo exceto SEO (90: falta a meta description). A acessibilidade a 100 coincide com os critérios de acessibilidade escritos na spec e testados pelos 78 testes.
+- Os dois sites pesam o mesmo (~85–88 KiB). A diferença está na qualidade, não no tamanho.
+
+### Código (contagem do observador)
+- **Quiz:** 1994 linhas em 4 ficheiros; o `app.js` tem 808 linhas (≈38 funções) e o `style.css` 891. O texto do utilizador entra no DOM por `textContent` (os 23 `innerHTML` são só modelos fixos), por isso não há risco de injeção.
+- **Flashcards:** 1273 linhas de app em 4 ficheiros (`app.js` com 303), mais 637 de testes e 779 de artefactos da spec. Em linhas de app, o Spec fez **36% menos código**, apesar de ter um âmbito parecido (homepage, histórico, revisão por grupo).
+
+Gráficos: `relatorio/graficos.html` (interativo, com tabela de dados) e `relatorio/graficos-light.png` / `graficos-dark.png` (para os slides).
 
 ## Ameaças à validade observadas
 - Efeito de ordem/aprendizagem: **mitigado** (as apps foram feitas em paralelo, por pilotos diferentes); no crossover da turma esse efeito é controlado entre equipas

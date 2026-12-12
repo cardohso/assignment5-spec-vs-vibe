@@ -64,7 +64,7 @@
     const q = order[index];
     answered = false;
 
-    el.progressLabel.textContent = `${index + 1} / ${order.length}`;
+    el.progressLabel.innerHTML = `Question ${index + 1}<small>/${order.length}</small>`;
     el.progressBar.setAttribute("aria-valuenow", index + 1);
     el.progressFill.style.width = `${(index / order.length) * 100}%`;
 
@@ -75,13 +75,12 @@
     el.next.hidden = true;
 
     el.options.innerHTML = "";
-    const letters = ["A", "B", "C", "D"];
     q.options.forEach((text, i) => {
       const btn = document.createElement("button");
       btn.className = "option";
       btn.type = "button";
       btn.dataset.index = i;
-      btn.innerHTML = `<span class="option-key">${letters[i]}</span><span class="option-text"></span>`;
+      btn.innerHTML = `<span class="option-text"></span><span class="option-icon" aria-hidden="true"></span>`;
       btn.querySelector(".option-text").textContent = text;
       btn.addEventListener("click", () => choose(i));
       el.options.appendChild(btn);
@@ -135,8 +134,9 @@
 
     [...el.options.children].forEach((btn, i) => {
       btn.disabled = true;
-      if (i === q.answer) btn.classList.add("correct");
-      else if (i === choice) btn.classList.add("wrong");
+      const icon = btn.querySelector(".option-icon");
+      if (i === q.answer) { btn.classList.add("correct"); icon.textContent = "✓"; }
+      else if (i === choice) { btn.classList.add("wrong"); icon.textContent = "✕"; }
       else btn.classList.add("dim");
     });
 
@@ -154,7 +154,7 @@
     el.feedback.hidden = false;
     el.progressFill.style.width = `${((index + 1) / order.length) * 100}%`;
 
-    el.next.textContent = index + 1 < order.length ? "Next question" : "See results";
+    el.next.textContent = index + 1 < order.length ? "Continue" : "See results";
     el.next.hidden = false;
     el.next.focus();
   }
@@ -208,6 +208,7 @@
   });
 
   $("start-seconds").textContent = SECONDS_PER_QUESTION;
+  $("start-secs").textContent = `${SECONDS_PER_QUESTION}s`;
   $("start-count").textContent = QUESTIONS.length;
   $("btn-start").addEventListener("click", start);
   $("btn-restart").addEventListener("click", start);

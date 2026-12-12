@@ -16,9 +16,9 @@
       <h1 id="title">Flash Quiz</h1>
       <p class="lead">Answer fast. Each question has a <strong><span id="start-seconds">15</span>-second</strong> timer — run out of time and it counts as wrong.</p>
       <ul class="meta">
-        <li><span id="start-count">8</span> questions</li>
-        <li>Multiple choice</li>
-        <li>Instant feedback</li>
+        <li><span id="start-count">8</span>questions</li>
+        <li><span id="start-secs">15s</span>per question</li>
+        <li><span>✓</span>instant feedback</li>
       </ul>
       <button id="btn-start" class="btn btn-primary">Start quiz</button>
     </section>
@@ -26,7 +26,7 @@
     <!-- Question screen -->
     <section id="screen-quiz" class="card screen">
       <header class="quiz-top">
-        <span id="progress-label" class="progress-label">1 / 8</span>
+        <span id="progress-label" class="progress-label">Question 1<small>/8</small></span>
         <div class="timer" role="timer" aria-label="Time remaining">
           <svg viewBox="0 0 44 44" class="timer-ring" aria-hidden="true">
             <circle cx="22" cy="22" r="19" class="ring-bg" />

@@ -12,29 +12,19 @@
 
 ---
 
-## Membro 1
+## Resultados (12/12/2026)
 
-| Critério | Quiz (Vibe) | Flashcards (Spec) |
+Os dois membros deram só a nota global, sem as notas por critério.
+
+| Avaliador | Quiz (Vibe) | Flashcards (Spec) |
 |---|---|---|
-| Perceber o que o código faz | /5 | /5 |
-| Encontrar onde fazer a alteração do passo 3 | /5 | /5 |
-| Nomes de funções e variáveis claros | /5 | /5 |
-| **Nota global** | /5 | /5 |
+| Membro 1 (piloto do Quiz) | 2 | 4 |
+| Membro 2 (piloto das Flashcards) | 4 | 4 |
+| **Média** | **3,0** | **4,0** |
 
-Justificação Quiz: 
-Justificação Flashcards: 
+**Membro 1:** "Atribuo 4 valores ao spec-driven e 2 valores ao vibe coded, …" *(justificação por completar)*
 
-## Membro 2
-
-| Critério | Quiz (Vibe) | Flashcards (Spec) |
-|---|---|---|
-| Perceber o que o código faz | /5 | /5 |
-| Encontrar onde fazer a alteração do passo 3 | /5 | /5 |
-| Nomes de funções e variáveis claros | /5 | /5 |
-| **Nota global** | /5 | /5 |
-
-Justificação Quiz: 
-Justificação Flashcards: 
+**Membro 2:** "Atribuo 4 valores a ambos. O código é de fácil compreensão, possui comentários que possibilitam uma leitura mais fluida e variáveis com nomes que fazem sentido no contexto em que são utilizadas, o que permitiria a outra pessoa trabalhar a partir desta codebase. No entanto, considero que seria boa prática separar os diferentes componentes do código em múltiplos ficheiros."
 
 ---
 

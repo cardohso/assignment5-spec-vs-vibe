@@ -187,9 +187,9 @@ code { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: #
 <h3>5.5 Legibilidade e manutenção do código</h3>
 <p><b>Evidência.</b> Para âmbitos finais parecidos, o Quiz tem 1994 linhas (o <code>app.js</code> sozinho tem 808) e as Flashcards têm 1273 (o <code>app.js</code> tem 303), ou seja, <b>36% menos código</b>. As duas apps têm a mesma estrutura de 4 ficheiros (HTML, CSS, JS e dados), escolhida pelo agente em ambos os casos. Os dois tratam o texto do utilizador de forma segura (<code>textContent</code>).</p>
 <p><b>Episódio.</b> O piloto Spec criticou a estrutura de "praticamente um ficheiro de cada tipo", que dificulta navegar no código à medida que o projeto cresce. É uma crítica que se aplica às duas apps. A correção do selo do Netlify nas Flashcards foi feita <i>fora</i> do Spec Kit, pela sessão Vibe, e a spec não a reflete. É um exemplo pequeno, mas real, de a spec ficar desatualizada (Böckeler, 2025).</p>
-<p><b>Notas de legibilidade.</b> <span class="fill">[Inserir as médias do Anexo B e uma frase de interpretação.]</span></p>
+<p><b>Notas de legibilidade.</b> Cada membro leu os dois ficheiros principais sozinho e deu uma nota global de 1 a 5 (Anexo B). As Flashcards tiveram 4 dos dois membros. O Quiz teve 4 do membro 2 e 2 do membro 1, que foi o piloto do Quiz. Isto dá uma média de <b>4,0 contra 3,0</b>. O viés esperado (cada um favorecer a sua app) aponta no sentido contrário ao desta nota, o que a torna mais forte. O membro 2 sugeriu dividir o código em mais ficheiros, nas duas apps, e repetiu assim a crítica que já tinha feito na retro do Spec.</p>
 <p><b>Leitura.</b> Mais código para o mesmo âmbito é consistente com a tendência para duplicação e menos refatoração em código gerado sem estrutura (GitClear, 2025). O Spec soma ainda os testes e a documentação, que são o que torna uma alteração futura mais segura.</p>
-<div class="verdict">Veredito: <span class="s">Spec</span> (provisório até às notas do Anexo B), por ter menos código e uma rede de testes. A estrutura de ficheiros é igualmente fraca nas duas.</div>
+<div class="verdict">Veredito: <span class="s">Spec</span>, por ter menos código, uma rede de testes e melhor nota humana de legibilidade (4,0 contra 3,0). A estrutura de ficheiros é igualmente fraca nas duas.</div>
 
 <h3>5.6 Coordenação da equipa</h3>
 <p><b>Evidência.</b> Este é o eixo com evidência mais fraca, porque cada membro desenvolveu uma app sozinho (ver secção 6). Houve coordenação através do repositório comum: os dois pilotos fizeram push para o <code>main</code> ao mesmo tempo, e o agente Vibe teve de fazer rebase duas vezes sobre os commits do Spec, sem conflitos, porque as pastas eram diferentes.</p>
@@ -277,13 +277,12 @@ code { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: #
 <p><b>Divisão do trabalho.</b> Membro 1: preparação do repositório e do protocolo, piloto do Quiz (Vibe), relatório. Membro 2: piloto das Flashcards (Spec-Driven), <span class="fill">[completar: outras tarefas]</span>.</p>
 
 <h2>Anexo B. Notas de legibilidade</h2>
-<p>Cada membro leu sozinho <code>quiz/app.js</code> e <code>flashcards/public/app.js</code> e deu uma nota de 1 a 5 (protocolo em <code>evidencias/legibilidade.md</code>). Viés a declarar: cada membro conhece melhor o código da app que conduziu.</p>
+<p>Cada membro leu sozinho <code>quiz/app.js</code> (808 linhas) e <code>flashcards/public/app.js</code> (303 linhas), sem correr as apps, e deu uma nota global de 1 a 5 (protocolo em <code>evidencias/legibilidade.md</code>). Viés a declarar: o membro 1 conduziu o Quiz e o membro 2 conduziu as Flashcards.</p>
 <table>
-<tr><th>Critério</th><th class="n">M1 · Quiz</th><th class="n">M1 · Flashcards</th><th class="n">M2 · Quiz</th><th class="n">M2 · Flashcards</th></tr>
-<tr><td>Perceber o que o código faz</td><td class="n">[ ]</td><td class="n">[ ]</td><td class="n">[ ]</td><td class="n">[ ]</td></tr>
-<tr><td>Encontrar onde fazer uma alteração</td><td class="n">[ ]</td><td class="n">[ ]</td><td class="n">[ ]</td><td class="n">[ ]</td></tr>
-<tr><td>Nomes claros</td><td class="n">[ ]</td><td class="n">[ ]</td><td class="n">[ ]</td><td class="n">[ ]</td></tr>
-<tr><th>Nota global</th><th class="n">[ ]</th><th class="n">[ ]</th><th class="n">[ ]</th><th class="n">[ ]</th></tr>
+<tr><th>Avaliador</th><th class="n">Quiz (Vibe)</th><th class="n">Flashcards (Spec)</th><th>Justificação</th></tr>
+<tr><td>Membro 1 (piloto do Quiz)</td><td class="n">2</td><td class="n">4</td><td><span class="fill">[completar justificação do membro 1]</span></td></tr>
+<tr><td>Membro 2 (piloto das Flashcards)</td><td class="n">4</td><td class="n">4</td><td>Os dois códigos são fáceis de compreender, com comentários que tornam a leitura fluida e variáveis com nomes que fazem sentido no contexto, o que permitiria a outra pessoa continuar o trabalho. Seria boa prática separar os componentes em vários ficheiros.</td></tr>
+<tr><th>Média</th><th class="n">3,0</th><th class="n">4,0</th><th></th></tr>
 </table>
 
 <h2>Anexo C. Desvios ao protocolo</h2>

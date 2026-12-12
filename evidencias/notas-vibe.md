@@ -4,7 +4,7 @@ Uma linha por acontecimento, com a hora (ex.: `15:20: a IA mudou o layout sem pe
 
 > **Origem destas notas:** reconstruídas pelo Claude (agente da sessão Vibe) a partir das horas do
 > transcript da sessão (`77c6e22c-….jsonl`) e do `git log`, a pedido do piloto (16:45, atualizadas às 17:06). Horas de Portugal (UTC+0).
-> Os campos marcados com **[piloto]** só o piloto pode confirmar.
+> A hora de fim e as pausas foram confirmadas pelo piloto.
 
 - Início: 15:49 (primeiro prompt, com o pedido do Quiz colado tal e qual de `pedidos-iniciais.md`)
 - 15:49: a IA gerou a app completa num só passo (4 ficheiros: `index.html`, `style.css`, `app.js`, `questions.js`) e testou-a sozinha no browser (resposta certa, tempo esgotado, ecrã final, 375px)
@@ -36,6 +36,6 @@ Uma linha por acontecimento, com a hora (ex.: `15:20: a IA mudou o layout sem pe
 - 17:06: site publicado e público em https://flash-quiz-equipa9.netlify.app (a versão publicada já inclui o layout para PC)
 - **Funcionalidades criadas e depois retiradas:** Spin (16:08 → 16:21), Leaderboard (16:08 → 16:23), gemas (16:08 → 16:25), revisão de perguntas erradas no Saved (16:19 → 16:33)
 - **Desvio ao plano:** a sessão Vibe foi aberta na raiz do repositório e não dentro de `quiz/`
-- Fim: **[piloto]** HH:MM (último pedido de desenvolvimento às 16:57; URL entregue à IA às 17:06)
+- Fim: 17:05
 - URL Netlify: https://flash-quiz-equipa9.netlify.app
-- Pausas (minutos, se houve): sem pausas visíveis no transcript (maior intervalo entre prompts: ~5 min, 15:54–15:58) **[piloto confirmar]**
+- Pausas (minutos, se houve): ~5 min, 15:54–15:58

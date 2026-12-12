@@ -28,7 +28,7 @@ Para cada eixo, 1 a 3 frases com a tua impressão e, se possível, um exemplo co
 **Que bugs apareceram? Foram fáceis de corrigir?**
 
 - Impressão: A qualidade do output do código escrito pelo agente foi sempre boa. Isto aconteceu também devido à adição de testes automáticos para detetar erros simples que auxiliaram os testes manuais na app, e permitiram ao agente detetar e corrigir erros automaticamente, passando para mim a informação dos bugs detetados e corrigidos.
-- Exemplo: 16:47, o contador do total de cards em "To review" e "Known" não estava a funcionar.
+- Exemplo: 16:47, no protótipo do redesign, o contador do total de cards em "To review" e "Known" não estava a funcionar. O agente detetou e corrigiu o erro ao verificar o protótipo.
 
 ## 4. Valor da especificação
 **Escrever a spec primeiro ajudou ou atrasou?**
@@ -39,8 +39,8 @@ Para cada eixo, 1 a 3 frases com a tua impressão e, se possível, um exemplo co
 ## 5. Legibilidade e manutenção do código
 **O código gerado é fácil de perceber e de alterar?**
 
-- Impressão: O código gerado era simples e fácil de compreender. No entanto, a forma default de o Claude trabalhar, usar apenas um ficheiro de cada tipo (index.html, style.css e app.js), não é boa prática e dificulta a navegação por diferentes elementos do código. Este problema seria acentuado quanto maior fosse o projeto.
-- Exemplo: Uso de apenas três ficheiros para o código: index.html, style.css e app.js.
+- Impressão: O código gerado era simples e fácil de compreender. No entanto, a forma default de o Claude trabalhar, usar praticamente um ficheiro de cada tipo (index.html, style.css e app.js, mais um data.js só com os dados), não é boa prática e dificulta a navegação por diferentes elementos do código. Este problema seria acentuado quanto maior fosse o projeto.
+- Exemplo: Uso de apenas quatro ficheiros para o código: index.html, style.css, app.js e data.js, com toda a lógica no app.js.
 
 ## 6. Coordenação da equipa
 **Os artefactos ajudariam outra pessoa a continuar o trabalho?**

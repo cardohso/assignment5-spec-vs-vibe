@@ -104,7 +104,9 @@ Prompts posteriores ao fim (37–50, 21:16–22:25) são de retro, notas e da co
 | Ronda | Hora | Critérios OK | Defeitos encontrados |
 |---|---|---|---|
 | 1 | 22:30 | **6/7** (A1–A6 ✔, A7 ✘ a 375px) | DT1 |
-| 2 | _por fazer, depois do novo deploy_ | /7 | |
+| 2 | 23:00 | **7/7** | — (ver nota sobre o Continue) |
+
+**Ronda 2 (23:00, depois do novo deploy):** o CSS publicado já inclui `fd18f57`. A 375px, Home, Saved e Profile deixam de ficar tapados pelo selo. No ecrã das perguntas, o botão Continue aparece ainda 2/3 tapado, mas o ecrã ganhou espaço por baixo (`padding-bottom: 84px`): ao fazer scroll, o Continue sobe para cima do selo, e a metade esquerda é clicável sem scroll. Classificado como ✔ com observação.
 
 Detalhe da ronda 1 (desktop 1280×800 e 375×812):
 - **A1 ✔** 8 perguntas por categoria (32 no total).
@@ -122,7 +124,7 @@ Detalhe da ronda 1 (desktop 1280×800 e 375×812):
 | DV1 | Pontos da semana do Daily Streak cortados (os ecrãs encolhiam o conteúdo) | A7 | Durante (16:21, pelo agente) | Sim, no mesmo turno | 0 |
 | DV2 | My Quizzes e banner da sequência estranhos no layout de PC | A7 | Durante (16:57, pelo piloto) | Sim | 1 |
 | DV3 | A 1.ª correção de DV2 não cabia a 1024px | A7 | Durante (16:57, pelo agente) | Sim, no mesmo turno | 0 |
-| DT1 | A 375px, o selo do Netlify tapa Saved, Profile e metade do Continue | A7 | Teste final (ronda 1) | **Corrigido no código (`fd18f57`, 22:17), mas não publicado.** O `style.css` servido às 22:28 ainda não tem a correção. | 1 (fora do tempo de desenvolvimento) |
+| DT1 | A 375px, o selo do Netlify tapa Saved, Profile e metade do Continue | A7 | Teste final (ronda 1) | **Sim, na ronda 2** (`fd18f57`, publicado antes das 23:00). O Continue fica visível com scroll. | 1 (fora do tempo de desenvolvimento) |
 
 ### Retro do piloto
 - Esforço: **1** · Frustração: **2**
@@ -192,6 +194,7 @@ Leitura: escrever os artefactos custou **~4 min de agente** (constitution → ta
 | 20 | 17:44 | deploy | "publica no Netlify" | Pede ao piloto para iniciar sessão | — | — |
 | 21 | 17:47 | deploy | "Sim, continua" | Netlify Drop da pasta `public` | — | — |
 | 22 | 17:48 | deploy | "Sim, continua" | Site público e verificado; selo a tapar o menu a 375px | — | DS4 |
+| DS5 | O URL do novo deploy (`flashcards-equipa9`) dá 404 na raiz: foi publicada a pasta `flashcards/` em vez de `flashcards/public/` | Todos (a app não abre no URL) | Teste final (ronda 2) | **Não.** É preciso voltar a publicar só `flashcards/public/` | Deploy (não é código) |
 | (23) | 17:53 | deploy | Esconder o selo no Netlify | Só num plano pago; nada alterado | — | DS4 |
 
 O prompt 23 foi às 17:53, depois do fim (17:49). Conta-se como tentativa de corrigir DS4, mas não entra nos 22.
@@ -209,7 +212,13 @@ O prompt 23 foi às 17:53, depois do fim (17:49). Conta-se como tentativa de cor
 | Ronda | Hora | Critérios OK | Defeitos encontrados |
 |---|---|---|---|
 | 1 | 22:40 | **6/7** (B1–B6 ✔, B7 ✘ a 375px) | DS4 (ainda presente) |
-| 2 | _por fazer, depois do novo deploy_ | /7 | |
+| 2 | 23:05 | **6/7 no URL entregue** (7/7 em `/public/`) | DS5 |
+
+**Ronda 2 (23:05):** o novo deploy foi feito num **site novo**, https://flashcards-equipa9.netlify.app, com a pasta `flashcards/` inteira em vez de `flashcards/public/`. Consequências:
+- a raiz do URL dá **404 "Page not found"**; a app só abre em https://flashcards-equipa9.netlify.app/public/;
+- o site publica também `specs/`, `tests/`, `package.json` e `playwright.config.js` (não há segredos; `.claude/` não é servido).
+
+Em `/public/`, a correção `bf92ac7` funciona: a 375px, Home, Study e History deixam de ficar tapados e o ecrã de estudo continua bem. O URL antigo (https://study-flashcards-spec.netlify.app) continua sem a correção.
 
 Detalhe da ronda 1 (desktop 1280×800 e 375×812):
 - **B1 ✔** 8 cartas com pergunta e resposta.
@@ -227,7 +236,7 @@ Detalhe da ronda 1 (desktop 1280×800 e 375×812):
 | DS1 | Mudar a marca não atualizava as contagens (conflito com `open`) | B6 | Durante (16:47, pelo agente) | Sim | Protótipo |
 | DS2 | Texto repetido "Back to to review" | — (bug visível) | Durante (16:48, pelo agente) | Sim | Protótipo |
 | DS3 | O teste F2 passava sem verificar nada | — (teste) | Durante (17:18, pelo agente) | Sim | Testes |
-| DS4 | A 375px, o selo do Netlify tapa Study e History | B7 | Durante (17:51, pelo agente) e teste final | **Corrigido no código (`bf92ac7`, 22:22) mas não publicado.** A correção foi feita **na sessão Vibe**, a pedido do membro 1, e **fora do Spec Kit** (a spec e as tasks não a refletem). | Código, sem spec |
+| DS4 | A 375px, o selo do Netlify tapa Study e History | B7 | Durante (17:51, pelo agente) e teste final | **Corrigido no código (`bf92ac7`, 22:22); publicado na ronda 2, mas só em `/public/` do site novo.** A correção foi feita **na sessão Vibe**, a pedido do membro 1, e **fora do Spec Kit** (a spec e as tasks não a refletem). | Código, sem spec |
 
 ### Retro do piloto
 - Esforço: **1** · Frustração: **2**
@@ -276,6 +285,7 @@ Detalhe da ronda 1 (desktop 1280×800 e 375×812):
 | Funcionalidades criadas e retiradas | 4 | 0 (as 3 direções de design rejeitadas eram propostas, não código) |
 | Defeitos (durante) | 3 (todos de layout) | 4 (2 no protótipo, 1 num teste, 1 de alojamento) |
 | Defeitos (teste final, 1.ª ronda) | 1 (selo do Netlify) | 1 (selo do Netlify) |
+| Critérios OK à 2.ª ronda | 7/7 | 6/7 no URL entregue (404); 7/7 em `/public/` |
 | Critérios OK à 1.ª ronda | 6/7 | 6/7 |
 | Testes automáticos | 0 (só os testes manuais do agente no browser) | 78 |
 | Esforço / frustração (piloto) | 1 / 2 | 1 / 2 |
@@ -307,3 +317,4 @@ Detalhe da ronda 1 (desktop 1280×800 e 375×812):
 8. **Spec: o texto do guia para o `/speckit.plan` não foi usado** (pedido em linguagem natural); o plano escolheu a mesma stack.
 9. **Spec: plugins `superpowers` e `i-have-adhd` ativos**, com o brainstorming do `superpowers` a correr às 16:38, fora do fluxo do Spec Kit. *Por confirmar:* se a sessão Vibe tinha os mesmos plugins (a mesma máquina do membro 1 tem o `superpowers`). Se só um lado os tinha, é uma assimetria entre as condições.
 10. **Pausas da sessão Spec não confirmadas** pelo piloto; os 110 min são brutos.
+11. **Novo deploy dos Flashcards num site diferente** (`flashcards-equipa9` em vez de `study-flashcards-spec`), feito pelo membro 1 e com a pasta errada (ver DS5). O URL a entregar tem de ser decidido.

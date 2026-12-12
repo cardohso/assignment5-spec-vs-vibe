@@ -74,7 +74,7 @@ td.n { text-align: right; font-variant-numeric: tabular-nums; }
   </div>
   <div class="grid" id="grid"></div>
   <ul class="notes">
-    <li>Tempo total em relógio de parede, com pausas (Vibe: 4 min de pausa declarada; Spec: pausas por confirmar).</li>
+    <li>Tempo total líquido: relógio de parede menos as pausas confirmadas pelos pilotos (Vibe: 76 − 4 min; Spec: 110 − 11 min).</li>
     <li>Linhas de código da app só (sem testes nem documentos). A Spec tem também 637 linhas de testes e 779 de artefactos de especificação.</li>
     <li>Lighthouse mobile: mediana de 3 execuções. Uma execução do Quiz deu 62 (bloqueio pontual de 1,1 s); as outras deram 90 e 92.</li>
     <li>Uma tentativa por método (n=1), pilotos diferentes e apps diferentes: ler como estudo de caso, não como medição geral.</li>
@@ -88,7 +88,7 @@ td.n { text-align: right; font-variant-numeric: tabular-nums; }
 <script>
 const th = new URLSearchParams(location.search).get("theme"); if (th) document.documentElement.dataset.theme = th;
 const M = [
-  { t: "Tempo total", u: "min", p: "Do primeiro prompt ao site publicado.", v: 76, s: 110 },
+  { t: "Tempo total (líquido)", u: "min", p: "Do primeiro prompt ao site publicado, sem pausas.", v: 72, s: 99 },
   { t: "Até cumprir os 7 critérios", u: "min", p: "Primeira vez que todos os critérios passaram.", v: 4, s: 72 },
   { t: "Prompts", u: "", p: "Mensagens do piloto ao agente até ao fim.", v: 36, s: 22 },
   { t: "Episódios de retrabalho", u: "", p: "Algo feito pelo agente que foi refeito ou descartado.", v: 6, s: 4 },

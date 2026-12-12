@@ -25,7 +25,7 @@
 ## Fase 0 — Preparação rápida (membro 1 + Claude)
 - [x] ID da equipa (9), modelo (Opus 5.5), repositório privado
 - [x] Estrutura do repositório, pedidos iniciais, guia da Fase 2, templates de notas e retro, telemetria
-- [ ] Repositório no GitHub + convite ao membro 2 como colaborador
+- [x] Repositório no GitHub + convite ao membro 2 como colaborador
 - [ ] Enviar ao membro 2 o link do repositório e do guia `docs/FASE2-SPEC-DRIVEN.md`
 
 ## Fase 1 — Quiz em Vibe Coding (membro 1) ‖ Fase 2 — Flashcards em Spec (membro 2)

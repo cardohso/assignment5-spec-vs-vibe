@@ -1,5 +1,6 @@
 (() => {
   const SECONDS_PER_QUESTION = 15;
+  const MIX_SIZE = 10;
   const RING_LENGTH = 2 * Math.PI * 19;
 
   const $ = (id) => document.getElementById(id);
@@ -25,6 +26,8 @@
     resultMsg: $("result-msg"),
     resultEmoji: $("result-emoji"),
     review: $("review"),
+    resultCategory: $("result-category"),
+    categories: $("categories"),
   };
 
   let order = [];
@@ -34,6 +37,7 @@
   let deadline = 0;
   let rafId = null;
   let answered = false;
+  let currentCategory = null; // null = Quick Mix
 
   const shuffle = (arr) => {
     const a = arr.slice();
@@ -50,8 +54,11 @@
     });
   }
 
-  function start() {
-    order = shuffle(QUESTIONS);
+  function start(category) {
+    currentCategory = category;
+    order = category
+      ? shuffle(QUESTIONS.filter((q) => q.category === category))
+      : shuffle(QUESTIONS).slice(0, MIX_SIZE);
     index = 0;
     score = 0;
     answers = [];
@@ -165,8 +172,33 @@
     else showResults();
   }
 
+  function goHome() {
+    stopTimer();
+    show("start");
+  }
+
+  function renderCategories() {
+    el.categories.innerHTML = "";
+    CATEGORIES.forEach((cat) => {
+      const count = QUESTIONS.filter((q) => q.category === cat.name).length;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cat-card";
+      btn.style.setProperty("--cat-color", cat.color);
+      btn.style.setProperty("--cat-bg", cat.bg);
+      btn.innerHTML = `<span class="cat-icon" aria-hidden="true"></span>
+        <span class="cat-name"><strong></strong><span></span></span>`;
+      btn.querySelector(".cat-icon").textContent = cat.icon;
+      btn.querySelector("strong").textContent = cat.name;
+      btn.querySelector(".cat-name span").textContent = `${count} questions`;
+      btn.addEventListener("click", () => start(cat.name));
+      el.categories.appendChild(btn);
+    });
+  }
+
   function showResults() {
     stopTimer();
+    el.resultCategory.textContent = currentCategory || "Quick Mix";
     const total = order.length;
     const pct = score / total;
     el.score.textContent = score;
@@ -208,9 +240,12 @@
   });
 
   $("start-seconds").textContent = SECONDS_PER_QUESTION;
-  $("start-secs").textContent = `${SECONDS_PER_QUESTION}s`;
-  $("start-count").textContent = QUESTIONS.length;
-  $("btn-start").addEventListener("click", start);
-  $("btn-restart").addEventListener("click", start);
+  $("rule-seconds").textContent = SECONDS_PER_QUESTION;
+  $("mix-count").textContent = Math.min(MIX_SIZE, QUESTIONS.length);
+  renderCategories();
+  $("btn-mix").addEventListener("click", () => start(null));
+  $("btn-restart").addEventListener("click", () => start(currentCategory));
+  $("btn-home").addEventListener("click", goHome);
+  $("btn-back").addEventListener("click", goHome);
   el.next.addEventListener("click", next);
 })();

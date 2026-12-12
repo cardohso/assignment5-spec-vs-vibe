@@ -12,20 +12,37 @@
   <main class="app">
     <!-- Start screen -->
     <section id="screen-start" class="card screen active" aria-labelledby="title">
-      <div class="logo" aria-hidden="true">⚡</div>
-      <h1 id="title">Flash Quiz</h1>
-      <p class="lead">Answer fast. Each question has a <strong><span id="start-seconds">15</span>-second</strong> timer — run out of time and it counts as wrong.</p>
-      <ul class="meta">
-        <li><span id="start-count">8</span>questions</li>
-        <li><span id="start-secs">15s</span>per question</li>
-        <li><span>✓</span>instant feedback</li>
-      </ul>
-      <button id="btn-start" class="btn btn-primary">Start quiz</button>
+      <header class="home-top">
+        <div class="logo logo-sm" aria-hidden="true">⚡</div>
+        <div>
+          <p class="hello">Hello!</p>
+          <h1 id="title">Flash Quiz</h1>
+        </div>
+        <span class="pill" title="Time per question">⏱ <span id="start-seconds">15</span>s</span>
+      </header>
+
+      <button id="btn-mix" class="mix-card" type="button">
+        <span class="mix-icon" aria-hidden="true">⚡</span>
+        <span class="mix-text">
+          <strong>Quick Mix</strong>
+          <span><span id="mix-count">10</span> random questions from every category</span>
+        </span>
+        <span class="mix-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <div class="section-head">
+        <h2>Categories</h2>
+        <span class="section-note">Pick a topic to start</span>
+      </div>
+      <div id="categories" class="categories"></div>
+
+      <p class="rules">Each question has a <strong><span id="rule-seconds">15</span>-second</strong> timer. Running out of time counts as a wrong answer.</p>
     </section>
 
     <!-- Question screen -->
     <section id="screen-quiz" class="card screen">
       <header class="quiz-top">
+        <button id="btn-back" class="icon-btn" type="button" aria-label="Back to categories">←</button>
         <span id="progress-label" class="progress-label">Question 1<small>/8</small></span>
         <div class="timer" role="timer" aria-label="Time remaining">
           <svg viewBox="0 0 44 44" class="timer-ring" aria-hidden="true">
@@ -50,11 +67,15 @@
     <!-- Result screen -->
     <section id="screen-result" class="card screen" aria-labelledby="result-title">
       <div id="result-emoji" class="logo" aria-hidden="true">🏆</div>
+      <p id="result-category" class="category"></p>
       <h2 id="result-title">Quiz complete!</h2>
       <p class="score"><span id="score">0</span><span class="score-total">/ <span id="score-total">8</span></span></p>
       <p id="result-msg" class="lead"></p>
       <ol id="review" class="review"></ol>
-      <button id="btn-restart" class="btn btn-primary">Restart</button>
+      <div class="result-actions">
+        <button id="btn-restart" class="btn btn-primary">Restart</button>
+        <button id="btn-home" class="btn btn-ghost">Choose another category</button>
+      </div>
     </section>
   </main>
 

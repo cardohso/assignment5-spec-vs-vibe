@@ -14,18 +14,18 @@
 
 ## Resultados (12/12/2026)
 
-Os dois membros deram só a nota global, sem as notas por critério.
+Os dois deram só a nota global, sem as notas por critério.
 
 | Avaliador | Quiz (Vibe) | Flashcards (Spec) |
 |---|---|---|
-| Membro 1 (piloto do Quiz) | 2 | 4 |
-| Membro 2 (piloto das Flashcards) | 4 | 4 |
+| Responsável pelo Quiz | 2 | 4 |
+| Responsável pelas Flashcards | 4 | 4 |
 | **Média** | **3,0** | **4,0** |
 
-**Membro 1:** "Atribuo 4 valores ao spec-driven e 2 valores ao vibe coded. O ficheiro do Quiz tem mais do dobro das linhas, mistura num só sítio a lógica do jogo, o editor de quizzes, o perfil e os modos extra, e tem várias funções longas (por exemplo, `validateDraft` com cerca de 90 linhas). Para tornar o tempo por pergunta configurável, encontra-se o valor depressa, mas é difícil perceber o que mais seria afetado. O das Flashcards é curto, as funções são pequenas e percebe-se o fluxo de uma ponta à outra." *(texto proposto pela IA a partir de medições dos dois ficheiros e aprovado pelo membro 1)*
+**Responsável pelo Quiz:** "Atribuo 4 valores ao spec-driven e 2 valores ao vibe coded. O ficheiro do Quiz tem mais do dobro das linhas, mistura num só sítio a lógica do jogo, o editor de quizzes, o perfil e os modos extra, e tem várias funções longas (por exemplo, `validateDraft` com cerca de 90 linhas). Para tornar o tempo por pergunta configurável, encontra-se o valor depressa, mas é difícil perceber o que mais seria afetado. O das Flashcards é curto, as funções são pequenas e percebe-se o fluxo de uma ponta à outra." *(texto proposto pela IA a partir de medições dos dois ficheiros e aprovado pelo responsável pelo Quiz)*
 
-**Membro 2:** "Atribuo 4 valores a ambos. O código é de fácil compreensão, possui comentários que possibilitam uma leitura mais fluida e variáveis com nomes que fazem sentido no contexto em que são utilizadas, o que permitiria a outra pessoa trabalhar a partir desta codebase. No entanto, considero que seria boa prática separar os diferentes componentes do código em múltiplos ficheiros."
+**Responsável pelas Flashcards:** "Atribuo 4 valores a ambos. O código é de fácil compreensão, possui comentários que possibilitam uma leitura mais fluida e variáveis com nomes que fazem sentido no contexto em que são utilizadas, o que permitiria a outra pessoa trabalhar a partir desta codebase. No entanto, considero que seria boa prática separar os diferentes componentes do código em múltiplos ficheiros."
 
 ---
 
-> Nota para o relatório: cada membro conhece melhor o código da app que ele próprio fez. Isto é um viés a declarar.
+> Nota para o relatório: cada um conhece melhor o código da app que ele próprio fez. Isto é um viés a declarar.

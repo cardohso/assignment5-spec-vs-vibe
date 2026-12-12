@@ -11,7 +11,7 @@ Uma linha por acontecimento, com a hora (ex.: `15:20: a IA mudou o layout sem pe
 - 15:49: a IA acrescentou extras **não pedidos**: respostas pelo teclado (1–4/A–D), perguntas baralhadas, revisão das respostas no ecrã final, suporte a reduced motion
 - 15:49: o servidor de pré-visualização falhou porque o macOS bloqueou o acesso à pasta Documents; a IA contornou-o com um servidor local próprio
 - 15:53: commit da versão inicial (`vibe: versão inicial do Flash Quiz`); todos os critérios de aceitação cumpridos
-- 15:54: push rejeitado: o membro 2 tinha feito push entretanto (`spec: specify init`); a IA fez rebase e push
+- 15:54: push rejeitado: o responsável pelas Flashcards tinha feito push entretanto (`spec: specify init`); a IA fez rebase e push
 - 15:58: pedido de estilo com uma **imagem de referência** ("eu gosto deste estilo") → tema claro com laranja
 - 16:04: "quero que fique igual a este": a IA **desaconselhou** copiar a app inteira (arte de terceiros, leaderboard/multijogador exigem backend, risco de enviesar a comparação) e propôs um meio-termo
 - 16:04: aceite o meio-termo: ecrã inicial com 4 categorias; perguntas aumentadas de 10 para 32 (8 por categoria)

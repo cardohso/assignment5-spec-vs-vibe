@@ -12,25 +12,25 @@
 ## Papéis
 | Quem | Papel |
 |---|---|
-| **Membro 1** | Piloto do **Quiz em Vibe** · Fase 0 · autor do **relatório** |
-| **Membro 2** | Piloto das **Flashcards em Spec** (guia: [`FASE2-SPEC-DRIVEN.md`](FASE2-SPEC-DRIVEN.md)) · bibliografia · **slides** |
+| **Responsável pelo Quiz** | Piloto do **Quiz em Vibe** · Fase 0 · autor do **relatório** |
+| **Responsável pelas Flashcards** | Piloto das **Flashcards em Spec** (guia: [`FASE2-SPEC-DRIVEN.md`](FASE2-SPEC-DRIVEN.md)) · bibliografia · **slides** |
 | **Claude (observador único)** | Preenche [`telemetria.md`](../telemetria/telemetria.md) para as **duas** apps a partir dos transcripts `.jsonl`, do `git log` e das notas dos pilotos. Testa as duas apps no Netlify com a mesma checklist. |
 
 **Fontes da observação:**
-- **Vibe:** o transcript local da sessão do membro 1, o `git log` e `evidencias/notas-vibe.md`.
-- **Spec:** `evidencias/transcript-spec.jsonl` (enviado pelo membro 2), o `git log` e `evidencias/notas-spec.md`.
+- **Vibe:** o transcript local da sessão do responsável pelo Quiz, o `git log` e `evidencias/notas-vibe.md`.
+- **Spec:** `evidencias/transcript-spec.jsonl` (enviado pelo responsável pelas Flashcards), o `git log` e `evidencias/notas-spec.md`.
 
 ---
 
-## Fase 0 — Preparação rápida (membro 1 + Claude)
+## Fase 0 — Preparação rápida (responsável pelo Quiz e Claude)
 - [x] ID da equipa (9), modelo (Opus 5.5), repositório privado
 - [x] Estrutura do repositório, pedidos iniciais, guia da Fase 2, templates de notas e retro, telemetria
-- [x] Repositório no GitHub + convite ao membro 2 como colaborador
-- [ ] Enviar ao membro 2 o link do repositório e do guia `docs/FASE2-SPEC-DRIVEN.md`
+- [x] Repositório no GitHub + convite ao responsável pelas Flashcards como colaborador
+- [ ] Enviar ao responsável pelas Flashcards o link do repositório e do guia `docs/FASE2-SPEC-DRIVEN.md`
 
-## Fase 1 — Quiz em Vibe Coding (membro 1) ‖ Fase 2 — Flashcards em Spec (membro 2)
+## Fase 1 — Quiz em Vibe Coding (responsável pelo Quiz) ‖ Fase 2 — Flashcards em Spec (responsável pelas Flashcards)
 
-### Membro 1 (Vibe)
+### Responsável pelo Quiz (Vibe)
 **Regras:** sem spec, sem plano, sem tarefas. Ciclo "prompt → run → fix → repeat". Os erros corrigem-se também por prompts.
 - [ ] Abrir **uma sessão nova** do Claude Code **dentro de `quiz/`** (não esta sessão, que é a do observador). Confirmar `/model` = Opus 5.5.
 - [ ] Anotar a hora de início em `evidencias/notas-vibe.md`.
@@ -41,7 +41,7 @@
 - [ ] Preencher `evidencias/retro-vibe.md`, sozinho e logo a seguir.
 - [ ] Avisar o Claude (observador) de que terminou.
 
-### Membro 2 (Spec)
+### Responsável pelas Flashcards (Spec)
 Seguir [`FASE2-SPEC-DRIVEN.md`](FASE2-SPEC-DRIVEN.md) do início ao fim. Entrega: commits por fase, URL, `transcript-spec.jsonl` + `.md`, notas e retro.
 
 ### Claude (observador), quando cada piloto terminar
@@ -55,30 +55,30 @@ Seguir [`FASE2-SPEC-DRIVEN.md`](FASE2-SPEC-DRIVEN.md) do início ao fim. Entrega
 - [ ] **Claude:** tabela lado a lado, métricas de código (linhas, ficheiros, maior ficheiro/função), Lighthouse nos 2 URLs.
 - [ ] **Os dois:** cada um lê o código das duas apps e dá uma nota de legibilidade de 1 a 5, com uma justificação curta.
 - [ ] *(opcional, forte)* **Teste de manutenção:** a mesma pequena alteração nas duas apps (ex.: modo escuro), cada uma com o seu método; o Claude regista os prompts, o tempo e os defeitos.
-- [ ] **Membro 2:** gráficos para os slides e o relatório.
+- [ ] **Responsável pelas Flashcards:** gráficos para os slides e o relatório.
 
-## Fase 4 — Relatório (membro 1)
+## Fase 4 — Relatório (responsável pelo Quiz)
 | # | Secção | Fonte principal |
 |---|---|---|
 | 1 | Introdução + pergunta central | enunciado |
-| 2 | Enquadramento teórico | bibliografia (membro 2) |
+| 2 | Enquadramento teórico | bibliografia (responsável pelas Flashcards) |
 | 3 | Método (crossover, equipa 9, constantes, definições, apps em paralelo, observador IA) | este plano + `telemetria.md` |
 | 4 | Resultados | tabelas de `telemetria.md`, métricas, Lighthouse |
 | 5 | Análise pelos 8 eixos: número + episódio concreto + referência + veredito | `telemetria.md` + retros |
 | 6 | Ameaças à validade | secção final de `telemetria.md` |
-| 7 | Conclusão: a resposta **da equipa** à pergunta central | discutir com o membro 2 |
-| 8 | Referências | membro 2 |
+| 7 | Conclusão: a resposta **da equipa** à pergunta central | discutir com o responsável pelas Flashcards |
+| 8 | Referências | responsável pelas Flashcards |
 | 9 | Anexos: URLs, repositório, excertos dos logs, **avaliação entre pares** | |
-- [ ] Membro 2 revê o relatório.
+- [ ] Responsável pelas Flashcards revê o relatório.
 
-## Fase 5 — Apresentação (membro 2 faz os slides, apresentam os dois)
+## Fase 5 — Apresentação (responsável pelas Flashcards faz os slides, apresentam os dois)
 | Tempo | Conteúdo | Quem |
 |---|---|---|
-| 1 min | Pergunta central + desenho da experiência | Membro 1 |
+| 1 min | Pergunta central + desenho da experiência | Responsável pelo Quiz |
 | 3 min | Demo lado a lado | Cada um mostra a sua app |
-| 2 min | Números (tabela + gráfico) | Membro 2 |
-| 2 min | 3 insights mais fortes, com episódios concretos | Membro 1 |
-| 1 min | Ameaças à validade | Membro 2 |
+| 2 min | Números (tabela + gráfico) | Responsável pelas Flashcards |
+| 2 min | 3 insights mais fortes, com episódios concretos | Responsável pelo Quiz |
+| 1 min | Ameaças à validade | Responsável pelas Flashcards |
 | 1 min | Conclusão | Juntos |
 - [ ] Ensaiar com cronómetro · plano B com screenshots/GIF
 

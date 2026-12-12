@@ -8,7 +8,7 @@ Os dois textos têm o mesmo enquadramento. Muda apenas a lista de critérios, qu
 
 ---
 
-## Quiz — Vibe Coding (piloto: membro 1)
+## Quiz — Vibe Coding (responsável: quem fez o Quiz)
 
 ```
 Build a single-page interactive web app (no backend) that will be deployed on Netlify: "Flash Quiz".
@@ -24,7 +24,7 @@ Acceptance criteria:
 
 ---
 
-## Flashcards — Spec-Driven (piloto: membro 2)
+## Flashcards — Spec-Driven (responsável: quem fez as Flashcards)
 
 ```
 Build a single-page interactive web app (no backend) that will be deployed on Netlify: "Study Flashcards".

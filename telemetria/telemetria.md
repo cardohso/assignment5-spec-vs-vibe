@@ -8,8 +8,8 @@
 | Campo | Valor |
 |---|---|
 | ID da equipa / grupo | 9 (ímpar → Grupo 1) |
-| Quiz (Task A) | Vibe Coding — piloto: membro 1 |
-| Flashcards (Task B) | Spec-Driven — piloto: membro 2 |
+| Quiz (Task A) | Vibe Coding — responsável: quem fez o Quiz |
+| Flashcards (Task B) | Spec-Driven — responsável: quem fez as Flashcards |
 | Agente / LLM (modelo e versão) | Claude Code + Opus 5.5 nas duas sessões (Claude Code 2.1.345 na sessão Spec; o da sessão Vibe está por confirmar) |
 | Ferramenta SDD | GitHub Spec Kit v1.5.0 |
 | Ordem | Em paralelo (cada piloto na sua máquina, ao mesmo tempo) |
@@ -28,7 +28,7 @@
 
 ---
 
-## App 1 — Vibe Coding (Piloto: membro 1)
+## App 1 — Vibe Coding (responsável: quem fez o Quiz)
 
 **App:** Flash Quiz · **URL:** https://flash-quiz-equipa9.netlify.app
 **Início:** 15:49 · **Fim:** 17:05 · **Pausas:** ~4 min (15:54–15:58, confirmada pelo piloto) → **~72 min líquidos** (76 min brutos)
@@ -55,7 +55,7 @@ Prompts posteriores ao fim (37–50, 21:16–22:25) são de retro, notas e da co
 |---|---|---|---|---|---|---|
 | 1 | 15:49 | feature | Pedido inicial, tal e qual | App completa (4 ficheiros), testada pelo agente; extras não pedidos (teclado, baralhar, revisão final, reduced motion) | — | — |
 | 2 | 15:52 | commit | Commit | `4a0509d` | — | — |
-| 3 | 15:54 | commit | Push | Rejeitado (push do membro 2); rebase + push | — | — |
+| 3 | 15:54 | commit | Push | Rejeitado (push do responsável pelas Flashcards); rebase + push | — | — |
 | 4 | 15:58 | feature | Imagem de referência: "eu gosto deste estilo" | Tema claro com laranja | **R1** (design inicial descartado) | — |
 | 5 | 16:03 | commit | Commit | `87b4a23` | — | — |
 | 6 | 16:04 | pergunta | Imagem: "quero que fique igual a este" | O agente desaconselha copiar e propõe um meio-termo | — | — |
@@ -132,7 +132,7 @@ Detalhe da ronda 1 (desktop 1280×800 e 375×812):
 
 ---
 
-## App 2 — Spec-Driven (Piloto: membro 2)
+## App 2 — Spec-Driven (responsável: quem fez as Flashcards)
 
 **App:** Study Flashcards · **URL final:** https://flashcards-equipa9.netlify.app (o URL original, https://study-flashcards-spec.netlify.app, ficou com a versão sem a correção do selo)
 **Início:** 15:59 · **Fim:** 17:49 (site público) · **Pausas:** ~11 min (17:33–17:44, confirmada pelo piloto) → **~99 min líquidos** (110 min brutos; 94 min até ao último push, às 17:33)
@@ -239,7 +239,7 @@ Detalhe da ronda 1 (desktop 1280×800 e 375×812):
 | DS1 | Mudar a marca não atualizava as contagens (conflito com `open`) | B6 | Durante (16:47, pelo agente) | Sim | Protótipo |
 | DS2 | Texto repetido "Back to to review" | — (bug visível) | Durante (16:48, pelo agente) | Sim | Protótipo |
 | DS3 | O teste F2 passava sem verificar nada | — (teste) | Durante (17:18, pelo agente) | Sim | Testes |
-| DS4 | A 375px, o selo do Netlify tapa Study e History | B7 | Durante (17:51, pelo agente) e teste final | **Corrigido no código (`bf92ac7`, 22:22); publicado na ronda 2, mas só em `/public/` do site novo.** A correção foi feita **na sessão Vibe**, a pedido do membro 1, e **fora do Spec Kit** (a spec e as tasks não a refletem). | Código, sem spec |
+| DS4 | A 375px, o selo do Netlify tapa Study e History | B7 | Durante (17:51, pelo agente) e teste final | **Corrigido no código (`bf92ac7`, 22:22); publicado na ronda 2, mas só em `/public/` do site novo.** A correção foi feita **na sessão Vibe**, a pedido do responsável pelo Quiz, e **fora do Spec Kit** (a spec e as tasks não a refletem). | Código, sem spec |
 
 ### Retro do piloto
 - Esforço: **1** · Frustração: **2**
@@ -321,7 +321,7 @@ Gráficos: `relatorio/graficos.html` (interativo, com tabela de dados) e `relato
 - Uma única tentativa (n=1)
 - Familiaridade com as ferramentas (Spec Kit novo para a equipa; o guia usava `--ai claude`, que já não existe na v1.5.0)
 - **Pilotos diferentes em cada método:** o efeito da pessoa (experiência, estilo de prompting) mistura-se com o efeito do método
-- **Equipa dividida durante o desenvolvimento:** cada membro fez uma app sozinho, o que se afasta da regra "do not split the team"; a coordenação de equipa só pôde ser avaliada de forma indireta
+- **Equipa dividida durante o desenvolvimento:** cada um fez uma app sozinho, o que se afasta da regra "do not split the team"; a coordenação de equipa só pôde ser avaliada de forma indireta
 - **O observador é uma IA da mesma família do agente;** classificar retrabalho e defeitos é interpretação dele
 - Apps pequenas, que tendem a favorecer o Vibe
 - **Âmbito muito além dos critérios nas duas apps** (Vibe: modos, editor, favoritos; Spec: homepage, histórico, revisão por grupo). Os tempos medem "app ao gosto do piloto", não "cumprir os critérios", e o esforço deixou de ser comparável no sentido do enunciado.
@@ -332,10 +332,10 @@ Gráficos: `relatorio/graficos.html` (interativo, com tabela de dados) e `relato
 2. **As `notas-vibe.md` foram reconstruídas pela IA** (o agente da sessão Vibe) a partir do transcript e do `git log`; o piloto confirmou o fim e as pausas. Neste preenchimento, o observador confirmou as horas no transcript.
 3. **Retros com ajuda da IA:** o `retro-vibe.md` foi escrito pelo piloto, mas a IA deu factos e perguntas por eixo antes e corrigiu o português depois, sem mudar as opiniões. O `retro-spec.md` declara uma ajuda parecida. Nenhuma das retros é totalmente independente da IA.
 4. **O primeiro deploy do Quiz ficou preso** (16:39) e foi repetido; ≈10 min de espera contam para o tempo do Vibe.
-5. **Correção do selo do Netlify depois do fim, nas duas apps, feita pela sessão Vibe:** a pedido do membro 1, com a mesma abordagem nas duas (CSS que só se aplica quando o selo existe): `fd18f57` no Quiz e `bf92ac7` nos Flashcards. **Nos Flashcards foi feita fora do Spec Kit** (a spec e as tasks não a refletem) e por outro piloto e outro método. **À hora do teste (22:28–22:40), nenhuma das duas correções estava publicada:** o CSS servido pelos dois sites ainda era o antigo.
+5. **Correção do selo do Netlify depois do fim, nas duas apps, feita pela sessão Vibe:** a pedido do responsável pelo Quiz, com a mesma abordagem nas duas (CSS que só se aplica quando o selo existe): `fd18f57` no Quiz e `bf92ac7` nos Flashcards. **Nos Flashcards foi feita fora do Spec Kit** (a spec e as tasks não a refletem) e por outro piloto e outro método. **À hora do teste (22:28–22:40), nenhuma das duas correções estava publicada:** o CSS servido pelos dois sites ainda era o antigo.
 6. **Spec: regra 7 quebrada na sessão da constitution** (o agente leu o guia); as fases seguintes foram feitas numa sessão limpa.
 7. **Spec: um único commit** para specify → implement, em vez de um por fase; o histórico das fases só existe no transcript. O transcript da sessão da constitution perdeu-se.
 8. **Spec: o texto do guia para o `/speckit.plan` não foi usado** (pedido em linguagem natural); o plano escolheu a mesma stack.
-9. **Plugins `superpowers` e `i-have-adhd` ativos nas duas sessões** (confirmado pelo membro 1 às 23:30). Os pilotos não pediram nenhum. Nos transcripts, a sessão Vibe não tem nenhuma invocação de skill de plugin. A sessão Spec tem **uma**, feita pelo próprio agente e não pedida pelo piloto: `superpowers:brainstorming` às 16:38, no pedido de redesign, fora do fluxo do Spec Kit (as outras invocações são `speckit-*`). As condições eram simétricas; o efeito do plugin limita-se à fase de design do redesign da app Spec.
+9. **Plugins `superpowers` e `i-have-adhd` ativos nas duas sessões** (confirmado pelo responsável pelo Quiz às 23:30). Os pilotos não pediram nenhum. Nos transcripts, a sessão Vibe não tem nenhuma invocação de skill de plugin. A sessão Spec tem **uma**, feita pelo próprio agente e não pedida pelo piloto: `superpowers:brainstorming` às 16:38, no pedido de redesign, fora do fluxo do Spec Kit (as outras invocações são `speckit-*`). As condições eram simétricas; o efeito do plugin limita-se à fase de design do redesign da app Spec.
 10. **Pausa da sessão Spec confirmada só depois da sessão** pelo piloto: ~11 min (17:33–17:44), entre o push e o pedido de publicação no Netlify. Os outros intervalos longos (16:02–16:09, 16:28–16:37 e 16:38–16:46) foram trabalho de revisão e correção das specs e contam para o tempo.
-11. **Novo deploy dos Flashcards num site diferente, por fim com a pasta certa (ronda 3)** (`flashcards-equipa9` em vez de `study-flashcards-spec`), feito pelo membro 1 e com a pasta errada (ver DS5). O URL a entregar tem de ser decidido.
+11. **Novo deploy dos Flashcards num site diferente, por fim com a pasta certa (ronda 3)** (`flashcards-equipa9` em vez de `study-flashcards-spec`), feito pelo responsável pelo Quiz e com a pasta errada (ver DS5). O URL a entregar tem de ser decidido.

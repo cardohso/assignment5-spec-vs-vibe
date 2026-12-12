@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Flashcards</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg hidden>
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+    <symbol id="icon-study" viewBox="0 0 24 24"><rect x="4" y="6" width="11" height="14" rx="2"/><path d="M9 3h9a2 2 0 0 1 2 2v11"/></symbol>
+    <symbol id="icon-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="icon-review" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6l3 2M20 3v5h-5"/></symbol>
+    <symbol id="icon-known" viewBox="0 0 24 24"><path d="M5 13l5 5L20 7"/></symbol>
+    <symbol id="icon-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="icon-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="icon-shuffle" viewBox="0 0 24 24"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </svg>
+
+  <div id="frame">
+    <header class="topbar">
+      <span class="logo">Flashcards</span>
+      <button id="user-button" class="avatar" type="button" aria-label="User menu" aria-expanded="false" aria-controls="user-menu"></button>
+      <div id="user-menu" hidden>
+        <p id="menu-name"></p>
+        <p id="menu-email" class="soft"></p>
+        <dl>
+          <dt>Day streak</dt>
+          <dd id="menu-streak"></dd>
+          <dt>Sessions</dt>
+          <dd id="menu-sessions"></dd>
+        </dl>
+        <button id="see-history" class="link" type="button">See history <svg aria-hidden="true"><use href="#icon-next"/></svg></button>
+      </div>
+    </header>
+    <div class="shell">
+      <nav id="menu" aria-label="Main menu">
+        <button id="menu-home" type="button"><svg aria-hidden="true"><use href="#icon-home"/></svg>Home</button>
+        <button id="menu-study" type="button"><svg aria-hidden="true"><use href="#icon-study"/></svg>Study</button>
+        <button id="menu-history" type="button"><svg aria-hidden="true"><use href="#icon-history"/></svg>History</button>
+        <div class="menu-groups">
+          <p class="soft">Your cards</p>
+          <button id="menu-review" type="button"><svg aria-hidden="true"><use href="#icon-review"/></svg>To review <span class="badge review"></span></button>
+          <button id="menu-known" type="button"><svg aria-hidden="true"><use href="#icon-known"/></svg>Known <span class="badge known"></span></button>
+        </div>
+      </nav>
+      <main>
+        <section data-view="home">
+          <h1 id="greeting"></h1>
+          <div class="panel deck-panel">
+            <div class="deck-text">
+              <p id="deck-intro" class="soft"></p>
+              <h2 class="deck-name"></h2>
+              <p id="deck-status" class="soft"></p>
+              <button id="start" class="button" type="button">Start studying</button>
+            </div>
+            <div class="art" aria-hidden="true"><span></span><span></span><span>?</span></div>
+          </div>
+          <div class="stats">
+            <p class="panel stat"><span id="home-streak" class="stat-number"></span> <span class="soft">day streak</span></p>
+            <p class="panel stat"><span id="home-known" class="stat-number"></span> <span class="soft">cards known</span></p>
+            <p class="panel stat"><span id="home-sessions" class="stat-number"></span> <span class="soft">sessions</span></p>
+          </div>
+          <div id="home-review">
+            <h2>Cards to review</h2>
+            <div id="home-tiles" class="tiles"></div>
+          </div>
+          <h2>Recent sessions</h2>
+          <div id="recent-sessions" class="panel sessions"></div>
+        </section>
+        <section data-view="summary" hidden>
+          <h1>Session complete</h1>
+          <p class="soft">Open a group to go over its cards.</p>
+          <div class="groups">
+            <button id="open-review" class="group-panel review" type="button">
+              <span>To review</span>
+              <span id="review-count" class="group-count"></span>
+              <span class="group-link">See cards <svg aria-hidden="true"><use href="#icon-next"/></svg></span>
+            </button>
+            <button id="open-known" class="group-panel known" type="button">
+              <span>Known</span>
+              <span id="known-count" class="group-count"></span>
+              <span class="group-link">See cards <svg aria-hidden="true"><use href="#icon-next"/></svg></span>
+            </button>
+          </div>
+          <div class="actions">
+            <button id="restart" class="button" type="button">Restart</button>
+            <button id="summary-home" class="button secondary" type="button">Home</button>
+          </div>
+        </section>
+        <section data-view="group" hidden>
+          <button id="back-to-summary" class="link back-link" type="button"><svg aria-hidden="true"><use href="#icon-back"/></svg>Back to summary</button>
+          <h1 id="group-title"></h1>
+          <p id="group-empty" class="soft">No cards in this group.</p>
+          <div id="group-tiles" class="tiles"></div>
+        </section>
+        <section data-view="history" hidden>
+          <h1>History</h1>
+          <p class="soft">Known cards in each session</p>
+          <div id="all-sessions" class="panel sessions"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <section id="card-view" data-view="card" hidden>
+    <header class="topbar">
+      <h1 class="deck-name"></h1>
+      <button id="close" type="button" aria-label="Close"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
+    </header>
+    <main>
+      <button id="back-to-cards" class="link back-link" type="button"><svg aria-hidden="true"><use href="#icon-back"/></svg>Back to cards</button>
+      <div id="progress" role="progressbar" aria-label="Current card" aria-valuemin="1">
+        <div class="progress-track">
+          <div class="progress-fill"><span id="position" class="progress-number"></span></div>
+        </div>
+        <span id="total" class="progress-number"></span>
+      </div>
+      <button id="card" type="button">
+        <span class="card-inner">
+          <span class="face front">
+            <span class="face-label">Question</span>
+            <span class="card-text"></span>
+            <span class="face-hint">Click to see the answer</span>
+          </span>
+          <span class="face back">
+            <span class="face-label">Answer</span>
+            <span class="card-text"></span>
+            <span class="face-hint">Click to see the question</span>
+          </span>
+        </span>
+      </button>
+      <div class="marks">
+        <button id="mark-review" class="review" type="button"><svg aria-hidden="true"><use href="#icon-review"/></svg>To review</button>
+        <button id="mark-known" class="known" type="button"><svg aria-hidden="true"><use href="#icon-known"/></svg>Known</button>
+      </div>
+      <button id="shuffle" class="link" type="button"><svg aria-hidden="true"><use href="#icon-shuffle"/></svg>Shuffle</button>
+    </main>
+  </section>
+
+  <template id="tile-template">
+    <button class="tile" type="button">
+      <span class="tile-face">
+        <span class="tile-question"></span>
+        <span class="tile-number"></span>
+      </span>
+    </button>
+  </template>
+
+  <template id="no-sessions-template">
+    <p class="no-sessions soft">No sessions yet.</p>
+  </template>
+
+  <template id="session-template">
+    <div class="session">
+      <p><span class="session-date"></span><br><span class="session-deck soft"></span></p>
+      <div class="session-bar" aria-hidden="true"><div></div></div>
+      <p class="session-result"></p>
+    </div>
+  </template>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

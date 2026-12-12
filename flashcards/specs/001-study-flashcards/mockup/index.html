@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- Throwaway design prototype. It is not the app: the app lives in public/. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design prototype: Study Flashcards</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0c0a27;--panel:#1d1c3d;--card:#2d3458;--line:#474f78;--text:#f4f5ff;--soft:#b9bfdd;--blue:#4557ff;--green:#23c48a;--amber:#ffb23e;--yellow:#ffd02b;--pink:#f0497c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 Lexend,"Trebuchet MS",sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+h1,h2,p{margin:0}h1{font-size:28px;font-weight:600;line-height:1.25}h2{font-size:16px;font-weight:500;margin:36px 0 12px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.soft{color:var(--soft)}
+.top{display:flex;align-items:center;height:64px;padding:0 24px;position:relative}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px}
+.mark{width:22px;height:28px;border-radius:5px;background:var(--yellow);transform:rotate(-10deg);box-shadow:7px 3px 0 -1px var(--blue)}
+.avatar{margin-left:auto;width:40px;height:40px;border-radius:50%;background:var(--pink);color:#2b0413;font-weight:600;text-align:center}
+.menu{position:absolute;right:24px;top:60px;width:270px;padding:20px;border-radius:16px;background:var(--card);z-index:5;box-shadow:0 16px 40px #0008}
+.menu dl{display:grid;grid-template-columns:1fr auto;gap:8px;margin:16px 0}.menu dd{margin:0;font-weight:500}
+.shell{display:grid;grid-template-columns:224px minmax(0,1fr)}
+nav{padding:12px}
+nav button{display:flex;align-items:center;gap:14px;width:100%;padding:10px 12px;border-radius:10px;font-weight:500;font-size:15px}
+nav button:hover{background:#ffffff0d}nav .on{background:#2a2b4d;color:#bcc4ff}
+nav hr{border:0;border-top:1px solid #34355c;margin:18px 0}nav .cap{padding:0 12px 8px;font-size:14px}
+nav b{margin-left:auto;font-weight:500;font-size:13px;padding:1px 9px;border-radius:99px;color:#14122f}
+main{width:100%;max-width:864px;margin:0 auto;padding:24px 32px 64px}
+.btn{display:inline-block;padding:12px 28px;border-radius:99px;background:var(--blue);font-weight:500;text-align:center}.btn:hover{background:#5a6aff}
+.btn.alt{background:#4a5380}.btn.alt:hover{background:#5a6494}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:20px;border-radius:24px;background:var(--panel);border:2px solid #2c2b50;margin-top:24px}
+.hero>div:first-child{display:flex;flex-direction:column;gap:10px;padding:8px}.hero .btn{margin-top:auto}
+.hero strong{font-size:21px;font-weight:600}
+.art{height:232px;border-radius:18px;background:#b9c1ff;position:relative;overflow:hidden}
+.art i{position:absolute;left:50%;top:44px;width:118px;height:158px;margin-left:-59px;border-radius:14px;transform-origin:50% 130%}
+.art i:nth-child(1){background:var(--green);transform:rotate(-24deg)}.art i:nth-child(2){background:var(--blue);transform:rotate(-5deg)}
+.art i:nth-child(3){background:#fff;transform:rotate(15deg);display:grid;place-items:center;color:var(--bg);font:600 58px Lexend,sans-serif}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.stat{padding:18px 20px;border-radius:18px;background:var(--panel);border:2px solid #2c2b50}.stat b{display:block;font-size:28px;font-weight:600;line-height:1.2}
+.list{border-radius:18px;background:var(--panel);border:2px solid #2c2b50;padding:4px 20px}
+.ses{display:grid;grid-template-columns:1fr 160px 70px;gap:16px;align-items:center;padding:14px 0;border-top:1px solid #34355c}.ses:first-child{border:0}
+.meter{height:8px;border-radius:9px;background:var(--amber);overflow:hidden}.meter i{display:block;height:100%;background:var(--green)}
+.ses span:last-child{text-align:right}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.tile{aspect-ratio:5/6;border-radius:18px;padding:12px;background:var(--c);transition:transform .2s}
+.tile:hover{transform:translateY(-6px) rotate(-1.5deg)}
+.tile span{display:flex;flex-direction:column;justify-content:space-between;height:100%;border-radius:10px;padding:14px;background:var(--card);font-weight:500}
+.tile small{color:var(--c);font-size:14px}
+.back{display:inline-flex;align-items:center;gap:8px;color:#bcc4ff;font-weight:500;margin-bottom:20px}
+.focus{max-width:920px;margin:0 auto;padding:12px 24px 48px}
+.prog{display:flex;align-items:center;gap:8px;margin-bottom:28px}.track{flex:1;height:16px;border-radius:99px;background:#4a5380}
+.fill{height:16px;min-width:36px;border-radius:99px;background:var(--green);position:relative;transition:width .3s}
+.dot{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:14px;background:#4a5380;flex:none}
+.fill .dot{position:absolute;right:-2px;top:-10px;background:#0f7a55}
+.flip{display:block;width:100%;perspective:1400px}
+.in{display:grid;min-height:320px;transform-style:preserve-3d;transition:transform .5s}.flipped .in{transform:rotateX(180deg)}
+.face{grid-area:1/1;display:flex;flex-direction:column;padding:28px 32px;border-radius:18px;background:var(--card);backface-visibility:hidden}
+.face.b{background:#3a44a8;transform:rotateX(180deg)}
+.face p{font-size:26px;line-height:1.35;margin:auto 0}.face span{font-weight:500;font-size:15px}.face .hint{color:var(--soft);font-weight:400}.face.b .hint{color:#dfe3ff}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.opt{display:flex;align-items:center;gap:12px;padding:16px 20px;border-radius:12px;border:2px solid var(--line);font-weight:500}
+.opt.r svg{color:var(--amber)}.opt.k svg{color:var(--green)}.opt.r:hover,.opt.r.sel{border-color:var(--amber)}.opt.k:hover,.opt.k.sel{border-color:var(--green)}
+.row{display:flex;justify-content:flex-end;margin-top:16px}.link{display:inline-flex;gap:8px;align-items:center;color:#bcc4ff;font-weight:500;padding:8px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.big{padding:24px;border-radius:20px;background:var(--panel);border:2px solid var(--c);display:grid;gap:4px}.big:hover{background:#28274d}
+.big b{font-size:56px;line-height:1.1;font-weight:600;color:var(--c)}.big span:last-child{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:14px}
+@media(max-width:760px){.shell{display:block}nav{position:fixed;inset:auto 0 0;display:flex;background:#16143a;z-index:4;padding:6px}nav hr,nav .cap,nav .extra{display:none}nav button{flex-direction:column;gap:2px;font-size:13px;padding:8px}
+main{padding:12px 16px 110px}.top{padding:0 16px}.menu{right:16px}.hero{grid-template-columns:1fr}.hero .art{order:-1;height:190px}.art i{top:28px;height:138px}.stats{gap:8px}.stat{padding:12px;font-size:13px}.stat b{font-size:22px}
+.tiles{grid-template-columns:1fr 1fr;gap:12px}.tile{padding:8px}.tile span{padding:12px;font-size:15px}.focus{padding:12px 16px 40px}.ses{grid-template-columns:1fr auto}.ses .meter{grid-row:2;grid-column:1/3}.face{padding:22px}.face p{font-size:22px}.opt{padding:14px 12px;gap:8px}.big{padding:16px}.big b{font-size:44px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const cards=[['What does HTML do?','It gives a web page its structure and content.'],['What does CSS do?','It controls how a web page looks: layout, colours and fonts.'],['What does JavaScript add to a web page?','Behaviour. It reacts to the user and changes the page.'],['What is the DOM?','The tree of objects a browser builds from the HTML, which JavaScript can read and change.'],['What is the difference between let and const?','A let variable can be given a new value later. A const variable cannot.'],['What is responsive design?','Building a page so that it adapts to any screen size.'],['What does HTTP status 404 mean?','The server could not find the page or file that was requested.'],['What is a static site?','A site made of ready-made files that are sent to every visitor as they are.']];
+const past=[['Yesterday',5],['10 Dec',4],['9 Dec',3],['8 Dec',2]];
+let marks=['known','known','known','review','review','known','review','known'],pos=0,view='home',group='review',chosen=0,menu=false;
+const ic={home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',study:'<rect x="4" y="6" width="11" height="14" rx="2"/><path d="M9 3h9a2 2 0 0 1 2 2v11"/>',history:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',check:'<path d="M5 13l5 5L20 7"/>',redo:'<path d="M20 12a8 8 0 1 1-3-6l3 2M20 3v5h-5"/>',left:'<path d="M15 5l-7 7 7 7"/>',right:'<path d="M9 5l7 7-7 7"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',mix:'<path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/>'};
+const i=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ic[n]}</svg>`,count=m=>marks.filter(x=>x===m).length,name={review:'To review',known:'Known'},col={review:'var(--amber)',known:'var(--green)'};
+const go=(v,g)=>{view=v;if(g)group=g;menu=false;draw();scrollTo(0,0)};
+const start=()=>{marks=[];pos=0;go('study')};
+const flip=n=>`<button class="flip" onclick="this.classList.toggle('flipped')"><span class="in"><span class="face"><span>Question</span><p>${cards[n][0]}</p><span class="hint">Click to see the answer</span></span><span class="face b"><span>Answer</span><p>${cards[n][1]}</p><span class="hint">Click to see the question</span></span></span></button>`;
+const opts=(f,s)=>`<div class="opts"><button class="opt r ${s==='review'?'sel':''}" onclick="${f}('review')">${i('redo')}To review</button><button class="opt k ${s==='known'?'sel':''}" onclick="${f}('known')">${i('check')}Known</button></div>`;
+const tiles=m=>`<div class="tiles">${marks.map((x,n)=>x===m?`<button class="tile" style="--c:${col[m]}" onclick="chosen=${n};go('card')"><span>${cards[n][0]}<small>Card ${n+1}</small></span></button>`:'').join('')}</div>`;
+const session=([d,k])=>`<div class="ses"><span>${d}<br><span class="soft">Web development basics</span></span><div class="meter"><i style="width:${k/8*100}%"></i></div><span>${k} of 8</span></div>`;
+function mark(v){marks[pos++]=v;go(pos<8?'study':'summary')}
+function remark(v){marks[chosen]=v;go('group')}
+const pages={
+home:()=>`<h1>Welcome back, Player</h1><div class="hero"><div><span class="soft">Pick up where you left off</span><strong>Web development basics</strong><p class="soft">8 cards. You know ${count('known')} and have ${count('review')} to review.</p><button class="btn" onclick="start()">Start studying</button></div><div class="art"><i></i><i></i><i>?</i></div></div><div class="stats"><div class="stat"><b>4</b><span class="soft">day streak</span></div><div class="stat"><b>${count('known')} of 8</b><span class="soft">cards known</span></div><div class="stat"><b>4</b><span class="soft">sessions</span></div></div>${count('review')?'<h2>Cards to review</h2>'+tiles('review'):''}<h2>Recent sessions</h2><div class="list">${past.slice(0,3).map(session).join('')}</div>`,
+history:()=>`<h1>History</h1><p class="soft" style="margin:4px 0 24px">Known cards in each session</p><div class="list">${past.map(session).join('')}</div>`,
+summary:()=>`<h1>Session complete</h1><p class="soft">Open a group to go over its cards.</p><div class="sum">${['review','known'].map(m=>`<button class="big" style="--c:${col[m]}" onclick="go('group','${m}')"><span>${name[m]}</span><b>${count(m)}</b><span>See cards ${i('right')}</span></button>`).join('')}</div><button class="btn" onclick="start()">Restart</button> <button class="btn alt" onclick="go('home')">Home</button>`,
+group:()=>`<button class="back" onclick="go('summary')">${i('left')}Back to summary</button><h1 style="margin-bottom:24px">${name[group]} (${count(group)})</h1>${count(group)?tiles(group):'<p class="soft">No cards in this group.</p>'}`};
+function draw(){
+const top=`<header class="top"><div class="logo"><span class="mark"></span>Flashcards</div><button class="avatar" aria-label="User menu" onclick="menu=!menu;draw()">P</button>${menu?`<div class="menu"><b>Player</b><br><span class="soft">player@example.com</span><dl><dt>Day streak</dt><dd>4</dd><dt>Sessions</dt><dd>4</dd></dl><button class="link" style="padding:0" onclick="go('history')">See history ${i('right')}</button></div>`:''}</header>`;
+if(view==='study'||view==='card'){const s=view==='study';
+app.innerHTML=`<header class="top"><b style="font-weight:500">Web development basics</b><button aria-label="Close" style="margin-left:auto" onclick="go('${s?'home':'group'}')">${i('x')}</button></header><div class="focus">${s?`<div class="prog"><div class="track"><div class="fill" style="width:${(pos+1)/8*100}%"><span class="dot">${pos+1}</span></div></div><span class="dot">8</span></div>`:`<button class="back" onclick="go('group')">${i('left')}Back to cards</button>`}${flip(s?pos:chosen)}${opts(s?'mark':'remark',s?'':marks[chosen])}${s?`<div class="row"><button class="link" onclick="cards.sort(()=>Math.random()-.5);start()">${i('mix')}Shuffle</button></div>`:''}</div>`;return}
+const nb=(v,l,a)=>`<button class="${view===v?'on':''}" onclick="${a||`go('${v}')`}">${i(v)}${l}</button>`;
+app.innerHTML=top+`<div class="shell"><nav>${nb('home','Home')}${nb('study','Study','start()')}${nb('history','History')}<hr><p class="cap soft">Your cards</p>${['review','known'].map(m=>`<button class="extra ${view==='group'&&group===m?'on':''}" onclick="go('group','${m}')">${i(m==='review'?'redo':'check')}${name[m]}<b style="background:${col[m]}">${count(m)}</b></button>`).join('')}</nav><main>${pages[view]()}</main></div>`}
+const app=document.getElementById('app');draw();
+</script>
+</body>
+</html>

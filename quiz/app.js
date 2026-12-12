@@ -1,18 +1,15 @@
 (() => {
   const ROUND_SIZE = 10;
-  const GEMS_PER_CORRECT = 50;
   const RING_LENGTH = 2 * Math.PI * 19;
-  const STORE = { gems: "fq.gems", history: "fq.history", days: "fq.dailyDays", saved: "fq.saved" };
-  const STREAK_BONUS_EVERY = 7;
-  const STREAK_BONUS = 200;
+  const STORE = { history: "fq.history", days: "fq.dailyDays", saved: "fq.saved" };
 
   // Game modes. A category round uses `category` instead of a mode.
   const MODES = {
-    mix: { title: "Solo Mix", icon: "🎲", bg: "#f1eeff", seconds: 15, multiplier: 1 },
-    daily: { title: "Daily Quiz", icon: "📅", bg: "#fff0ea", seconds: 15, multiplier: 1 },
-    blitz: { title: "Blitz", icon: "⚡", bg: "#e6f8f6", seconds: 7, multiplier: 2 },
-    review: { title: "Review", icon: "🔖", bg: "#fff0ea", seconds: 15, multiplier: 1 },
-    category: { seconds: 15, multiplier: 1 },
+    mix: { title: "Solo Mix", icon: "🎲", bg: "#f1eeff", seconds: 15 },
+    daily: { title: "Daily Quiz", icon: "📅", bg: "#fff0ea", seconds: 15 },
+    blitz: { title: "Blitz", icon: "⚡", bg: "#e6f8f6", seconds: 7 },
+    review: { title: "Review", icon: "🔖", bg: "#fff0ea", seconds: 15 },
+    category: { seconds: 15 },
   };
 
   const $ = (id) => document.getElementById(id);
@@ -26,7 +23,6 @@
   const el = {
     tabbar: $("tabbar"),
     toast: $("toast"),
-    gemCount: $("gem-count"),
     dailyBadge: $("daily-badge"),
     categories: $("categories"),
     recent: $("recent"),
@@ -48,7 +44,6 @@
     score: $("score"),
     scoreTotal: $("score-total"),
     resultMsg: $("result-msg"),
-    earned: $("earned"),
     review: $("review"),
   };
 
@@ -64,7 +59,6 @@
   const save = (key, value) => {
     try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode */ }
   };
-  let gems = load(STORE.gems, 0);
   let history = load(STORE.history, []); // newest first
   // Missed questions, by question text (newest first). Unknown ones are dropped.
   let saved = load(STORE.saved, []).filter((t) => QUESTIONS.some((q) => q.question === t));
@@ -125,12 +119,10 @@
     $("streak-count").textContent = streak;
     document.querySelector(".banner.streak").classList.toggle("cold", streak === 0);
 
-    const toBonus = STREAK_BONUS_EVERY - (streak % STREAK_BONUS_EVERY);
-    const bonusText = `${toBonus} day${toBonus === 1 ? "" : "s"} to +${STREAK_BONUS} gems`;
     $("streak-sub").textContent = done
-      ? `Done for today ✓ · ${bonusText}`
+      ? "Done for today ✓ — come back tomorrow"
       : streak
-        ? `Play today to keep it going! · ${bonusText}`
+        ? "Play today to keep it going!"
         : "Play the Daily Quiz to start a streak";
     $("btn-streak").textContent = done ? "Practice again" : "Play today's quiz";
 
@@ -211,7 +203,6 @@
 
   /* ---------- Home ---------- */
   function renderHome() {
-    el.gemCount.textContent = gems;
     el.dailyBadge.hidden = !dailyDoneToday();
     renderStreak();
 
@@ -284,7 +275,6 @@
   function renderProfile() {
     const correct = history.reduce((n, g) => n + g.score, 0);
     const asked = history.reduce((n, g) => n + g.total, 0);
-    $("profile-gems").textContent = gems;
     $("stat-played").textContent = history.length;
     $("stat-accuracy").textContent = asked ? `${Math.round((correct / asked) * 100)}%` : "0%";
     $("stat-correct").textContent = correct;
@@ -311,12 +301,11 @@
   }
 
   $("btn-reset").addEventListener("click", () => {
-    if (!confirm("Reset all gems, history and records? This cannot be undone.")) return;
-    gems = 0;
+    if (!confirm("Reset your history, streak and saved questions? This cannot be undone.")) return;
     history = [];
     setSaved([]);
     dailyDays = [];
-    [STORE.gems, STORE.history, STORE.days, STORE.saved].forEach((k) => {
+    [STORE.history, STORE.days, STORE.saved].forEach((k) => {
       try { localStorage.removeItem(k); } catch { /* ignore */ }
     });
     renderProfile();
@@ -324,7 +313,7 @@
   });
 
   /* ---------- Quiz ---------- */
-  let session = null; // { mode, category, seconds, gemsPerCorrect }
+  let session = null; // { mode, category, seconds }
   let order = [];
   let index = 0;
   let score = 0;
@@ -335,7 +324,6 @@
 
   function start(mode, category = null) {
     const cfg = MODES[mode] || MODES.mix;
-    let gemsPerCorrect = GEMS_PER_CORRECT * cfg.multiplier;
 
     if (mode === "category") {
       order = shuffle(QUESTIONS.filter((q) => q.category === category));
@@ -348,15 +336,12 @@
       }
     } else if (mode === "daily") {
       order = shuffle(QUESTIONS, seededRandom(todayKey())).slice(0, ROUND_SIZE);
-      if (dailyDoneToday()) {
-        gemsPerCorrect = 0;
-        toast("Already played today — practice round, no gems");
-      }
+      if (dailyDoneToday()) toast("Already played today — practice round");
     } else {
       order = shuffle(QUESTIONS).slice(0, ROUND_SIZE);
     }
 
-    session = { mode, category, seconds: cfg.seconds, gemsPerCorrect };
+    session = { mode, category, seconds: cfg.seconds };
     index = 0;
     score = 0;
     answers = [];
@@ -459,7 +444,7 @@
       el.feedback.textContent = "⏰ Time's up!";
       el.feedback.classList.add("is-wrong");
     } else if (correct) {
-      el.feedback.textContent = session.gemsPerCorrect ? `Correct! +${session.gemsPerCorrect} gems` : "Correct!";
+      el.feedback.textContent = "Correct!";
       el.feedback.classList.add("is-correct");
     } else {
       el.feedback.textContent = "Incorrect";
@@ -481,31 +466,23 @@
   function showResults() {
     const total = order.length;
     const pct = score / total;
-    let earned = score * session.gemsPerCorrect;
     let streakNote = "";
     if (session.mode === "daily" && !dailyDoneToday()) {
       dailyDays.push(todayKey());
       save(STORE.days, dailyDays);
       const streak = currentStreak();
       streakNote = `🔥 ${streak}-day streak!`;
-      if (streak % STREAK_BONUS_EVERY === 0) {
-        earned += STREAK_BONUS;
-        streakNote += ` +${STREAK_BONUS} bonus gems`;
-      }
     }
-    gems += earned;
-    save(STORE.gems, gems);
     $("streak-note").textContent = streakNote;
     $("streak-note").hidden = !streakNote;
 
-    history.unshift({ mode: session.mode, category: session.category, score, total, gems: earned, date: Date.now() });
+    history.unshift({ mode: session.mode, category: session.category, score, total, date: Date.now() });
     history = history.slice(0, 200);
     save(STORE.history, history);
 
     el.resultCategory.textContent = describe(session).title;
     el.score.textContent = score;
     el.scoreTotal.textContent = total;
-    el.earned.textContent = earned;
 
     let emoji, msg;
     if (pct === 1) [emoji, msg] = ["🏆", "Perfect score — flawless!"];
@@ -555,8 +532,10 @@
   $("btn-restart").addEventListener("click", () => start(session.mode, session.category));
   el.next.addEventListener("click", next);
 
-  // Old versions stored "fq.recent"; it is replaced by "fq.history".
-  try { localStorage.removeItem("fq.recent"); } catch { /* ignore */ }
+  // Keys from older versions: "fq.recent" (now "fq.history") and "fq.gems" (removed).
+  ["fq.recent", "fq.gems"].forEach((k) => {
+    try { localStorage.removeItem(k); } catch { /* ignore */ }
+  });
 
   $("btn-review").addEventListener("click", () => start("review"));
 

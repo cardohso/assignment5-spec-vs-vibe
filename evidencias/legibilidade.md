@@ -22,7 +22,7 @@ Os dois membros deram só a nota global, sem as notas por critério.
 | Membro 2 (piloto das Flashcards) | 4 | 4 |
 | **Média** | **3,0** | **4,0** |
 
-**Membro 1:** "Atribuo 4 valores ao spec-driven e 2 valores ao vibe coded, …" *(justificação por completar)*
+**Membro 1:** "Atribuo 4 valores ao spec-driven e 2 valores ao vibe coded. O ficheiro do Quiz tem mais do dobro das linhas, mistura num só sítio a lógica do jogo, o editor de quizzes, o perfil e os modos extra, e tem várias funções longas (por exemplo, `validateDraft` com cerca de 90 linhas). Para tornar o tempo por pergunta configurável, encontra-se o valor depressa, mas é difícil perceber o que mais seria afetado. O das Flashcards é curto, as funções são pequenas e percebe-se o fluxo de uma ponta à outra." *(texto proposto pela IA a partir de medições dos dois ficheiros e aprovado pelo membro 1)*
 
 **Membro 2:** "Atribuo 4 valores a ambos. O código é de fácil compreensão, possui comentários que possibilitam uma leitura mais fluida e variáveis com nomes que fazem sentido no contexto em que são utilizadas, o que permitiria a outra pessoa trabalhar a partir desta codebase. No entanto, considero que seria boa prática separar os diferentes componentes do código em múltiplos ficheiros."
 

@@ -195,7 +195,9 @@
       node.classList.toggle("active", key === name);
       if (key === name) node.scrollTop = 0;
     });
-    el.tabbar.classList.toggle("hidden", ["quiz", "result", "editor"].includes(name));
+    const noNav = ["quiz", "result", "editor"].includes(name);
+    el.tabbar.classList.toggle("hidden", noNav);
+    el.tabbar.closest(".phone").classList.toggle("no-nav", noNav);
     el.tabbar.querySelectorAll("[data-go]").forEach((b) => {
       b.classList.toggle("active", b.dataset.go === name);
     });
@@ -225,7 +227,7 @@
 
     el.recent.innerHTML = "";
     if (!history.length) {
-      el.recent.innerHTML = `<li class="empty">No quizzes yet — pick a category to play.</li>`;
+      el.recent.innerHTML = `<li class="empty empty-row">No quizzes yet — pick a category to play.</li>`;
       return;
     }
     history.slice(0, 5).forEach((g) => {
@@ -254,7 +256,7 @@
     list.innerHTML = "";
     if (!customQuizzes.length) {
       const li = document.createElement("li");
-      li.style.boxShadow = "none";
+      li.className = "empty-row";
       li.innerHTML = `<button class="mq-empty" type="button">+ Create your first quiz</button>`;
       li.firstChild.addEventListener("click", () => openEditor());
       list.appendChild(li);

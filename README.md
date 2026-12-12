@@ -4,7 +4,7 @@ Metodologias de Desenvolvimento de Software · Equipa 9
 
 | App | Método | Pasta | URL |
 |---|---|---|---|
-| Flash Quiz | Vibe Coding | [`quiz/`](quiz/) | _por preencher_ |
+| Flash Quiz | Vibe Coding | [`quiz/`](quiz/) | https://flash-quiz-equipa9.netlify.app |
 | Study Flashcards | Spec-Driven (GitHub Spec Kit) | [`flashcards/`](flashcards/) | _por preencher_ |
 
 ## Estrutura

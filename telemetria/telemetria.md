@@ -135,7 +135,7 @@ Detalhe da ronda 1 (desktop 1280×800 e 375×812):
 ## App 2 — Spec-Driven (Piloto: membro 2)
 
 **App:** Study Flashcards · **URL final:** https://flashcards-equipa9.netlify.app (o URL original, https://study-flashcards-spec.netlify.app, ficou com a versão sem a correção do selo)
-**Início:** 15:59 · **Fim:** 17:49 (site público) · **Pausas:** não declaradas (o piloto ainda tem de confirmar) → **110 min brutos** (94 min até ao último push, às 17:33)
+**Início:** 15:59 · **Fim:** 17:49 (site público) · **Pausas:** ~11 min (17:33–17:44, confirmada pelo piloto) → **~99 min líquidos** (110 min brutos; 94 min até ao último push, às 17:33)
 
 ### Resumo
 | Métrica | Valor |
@@ -281,7 +281,7 @@ Detalhe da ronda 1 (desktop 1280×800 e 375×812):
 
 | Métrica | Vibe (Quiz) | Spec (Flashcards) |
 |---|---|---|
-| Tempo total | ~72 min líquidos (76 brutos) | 110 min brutos (pausas por confirmar); 94 até ao push |
+| Tempo total | ~72 min líquidos (76 brutos) | ~99 min líquidos (110 brutos); 94 até ao push |
 | Tempo até cumprir os 7 critérios (1.ª vez) | **4 min** | 72 min (depois do redesign); a v1 tinha 6/7 aos 29 min |
 | Nº de prompts | 36 (15 de desenvolvimento) | 22 (12 deles eram só "sim, avança/aprovado") |
 | Episódios de retrabalho | **6** (2 de design + 4 funcionalidades retiradas) | **4** (1 só em documentos, antes do código) |
@@ -337,5 +337,5 @@ Gráficos: `relatorio/graficos.html` (interativo, com tabela de dados) e `relato
 7. **Spec: um único commit** para specify → implement, em vez de um por fase; o histórico das fases só existe no transcript. O transcript da sessão da constitution perdeu-se.
 8. **Spec: o texto do guia para o `/speckit.plan` não foi usado** (pedido em linguagem natural); o plano escolheu a mesma stack.
 9. **Spec: plugins `superpowers` e `i-have-adhd` ativos**, com o brainstorming do `superpowers` a correr às 16:38, fora do fluxo do Spec Kit. *Por confirmar:* se a sessão Vibe tinha os mesmos plugins (a mesma máquina do membro 1 tem o `superpowers`). Se só um lado os tinha, é uma assimetria entre as condições.
-10. **Pausas da sessão Spec não confirmadas** pelo piloto; os 110 min são brutos.
+10. **Pausa da sessão Spec confirmada só depois da sessão** pelo piloto: ~11 min (17:33–17:44), entre o push e o pedido de publicação no Netlify. Os outros intervalos longos (16:02–16:09, 16:28–16:37 e 16:38–16:46) foram trabalho de revisão e correção das specs e contam para o tempo.
 11. **Novo deploy dos Flashcards num site diferente, por fim com a pasta certa (ronda 3)** (`flashcards-equipa9` em vez de `study-flashcards-spec`), feito pelo membro 1 e com a pasta errada (ver DS5). O URL a entregar tem de ser decidido.

@@ -46,6 +46,8 @@ figcaption { font-size: 8.8pt; color: #555; margin-top: 4pt; }
 .page-break { break-before: page; }
 code { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: #f3f3f1; padding: 0 2pt; border-radius: 2pt; }
 .fill { display: inline-block; min-width: 22mm; border-bottom: 1px dotted #999; }
+.refs p { hyphens: manual; }
+.nw { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -93,7 +95,7 @@ code { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: #
 <h3>2.1 Vibe coding</h3>
 <p>Karpathy (2025) descreveu o vibe coding como esquecer que o código existe e deixar o agente tratar de tudo, e disse que servia para projetos descartáveis de fim de semana. O primeiro estudo sobre esta prática (Sarkar &amp; Drosos, 2025) mostra um ciclo de pedir, correr, olhar por alto e corrigir. Mostra também que saber programar continua a ser preciso: serve para dar contexto ao agente e avaliar depressa o que ele produz.</p>
 <h3>2.2 Spec-Driven Development</h3>
-<p>No SDD, a referência deixa de ser o código e passa a ser o que foi escrito sobre o que se quer (GitHub, 2025a). O GitHub Spec Kit, que usámos, segue as fases <i>constitution → specify → plan → tasks → implement</i>, e cada fase produz um documento guardado no repositório (GitHub, 2025b). Böckeler (2025) distingue três níveis: a spec só orienta o arranque (<i>spec-first</i>), a spec é mantida ao longo do projeto (<i>spec-anchored</i>), ou só se edita a spec e o código é gerado a partir dela (<i>spec-as-source</i>). Avisa também que as specs tendem a ficar desatualizadas. A AWS propõe uma ideia parecida, o AI-DLC: a IA propõe e uma pessoa aprova em cada fase (Amazon Web Services, 2025).</p>
+<p>No SDD, a referência deixa de ser o código e passa a ser o que foi escrito sobre o que se quer (GitHub, 2025a). O GitHub Spec Kit, que usámos, segue as fases <i class="nw">constitution → specify → plan → tasks → implement</i>, e cada fase produz um documento guardado no repositório (GitHub, 2025b). Böckeler (2025) distingue três níveis: a spec só orienta o arranque (<i>spec-first</i>), a spec é mantida ao longo do projeto (<i>spec-anchored</i>), ou só se edita a spec e o código é gerado a partir dela (<i>spec-as-source</i>). Avisa também que as specs tendem a ficar desatualizadas. A AWS propõe uma ideia parecida, o AI-DLC: a IA propõe e uma pessoa aprova em cada fase (Amazon Web Services, 2025).</p>
 <h3>2.3 O que diz a investigação</h3>
 <p>Os estudos não concordam entre si. Numa tarefa pequena e bem definida, quem usou IA foi 55,8% mais rápido (Peng et al., 2023). Num estudo com programadores experientes em projetos reais, a IA tornou-os 19% mais lentos, embora eles achassem que tinham sido mais rápidos (Becker et al., 2025). O relatório DORA 2025 conclui que a IA amplifica as práticas que a equipa já tem, boas ou más, e que quase toda a gente a usa, mas poucos confiam muito no que ela produz (DORA, 2025). Há também sinais de mais código duplicado e menos refatoração com assistentes de IA (GitClear, 2025).</p>
 <p>Usamos na conclusão uma ideia antiga de Brooks (1987): no software há dificuldades acidentais (escrever o código) e essenciais (decidir o que construir).</p>
@@ -155,7 +157,7 @@ code { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: #
 <tr><td>16:04–16:14</td><td>"Quero que fique igual a este": o design é copiado e os botões ficam só decorativos; o agente propõe alternativas</td><td>16:09 plano · 16:13 tarefas (17) · 16:18 testes automáticos acrescentados antes de haver código (22 tarefas)</td></tr>
 <tr><td>16:19–16:37</td><td>Saved e Daily Streak; Spin, Leaderboard, gemas e revisão de erradas são feitos e depois retirados</td><td>16:20–16:28 primeira versão (6/7, 24 testes); 16:37 pedido de design novo e mais funcionalidades</td></tr>
 <tr><td>16:39–17:06</td><td>Publicação presa ~10 min; 16:53 "é para PC e telemóvel?" → layout para PC; 17:06 publicado</td><td>16:46 propostas de design; 16:51 spec, plano e tarefas atualizados antes do código; 17:11 7/7 (30 testes)</td></tr>
-<tr><td>17:16–17:49</td><td>—</td><td>17:20 app completa (74 testes); 17:24 correção feita pela ordem spec → testes → código; 17:49 publicado</td></tr>
+<tr><td>17:16–17:49</td><td>—</td><td>17:20 app completa (74 testes); 17:24 correção feita pela ordem <span class="nw">spec → testes → código</span>; 17:49 publicado</td></tr>
 </table>
 
 <h2>5. Análise por eixo</h2>
@@ -169,7 +171,7 @@ code { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: #
 
 <h3>5.2 Retrabalho</h3>
 <p><b>Números.</b> <span class="v">Vibe</span>: 6 vezes, todas em código (2 designs refeitos e 4 funcionalidades retiradas). <span class="s">Spec</span>: 4 vezes. Uma delas (16:18, acrescentar testes) custou 2 minutos e só mexeu em documentos. A maior (o design novo) foi feita pela ordem spec → plano → tarefas → código.</p>
-<p><b>Episódio.</b> No Vibe, a revisão de perguntas erradas, feita às 16:19, foi deitada fora às 16:33, depois de um mal-entendido sobre o que o separador "Saved" devia fazer (2 prompts só para esclarecer). No Spec, às 17:24, o responsável pelas Flashcards reparou que o histórico vinha com sessões inventadas. Estavam na spec que ele próprio tinha aprovado. A correção seguiu a ordem spec → testes → código.</p>
+<p><b>Episódio.</b> No Vibe, a revisão de perguntas erradas, feita às 16:19, foi deitada fora às 16:33, depois de um mal-entendido sobre o que o separador "Saved" devia fazer (2 prompts só para esclarecer). No Spec, às 17:24, o responsável pelas Flashcards reparou que o histórico vinha com sessões inventadas. Estavam na spec que ele próprio tinha aprovado. A correção seguiu a ordem <span class="nw">spec → testes → código</span>.</p>
 <p><b>Leitura.</b> O número de vezes é parecido (6 contra 4). A diferença está no custo: no Spec, parte do retrabalho foi em texto, que é barato de mudar; no Vibe foi sempre em código já escrito, que pode deixar restos. Böckeler (2025) diz o mesmo: quando a spec é mantida, é nela que se faz a manutenção.</p>
 <div class="verdict">Veredito: <span class="s">Spec</span>, com menos retrabalho e mais barato. Mas nos dois houve retrabalho por mudarmos de ideias, e isso nenhum método evita.</div>
 
@@ -288,7 +290,7 @@ code { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: #
 <h2 class="page-break">Anexo B. Notas de legibilidade</h2>
 <p>Cada um de nós leu sozinho <code>quiz/app.js</code> (808 linhas) e <code>flashcards/public/app.js</code> (303 linhas), sem correr as apps, e deu uma nota global de 1 a 5 (protocolo em <code>evidencias/legibilidade.md</code>). Atenção: cada um conhece melhor o código da app de que foi responsável.</p>
 <table>
-<tr><th>Avaliador</th><th class="n">Quiz (Vibe)</th><th class="n">Flashcards (Spec)</th><th>Justificação</th></tr>
+<tr><th style="width:27%">Avaliador</th><th class="n">Quiz (Vibe)</th><th class="n">Flashcards (Spec)</th><th>Justificação</th></tr>
 <tr><td>Responsável pelo Quiz</td><td class="n">2</td><td class="n">4</td><td>O ficheiro do Quiz tem mais do dobro das linhas, mistura num só sítio a lógica do jogo, o editor de quizzes, o perfil e os modos extra, e tem várias funções longas (por exemplo, <code>validateDraft</code> com cerca de 90 linhas). Para tornar o tempo por pergunta configurável, encontra-se o valor depressa, mas é difícil perceber o que mais seria afetado. O das Flashcards é curto, as funções são pequenas e percebe-se o fluxo de uma ponta à outra.</td></tr>
 <tr><td>Responsável pelas Flashcards</td><td class="n">4</td><td class="n">4</td><td>Os dois códigos são fáceis de compreender, com comentários que tornam a leitura fluida e variáveis com nomes que fazem sentido no contexto, o que permitiria a outra pessoa continuar o trabalho. Seria boa prática separar os componentes em vários ficheiros.</td></tr>
 <tr><th>Média</th><th class="n">3,0</th><th class="n">4,0</th><th></th></tr>

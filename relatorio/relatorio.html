@@ -86,7 +86,7 @@ code { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: #
 
 <h2>1. Introdução</h2>
 <p>Com um agente de IA é hoje possível construir uma aplicação apenas a descrever o que se quer, sem plano e sem especificação. Esta prática ficou conhecida como <i>vibe coding</i> (Karpathy, 2025). A alternativa disciplinada é o <i>Spec-Driven Development</i> (SDD): primeiro especificar o que se quer, depois planear e dividir em tarefas, e só então pedir ao agente que implemente (GitHub, 2025a).</p>
-<p>Este trabalho pergunta: <b>na era dos agentes de IA, o método ainda importa?</b> Para responder, a equipa construiu duas aplicações web pequenas e comparáveis com o mesmo agente, uma com cada método. Registou telemetria durante o desenvolvimento e comparou as duas experiências em oito eixos fixos.</p>
+<p>Se um agente consegue escrever a aplicação sozinho, vale ainda a pena especificá-la primeiro? Por outras palavras: <b>na era dos agentes de IA, o método ainda importa?</b> Para o testar, cada membro da equipa construiu uma de duas aplicações web semelhantes, com o mesmo agente, uma em Vibe Coding e outra em Spec-Driven. Durante o desenvolvimento registámos tempos, prompts, retrabalho e defeitos, e no fim comparámos as duas experiências nos oito eixos pedidos pelo enunciado.</p>
 <p>A resposta curta da equipa é <b>sim, mas não pela razão que esperávamos</b>. O método não tornou o desenvolvimento mais rápido nem travou a vontade de acrescentar funcionalidades. O que mudou foi <i>onde</i> as decisões foram tomadas (de forma explícita, num documento, ou implícita, no código) e <i>onde</i> o retrabalho custou (em texto, antes do código, ou em código já feito). As secções seguintes mostram a evidência.</p>
 
 <h2>2. Enquadramento</h2>

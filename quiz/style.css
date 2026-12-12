@@ -74,7 +74,7 @@ svg.fill { fill: currentColor; stroke: none; }
 .screen.enter { animation: fade 0.25s ease-out; }
 @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-#screen-quiz, #screen-result { padding-bottom: 22px; }
+#screen-quiz, #screen-result, #screen-editor { padding-bottom: 22px; }
 
 /* ---------- Shared bits ---------- */
 .avatar {
@@ -547,8 +547,27 @@ svg.fill { fill: currentColor; stroke: none; }
 .reset-btn { margin-top: 22px; min-height: 48px; font-size: 1rem; }
 
 
-/* ---------- Saved ---------- */
-#btn-review { margin-bottom: 16px; }
+/* ---------- Saved (favourite quizzes) ---------- */
+.fav-btn {
+  margin-left: auto;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  color: #b3b8c3;
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s, transform 0.15s;
+}
+.fav-btn:hover { background: var(--orange-soft); color: var(--orange); }
+.fav-btn[aria-pressed="true"] { color: var(--orange); }
+.fav-btn[aria-pressed="true"] svg { fill: currentColor; }
+.fav-btn.pop { transform: scale(1.25); }
+.top-bar h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.saved-list li { cursor: pointer; }
+.saved-list li:hover { background: var(--orange-soft); }
 .saved-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .saved-list li {
   display: flex;
@@ -575,23 +594,143 @@ svg.fill { fill: currentColor; stroke: none; }
   cursor: pointer;
 }
 .saved-list .s-remove:hover { color: var(--bad); background: #ffecef; }
-.tab-item { position: relative; }
-.tab-badge {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
-  display: grid;
-  place-items: center;
-  border-radius: 999px;
-  font-size: 0.7rem;
-  font-weight: 700;
+
+
+/* ---------- My Quizzes ---------- */
+.new-btn {
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
   color: #fff;
-  background: var(--pink);
+  font-weight: 600;
+  background: var(--orange);
+  box-shadow: 0 4px 10px rgba(255, 106, 61, 0.35);
+  cursor: pointer;
 }
-.tab-item.active .tab-badge { display: none; }
+.new-btn:hover { background: var(--orange-dark); }
+.my-quizzes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.my-quizzes li { display: flex; align-items: stretch; border-radius: 10px; background: var(--surface); box-shadow: var(--shadow-sm); }
+.mq-play {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 10px 0 0 10px;
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+}
+.mq-play:hover { background: var(--orange-soft); }
+.mq-icon { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; font-size: 1.25rem; background: var(--orange-soft); }
+.mq-text { display: grid; line-height: 1.2; min-width: 0; }
+.mq-text strong { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mq-text span { font-size: 0.85rem; color: var(--muted); }
+.mq-edit {
+  flex: none;
+  width: 48px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  border-radius: 0 10px 10px 0;
+  font-size: 1.1rem;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+}
+.mq-edit:hover { color: var(--orange); background: var(--orange-soft); }
+.mq-empty {
+  width: 100%;
+  padding: 18px;
+  border: 2px dashed #f3c7b6;
+  border-radius: 10px;
+  color: var(--orange);
+  font-size: 1rem;
+  font-weight: 600;
+  background: transparent;
+  cursor: pointer;
+}
+.mq-empty:hover { background: var(--orange-soft); }
+
+/* ---------- Editor ---------- */
+.editor { display: flex; flex-direction: column; flex: 1; }
+.field { display: grid; gap: 6px; margin-bottom: 16px; }
+.field-label { font-size: 0.9rem; font-weight: 600; color: #555b68; }
+.editor input[type="text"], .editor textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.editor textarea { resize: vertical; min-height: 60px; }
+.editor input[type="text"]:focus, .editor textarea:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255, 106, 61, 0.18); }
+.editor .invalid { border-color: var(--bad) !important; }
+
+.icon-picker { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.icon-picker button {
+  aspect-ratio: 1;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  font-size: 1.3rem;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+.icon-picker button[aria-checked="true"] { border-color: var(--orange); background: var(--orange-soft); }
+
+.editor-head { margin-top: 6px; }
+.editor-head small { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+.q-editor-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.q-card { padding: 14px; border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-sm); }
+.q-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.q-card-head strong { font-weight: 600; }
+.q-remove {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+}
+.q-remove:hover { color: var(--bad); background: #ffecef; }
+.opt-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.opt-row input[type="radio"] { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--ok); cursor: pointer; }
+.opt-row input[type="text"] { padding: 10px 12px; box-shadow: none; }
+.opt-hint { margin: 8px 0 0; font-size: 0.8rem; color: var(--muted); }
+
+.add-q {
+  margin-top: 14px;
+  padding: 14px;
+  border: 2px dashed #f3c7b6;
+  border-radius: 10px;
+  color: var(--orange);
+  font-size: 1rem;
+  font-weight: 600;
+  background: transparent;
+  cursor: pointer;
+}
+.add-q:hover { background: var(--orange-soft); }
+.editor-error { margin: 14px 0 0; padding: 10px 14px; border-radius: 10px; color: #c92f3a; font-weight: 600; background: #ffecef; }
+.btn-danger {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--bad);
+  background: #ffecef;
+  cursor: pointer;
+}
+.btn-danger:hover { background: #ffdde2; }
 
 /* ---------- Small phones ---------- */
 @media (max-width: 370px) {

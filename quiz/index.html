@@ -48,6 +48,12 @@
       </div>
       <div id="categories" class="cats"></div>
 
+      <div class="row-head">
+        <h2>My Quizzes</h2>
+        <button class="new-btn" type="button" id="btn-new-quiz">+ New</button>
+      </div>
+      <ul id="my-quizzes" class="my-quizzes"></ul>
+
       <div class="banner streak">
         <div class="banner-copy">
           <p class="banner-title"><span id="streak-count">0</span>-day<br />streak</p>
@@ -66,21 +72,55 @@
       <ul id="recent" class="recent"></ul>
     </section>
 
+    <!-- ============ EDITOR ============ -->
+    <section id="screen-editor" class="screen" aria-label="Quiz editor">
+      <header class="top-bar">
+        <button class="back-btn" type="button" id="btn-editor-back" aria-label="Back">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+        </button>
+        <h1 id="editor-heading">New Quiz</h1>
+      </header>
+
+      <form id="editor-form" class="editor" novalidate>
+        <label class="field">
+          <span class="field-label">Quiz title</span>
+          <input id="quiz-name" type="text" maxlength="40" placeholder="e.g. Portuguese history" autocomplete="off" />
+        </label>
+
+        <div class="field">
+          <span class="field-label">Icon</span>
+          <div id="icon-picker" class="icon-picker" role="radiogroup" aria-label="Quiz icon"></div>
+        </div>
+
+        <div class="row-head editor-head">
+          <h2>Questions <small id="q-total"></small></h2>
+        </div>
+        <ol id="q-editor-list" class="q-editor-list"></ol>
+        <button id="btn-add-q" class="add-q" type="button">+ Add question</button>
+
+        <p id="editor-error" class="editor-error" role="alert" hidden></p>
+
+        <div class="screen-foot stack">
+          <button class="btn-primary" type="submit">Save quiz</button>
+          <button id="btn-delete-quiz" class="btn-danger" type="button" hidden>Delete quiz</button>
+        </div>
+      </form>
+    </section>
+
     <!-- ============ SAVED ============ -->
-    <section id="screen-saved" class="screen" aria-label="Saved questions">
+    <section id="screen-saved" class="screen" aria-label="Saved quizzes">
       <header class="top-bar">
         <button class="back-btn" type="button" data-go="home" aria-label="Back">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
         </button>
         <div>
           <h1>Saved</h1>
-          <p class="top-sub">Questions you missed — get them right to clear them</p>
+          <p class="top-sub">Your favourite quizzes</p>
         </div>
       </header>
 
-      <button id="btn-review" class="btn-primary" type="button">Practice saved questions</button>
       <ul id="saved-list" class="saved-list"></ul>
-      <p id="saved-empty" class="empty-note" hidden>Nothing saved yet. Questions you get wrong or run out of time on will show up here.</p>
+      <p id="saved-empty" class="empty-note" hidden>No favourites yet. Tap the 🔖 button while playing a quiz to save it here.</p>
     </section>
 
     <!-- ============ PROFILE ============ -->
@@ -121,6 +161,9 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
         </button>
         <h1 id="quiz-title">Daily Quiz</h1>
+        <button class="fav-btn" type="button" aria-pressed="false" aria-label="Save to favourites">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" /></svg>
+        </button>
       </header>
 
       <div class="q-row">
@@ -154,6 +197,9 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
         </button>
         <h1 id="result-category">Results</h1>
+        <button class="fav-btn" type="button" aria-pressed="false" aria-label="Save to favourites">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" /></svg>
+        </button>
       </header>
 
       <div class="result-hero">

@@ -1,50 +1,51 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Flashcards Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Static Single-Page App
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+- The app MUST be a single page made only of static files.
+- The app MUST NOT have or depend on a backend: no server code, serverless functions, database
+  or runtime API.
+- The app MUST be deployable on Netlify as static files.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+Rationale: static files are the smallest thing that can be hosted, and there is no server to run.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Simplicity First
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+- The goal is to meet the feature spec's acceptance criteria, not polish.
+- Every piece of work MUST trace to an acceptance criterion or to a rule in this constitution.
+- Features, abstractions and visual refinements that no criterion requires MUST NOT be added.
+- When two approaches both meet the criteria, the simpler one MUST be chosen.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Rationale: effort beyond the acceptance criteria adds cost without serving the goal.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Responsive by Default
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- Every feature MUST be fully usable at a 375px wide mobile viewport and at desktop width.
+- Content MUST NOT overflow horizontally at either size.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Rationale: mobile and desktop are both required targets, so neither is an afterthought.
+
+## Technical Constraints
+
+- Any dependency or build step MUST be justified in the plan by a criterion it helps meet.
+- If a build step is used, its output MUST be static files that Netlify can serve.
+
+## Development Workflow
+
+- The spec MUST state testable acceptance criteria before planning starts.
+- A feature is done when every acceptance criterion has been checked in a browser, at 375px and at
+  desktop width. Work stops there.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- This constitution takes precedence over other project practices.
+- Amendments are made by editing this file, with the project owner's approval, a version bump and
+  an updated amendment date.
+- Versioning follows semantic versioning: MAJOR for removing or redefining a principle, MINOR for
+  adding a principle or section, PATCH for clarifications.
+- Each plan MUST be checked against these principles. Any violation MUST be removed or justified in
+  the plan.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-12 | **Last Amended**: 2026-12-12

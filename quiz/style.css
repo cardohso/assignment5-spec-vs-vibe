@@ -862,6 +862,23 @@ svg.fill { fill: currentColor; stroke: none; }
   .my-quizzes, .recent, .saved-list { grid-template-columns: repeat(3, 1fr); }
 }
 
+/* ================================================================
+   Netlify badge: the free plan adds a fixed "Powered by Netlify"
+   iframe (about 202x64px) at the bottom right. Make room for it so
+   it never covers the bottom menu, buttons or toast.
+   ================================================================ */
+@media (max-width: 1023px) {
+  body:has(#nl-badge-frame) .tabbar { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+  body:has(#nl-badge-frame) .phone:not(.no-nav) .screen { padding-bottom: 186px; }
+  body:has(#nl-badge-frame) .phone:not(.no-nav) .toast { bottom: 162px; }
+  body:has(#nl-badge-frame) #screen-quiz,
+  body:has(#nl-badge-frame) #screen-result,
+  body:has(#nl-badge-frame) #screen-editor { padding-bottom: 84px; }
+}
+@media (min-width: 1024px) {
+  body:has(#nl-badge-frame) .screen { padding-bottom: 96px; }
+}
+
 /* ---------- Small phones ---------- */
 @media (max-width: 370px) {
   .banner-title { font-size: 1.75rem; }

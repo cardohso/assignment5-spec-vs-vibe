@@ -53,44 +53,39 @@
       </div>
       <div id="categories" class="cats"></div>
 
-      <div class="banner">
+      <div class="banner streak">
         <div class="banner-copy">
-          <p class="banner-title">Spin to pick<br />a category</p>
-          <button class="banner-btn" type="button" id="btn-spin">Spin Now</button>
+          <p class="banner-title"><span id="streak-count">0</span>-day<br />streak</p>
+          <p id="streak-sub" class="streak-sub">Play the Daily Quiz to start a streak</p>
+          <button class="banner-btn" type="button" id="btn-streak">Play today's quiz</button>
         </div>
-        <div class="wheel" id="wheel" aria-hidden="true"><span></span></div>
-        <div class="coins" aria-hidden="true">🪙🪙🪙</div>
+        <div class="flame" aria-hidden="true">🔥</div>
+        <ol id="week" class="week" aria-label="Daily Quiz this week"></ol>
       </div>
       <div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
 
       <div class="row-head">
         <h2>Recent Quiz</h2>
-        <button class="arrow-btn" type="button" data-go="board" aria-label="Open leaderboard">→</button>
+        <button class="arrow-btn" type="button" data-go="profile" aria-label="Open your stats">→</button>
       </div>
       <ul id="recent" class="recent"></ul>
     </section>
 
-    <!-- ============ LEADERBOARD ============ -->
-    <section id="screen-board" class="screen" aria-label="Leaderboard">
+    <!-- ============ SAVED ============ -->
+    <section id="screen-saved" class="screen" aria-label="Saved questions">
       <header class="top-bar">
         <button class="back-btn" type="button" data-go="home" aria-label="Back">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
         </button>
         <div>
-          <h1>Leaderboard</h1>
-          <p class="top-sub">Your best games</p>
+          <h1>Saved</h1>
+          <p class="top-sub">Questions you missed — get them right to clear them</p>
         </div>
       </header>
 
-      <div class="tabs" role="tablist">
-        <button class="tab active" role="tab" type="button" data-period="today">Today</button>
-        <button class="tab" role="tab" type="button" data-period="weekly">Weekly</button>
-        <button class="tab" role="tab" type="button" data-period="all">All time</button>
-      </div>
-
-      <div id="podium" class="podium"></div>
-      <ol id="ranking" class="ranking"></ol>
-      <p id="board-empty" class="board-empty" hidden>No games in this period yet. Play a quiz to set a record!</p>
+      <button id="btn-review" class="btn-primary" type="button">Practice saved questions</button>
+      <ul id="saved-list" class="saved-list"></ul>
+      <p id="saved-empty" class="empty-note" hidden>Nothing saved yet. Questions you get wrong or run out of time on will show up here.</p>
     </section>
 
     <!-- ============ PROFILE ============ -->
@@ -115,6 +110,8 @@
         <div class="stat"><strong id="stat-accuracy">0%</strong><span>Accuracy</span></div>
         <div class="stat"><strong id="stat-correct">0</strong><span>Correct answers</span></div>
         <div class="stat"><strong id="stat-perfect">0</strong><span>Perfect rounds</span></div>
+        <div class="stat"><strong id="stat-streak">0</strong><span>Current streak 🔥</span></div>
+        <div class="stat"><strong id="stat-best-streak">0</strong><span>Best streak</span></div>
       </div>
 
       <div class="row-head"><h2>Best by category</h2></div>
@@ -171,6 +168,7 @@
         <p class="score"><span id="score">0</span><small>/<span id="score-total">10</span></small></p>
         <p id="result-msg" class="result-msg"></p>
         <p class="earned"><span class="gem" aria-hidden="true"></span> +<span id="earned">0</span> gems</p>
+        <p id="streak-note" class="streak-note" hidden></p>
       </div>
 
       <ol id="review" class="review"></ol>
@@ -187,13 +185,9 @@
         <svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>
         <span>Home</span>
       </button>
-      <button class="tab-item" type="button" data-soon="Saved quizzes">
+      <button class="tab-item" type="button" data-go="saved">
         <svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" /></svg>
         <span>Saved</span>
-      </button>
-      <button class="tab-item" type="button" data-go="board">
-        <svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M7 3h10v2h4v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 7.6 13 5 5 0 0 1 3 8V5h4zm0 4H5v1a3 3 0 0 0 2 2.8zm10 0v3.8A3 3 0 0 0 19 8V7z" /></svg>
-        <span>Board</span>
       </button>
       <button class="tab-item" type="button" data-go="profile">
         <svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" /></svg>

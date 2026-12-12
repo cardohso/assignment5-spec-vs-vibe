@@ -2,20 +2,23 @@
   const ROUND_SIZE = 10;
   const GEMS_PER_CORRECT = 50;
   const RING_LENGTH = 2 * Math.PI * 19;
-  const STORE = { gems: "fq.gems", history: "fq.history", daily: "fq.dailyDone" };
+  const STORE = { gems: "fq.gems", history: "fq.history", days: "fq.dailyDays", saved: "fq.saved" };
+  const STREAK_BONUS_EVERY = 7;
+  const STREAK_BONUS = 200;
 
   // Game modes. A category round uses `category` instead of a mode.
   const MODES = {
     mix: { title: "Solo Mix", icon: "🎲", bg: "#f1eeff", seconds: 15, multiplier: 1 },
     daily: { title: "Daily Quiz", icon: "📅", bg: "#fff0ea", seconds: 15, multiplier: 1 },
     blitz: { title: "Blitz", icon: "⚡", bg: "#e6f8f6", seconds: 7, multiplier: 2 },
+    review: { title: "Review", icon: "🔖", bg: "#fff0ea", seconds: 15, multiplier: 1 },
     category: { seconds: 15, multiplier: 1 },
   };
 
   const $ = (id) => document.getElementById(id);
   const screens = {
     home: $("screen-home"),
-    board: $("screen-board"),
+    saved: $("screen-saved"),
     profile: $("screen-profile"),
     quiz: $("screen-quiz"),
     result: $("screen-result"),
@@ -25,13 +28,8 @@
     toast: $("toast"),
     gemCount: $("gem-count"),
     dailyBadge: $("daily-badge"),
-    wheel: $("wheel"),
-    spin: $("btn-spin"),
     categories: $("categories"),
     recent: $("recent"),
-    podium: $("podium"),
-    ranking: $("ranking"),
-    boardEmpty: $("board-empty"),
     quizTitle: $("quiz-title"),
     progressLabel: $("progress-label"),
     progressBar: $("progress-bar"),
@@ -68,11 +66,91 @@
   };
   let gems = load(STORE.gems, 0);
   let history = load(STORE.history, []); // newest first
+  // Missed questions, by question text (newest first). Unknown ones are dropped.
+  let saved = load(STORE.saved, []).filter((t) => QUESTIONS.some((q) => q.question === t));
+
+  function setSaved(list) {
+    saved = list;
+    save(STORE.saved, saved);
+    updateSavedBadge();
+  }
+  function updateSavedBadge() {
+    const tab = el.tabbar.querySelector('[data-go="saved"]');
+    let badge = tab.querySelector(".tab-badge");
+    if (!saved.length) return badge && badge.remove();
+    if (!badge) {
+      badge = document.createElement("span");
+      badge.className = "tab-badge";
+      tab.appendChild(badge);
+    }
+    badge.textContent = saved.length;
+  }
 
   /* ---------- Helpers ---------- */
   const todayKey = (d = new Date()) =>
     `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const dailyDoneToday = () => load(STORE.daily, "") === todayKey();
+
+  /* ---------- Daily streak ---------- */
+  // Days (YYYY-MM-DD) on which the Daily Quiz was finished.
+  let dailyDays = load(STORE.days, []);
+  const legacy = load("fq.dailyDone", ""); // older single-day flag
+  if (legacy && !dailyDays.includes(legacy)) dailyDays.push(legacy);
+  try { localStorage.removeItem("fq.dailyDone"); } catch { /* ignore */ }
+
+  const dailyDoneToday = () => dailyDays.includes(todayKey());
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+
+  // Consecutive days up to today; a streak stays alive until today is over.
+  function currentStreak() {
+    let day = dailyDoneToday() ? new Date() : addDays(new Date(), -1);
+    let n = 0;
+    while (dailyDays.includes(todayKey(day))) { n++; day = addDays(day, -1); }
+    return n;
+  }
+  function bestStreak() {
+    const sorted = [...new Set(dailyDays)].sort();
+    let best = 0, run = 0, prev = null;
+    sorted.forEach((k) => {
+      const d = new Date(`${k}T12:00:00`);
+      run = prev && todayKey(addDays(prev, 1)) === k ? run + 1 : 1;
+      best = Math.max(best, run);
+      prev = d;
+    });
+    return best;
+  }
+
+  function renderStreak() {
+    const streak = currentStreak();
+    const done = dailyDoneToday();
+    $("streak-count").textContent = streak;
+    document.querySelector(".banner.streak").classList.toggle("cold", streak === 0);
+
+    const toBonus = STREAK_BONUS_EVERY - (streak % STREAK_BONUS_EVERY);
+    const bonusText = `${toBonus} day${toBonus === 1 ? "" : "s"} to +${STREAK_BONUS} gems`;
+    $("streak-sub").textContent = done
+      ? `Done for today ✓ · ${bonusText}`
+      : streak
+        ? `Play today to keep it going! · ${bonusText}`
+        : "Play the Daily Quiz to start a streak";
+    $("btn-streak").textContent = done ? "Practice again" : "Play today's quiz";
+
+    // Monday-to-Sunday dots for the current week.
+    const week = $("week");
+    week.innerHTML = "";
+    const today = new Date();
+    const monday = addDays(today, -((today.getDay() + 6) % 7));
+    ["M", "T", "W", "T", "F", "S", "S"].forEach((label, i) => {
+      const day = addDays(monday, i);
+      const key = todayKey(day);
+      const li = document.createElement("li");
+      if (dailyDays.includes(key)) li.classList.add("done");
+      if (key === todayKey()) li.classList.add("today");
+      if (day > today && key !== todayKey()) li.classList.add("future");
+      li.innerHTML = `<i>${dailyDays.includes(key) ? "✓" : ""}</i><span>${label}</span>`;
+      li.setAttribute("aria-label", `${day.toLocaleDateString(undefined, { weekday: "long" })}: ${dailyDays.includes(key) ? "played" : "not played"}`);
+      week.appendChild(li);
+    });
+  }
 
   // Deterministic random numbers, so the Daily Quiz is the same all day.
   function seededRandom(seedText) {
@@ -127,14 +205,15 @@
       b.classList.toggle("active", b.dataset.go === name);
     });
     if (name === "home") renderHome();
-    if (name === "board") renderBoard();
     if (name === "profile") renderProfile();
+    if (name === "saved") renderSaved();
   }
 
   /* ---------- Home ---------- */
   function renderHome() {
     el.gemCount.textContent = gems;
     el.dailyBadge.hidden = !dailyDoneToday();
+    renderStreak();
 
     el.categories.innerHTML = "";
     CATEGORIES.forEach((cat) => {
@@ -171,86 +250,35 @@
     });
   }
 
-  /* ---------- Spin the wheel ---------- */
-  let wheelAngle = 0;
-  function spinWheel() {
-    if (el.spin.disabled) return;
-    el.spin.disabled = true;
-    const pick = CATEGORIES[Math.floor(Math.random() * CATEGORIES.length)];
-    // Freeze the idle rotation where it is, then spin forward several turns.
-    const current = getComputedStyle(el.wheel).transform;
-    el.wheel.style.transform = current === "none" ? "rotate(0deg)" : current;
-    el.wheel.classList.add("spinning");
-    void el.wheel.offsetWidth;
-    wheelAngle += 1440 + Math.floor(Math.random() * 360);
-    el.wheel.style.transform = `rotate(${wheelAngle}deg)`;
-    setTimeout(() => {
-      toast(`${pick.icon} ${pick.name}!`);
-      setTimeout(() => {
-        el.wheel.classList.remove("spinning");
-        el.wheel.style.transform = "";
-        el.spin.disabled = false;
-        start("category", pick.name);
-      }, 700);
-    }, 2000);
-  }
+  /* ---------- Saved ---------- */
+  function renderSaved() {
+    const list = $("saved-list");
+    const review = $("btn-review");
+    list.innerHTML = "";
+    $("saved-empty").hidden = saved.length > 0;
+    review.hidden = saved.length === 0;
+    const n = Math.min(saved.length, ROUND_SIZE);
+    review.textContent = `Practice ${n} saved question${n === 1 ? "" : "s"}`;
 
-  /* ---------- Leaderboard: your best games ---------- */
-  let period = "today";
-
-  function gamesInPeriod() {
-    const now = Date.now();
-    if (period === "today") return history.filter((g) => todayKey(new Date(g.date)) === todayKey());
-    if (period === "weekly") return history.filter((g) => now - g.date < 7 * 24 * 3600 * 1000);
-    return history.slice();
-  }
-
-  function renderBoard() {
-    const games = gamesInPeriod().sort(
-      (a, b) => b.score / b.total - a.score / a.total || b.gems - a.gems || b.date - a.date
-    );
-    el.boardEmpty.hidden = games.length > 0;
-
-    const spot = (g, cls, rank) => {
-      const div = document.createElement("div");
-      div.className = `podium-spot ${cls}${g ? "" : " placeholder"}`;
-      div.innerHTML = `${rank === 1 ? '<span class="crown" aria-hidden="true">👑</span>' : ""}
-        <div class="avatar"><span></span><span class="medal">${rank}</span></div>
-        <span class="p-name"></span><span class="p-sub"></span>
-        <span class="p-pts"><span></span></span>`;
-      const d = g ? describe(g) : { title: "—", icon: "?" };
-      div.querySelector(".avatar span").textContent = d.icon;
-      div.querySelector(".p-name").textContent = d.title.replace(" Quiz", "");
-      div.querySelector(".p-sub").textContent = g ? shortDate(g.date) : "";
-      div.querySelector(".p-pts span").textContent = g ? `${g.score}/${g.total}` : "—";
-      return div;
-    };
-    el.podium.innerHTML = "";
-    el.podium.append(spot(games[1], "second", 2), spot(games[0], "first", 1), spot(games[2], "third", 3));
-
-    el.ranking.innerHTML = "";
-    games.slice(3, 10).forEach((g, i) => {
-      const d = describe(g);
+    saved.forEach((text) => {
+      const q = QUESTIONS.find((x) => x.question === text);
+      const info = catInfo(q.category) || {};
       const li = document.createElement("li");
-      li.innerHTML = `<span class="rank">${i + 4}</span>
-        <span class="avatar"></span>
-        <span class="r-name"><span></span><span class="r-sub"></span></span>
-        <span class="r-pts"><span class="gem" aria-hidden="true"></span><span></span></span>`;
-      li.querySelector(".avatar").textContent = d.icon;
-      li.querySelector(".r-name span").textContent = `${d.title} · ${g.score}/${g.total}`;
-      li.querySelector(".r-sub").textContent = shortDate(g.date);
-      li.querySelector(".r-pts span:last-child").textContent = g.gems;
-      el.ranking.appendChild(li);
+      li.innerHTML = `<span class="s-icon"></span>
+        <span class="s-text"><strong></strong><span></span></span>
+        <button class="s-remove" type="button" aria-label="Remove from saved">✕</button>`;
+      const icon = li.querySelector(".s-icon");
+      icon.textContent = info.icon || "❓";
+      icon.style.background = info.bg || "#fff0ea";
+      li.querySelector("strong").textContent = q.question;
+      li.querySelector(".s-text span").textContent = `Answer: ${q.options[q.answer]}`;
+      li.querySelector(".s-remove").addEventListener("click", () => {
+        setSaved(saved.filter((t) => t !== text));
+        renderSaved();
+      });
+      list.appendChild(li);
     });
   }
-
-  document.querySelectorAll(".tab").forEach((tab) => {
-    tab.addEventListener("click", () => {
-      period = tab.dataset.period;
-      document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t === tab));
-      renderBoard();
-    });
-  });
 
   /* ---------- Profile ---------- */
   function renderProfile() {
@@ -261,6 +289,8 @@
     $("stat-accuracy").textContent = asked ? `${Math.round((correct / asked) * 100)}%` : "0%";
     $("stat-correct").textContent = correct;
     $("stat-perfect").textContent = history.filter((g) => g.score === g.total).length;
+    $("stat-streak").textContent = currentStreak();
+    $("stat-best-streak").textContent = bestStreak();
 
     const list = $("cat-stats");
     list.innerHTML = "";
@@ -284,7 +314,9 @@
     if (!confirm("Reset all gems, history and records? This cannot be undone.")) return;
     gems = 0;
     history = [];
-    [STORE.gems, STORE.history, STORE.daily].forEach((k) => {
+    setSaved([]);
+    dailyDays = [];
+    [STORE.gems, STORE.history, STORE.days, STORE.saved].forEach((k) => {
       try { localStorage.removeItem(k); } catch { /* ignore */ }
     });
     renderProfile();
@@ -307,6 +339,13 @@
 
     if (mode === "category") {
       order = shuffle(QUESTIONS.filter((q) => q.category === category));
+    } else if (mode === "review") {
+      order = shuffle(QUESTIONS.filter((q) => saved.includes(q.question))).slice(0, ROUND_SIZE);
+      if (!order.length) {
+        toast("No saved questions left 🎉");
+        show("saved");
+        return;
+      }
     } else if (mode === "daily") {
       order = shuffle(QUESTIONS, seededRandom(todayKey())).slice(0, ROUND_SIZE);
       if (dailyDoneToday()) {
@@ -403,6 +442,11 @@
     if (correct) score++;
     answers.push({ q, choice, correct });
 
+    // Missed questions go to Saved; getting one right clears it.
+    const isSaved = saved.includes(q.question);
+    if (!correct && !isSaved) setSaved([q.question, ...saved]);
+    if (correct && isSaved) setSaved(saved.filter((t) => t !== q.question));
+
     [...el.options.children].forEach((btn, i) => {
       btn.disabled = true;
       const icon = btn.querySelector(".option-icon");
@@ -437,10 +481,22 @@
   function showResults() {
     const total = order.length;
     const pct = score / total;
-    const earned = score * session.gemsPerCorrect;
+    let earned = score * session.gemsPerCorrect;
+    let streakNote = "";
+    if (session.mode === "daily" && !dailyDoneToday()) {
+      dailyDays.push(todayKey());
+      save(STORE.days, dailyDays);
+      const streak = currentStreak();
+      streakNote = `🔥 ${streak}-day streak!`;
+      if (streak % STREAK_BONUS_EVERY === 0) {
+        earned += STREAK_BONUS;
+        streakNote += ` +${STREAK_BONUS} bonus gems`;
+      }
+    }
     gems += earned;
     save(STORE.gems, gems);
-    if (session.mode === "daily") save(STORE.daily, todayKey());
+    $("streak-note").textContent = streakNote;
+    $("streak-note").hidden = !streakNote;
 
     history.unshift({ mode: session.mode, category: session.category, score, total, gems: earned, date: Date.now() });
     history = history.slice(0, 200);
@@ -494,7 +550,7 @@
   $("btn-mix").addEventListener("click", () => start("mix"));
   $("btn-daily").addEventListener("click", () => start("daily"));
   $("btn-blitz").addEventListener("click", () => start("blitz"));
-  el.spin.addEventListener("click", spinWheel);
+  $("btn-streak").addEventListener("click", () => start("daily"));
   $("btn-back").addEventListener("click", () => show("home"));
   $("btn-restart").addEventListener("click", () => start(session.mode, session.category));
   el.next.addEventListener("click", next);
@@ -502,5 +558,8 @@
   // Old versions stored "fq.recent"; it is replaced by "fq.history".
   try { localStorage.removeItem("fq.recent"); } catch { /* ignore */ }
 
+  $("btn-review").addEventListener("click", () => start("review"));
+
+  updateSavedBadge();
   show("home");
 })();

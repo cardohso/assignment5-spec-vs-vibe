@@ -1,9 +1,9 @@
 // Categories shown on the home screen.
 const CATEGORIES = [
-  { name: "Sports", icon: "⚽", color: "#ff6a3d", bg: "#fff0ea" },
-  { name: "Space", icon: "🚀", color: "#7b61ff", bg: "#f1eeff" },
-  { name: "Art", icon: "🎨", color: "#2fcf7f", bg: "#e8faf1" },
-  { name: "Science", icon: "🧪", color: "#20b2c9", bg: "#e6f8fb" },
+  { name: "Sports", icon: "⚽", bg: "#fff0ea", grad: "linear-gradient(135deg, #1f7a4d, #4cc77f 60%, #ffd166)" },
+  { name: "Space", icon: "🚀", bg: "#f1eeff", grad: "linear-gradient(135deg, #120f2e, #3b2b7a 55%, #8d6cf2)" },
+  { name: "Art", icon: "🎨", bg: "#e8faf1", grad: "linear-gradient(135deg, #ff6a3d, #ff3d6e 50%, #8d6cf2)" },
+  { name: "Science", icon: "🧪", bg: "#e6f8fb", grad: "linear-gradient(135deg, #0f4c75, #20b2c9 60%, #9be7e1)" },
 ];
 
 // Quiz data. `answer` is the index of the correct option.

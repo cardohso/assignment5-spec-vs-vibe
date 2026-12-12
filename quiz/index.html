@@ -2,82 +2,207 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Flash Quiz</title>
   <meta name="description" content="A fast, timed multiple-choice quiz." />
+  <meta name="theme-color" content="#ff6a3d" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="app">
-    <!-- Start screen -->
-    <section id="screen-start" class="card screen active" aria-labelledby="title">
-      <header class="home-top">
-        <div class="logo logo-sm" aria-hidden="true">⚡</div>
-        <div>
-          <p class="hello">Hello!</p>
-          <h1 id="title">Flash Quiz</h1>
+  <div class="phone">
+
+    <!-- ============ HOME ============ -->
+    <section id="screen-home" class="screen active" aria-label="Home">
+      <header class="home-head">
+        <div class="avatar avatar-me" aria-hidden="true">🧑</div>
+        <div class="greet">
+          <span>Hello!</span>
+          <strong>Player</strong>
         </div>
-        <span class="pill" title="Time per question">⏱ <span id="start-seconds">15</span>s</span>
+        <div class="gems" title="Your gems">
+          <span class="gem" aria-hidden="true"></span>
+          <span id="gem-count">0</span>
+          <span class="gems-plus" aria-hidden="true">+</span>
+        </div>
       </header>
 
-      <button id="btn-mix" class="mix-card" type="button">
-        <span class="mix-icon" aria-hidden="true">⚡</span>
-        <span class="mix-text">
-          <strong>Quick Mix</strong>
-          <span><span id="mix-count">10</span> random questions from every category</span>
-        </span>
-        <span class="mix-arrow" aria-hidden="true">→</span>
-      </button>
-
-      <div class="section-head">
-        <h2>Categories</h2>
-        <span class="section-note">Pick a topic to start</span>
+      <div class="modes">
+        <button class="mode mode-orange" type="button" id="btn-daily">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>
+          <span>Daily Quiz</span>
+          <small id="daily-badge" class="mode-badge" hidden>Done ✓</small>
+        </button>
+        <button class="mode mode-purple" type="button" id="btn-solo">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><circle cx="12" cy="8" r="4" /><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6z" /></svg>
+          <span>Solo Mix</span>
+        </button>
+        <button class="mode mode-teal" type="button" id="btn-blitz">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.8z" /></svg>
+          <span>Blitz</span>
+          <small class="mode-badge">7s · 2× gems</small>
+        </button>
       </div>
-      <div id="categories" class="categories"></div>
 
-      <p class="rules">Each question has a <strong><span id="rule-seconds">15</span>-second</strong> timer. Running out of time counts as a wrong answer.</p>
+      <div class="row-head">
+        <h2>Featured Categories</h2>
+        <button class="arrow-btn" type="button" id="btn-mix" aria-label="Play a mix of all categories">→</button>
+      </div>
+      <div id="categories" class="cats"></div>
+
+      <div class="banner">
+        <div class="banner-copy">
+          <p class="banner-title">Spin to pick<br />a category</p>
+          <button class="banner-btn" type="button" id="btn-spin">Spin Now</button>
+        </div>
+        <div class="wheel" id="wheel" aria-hidden="true"><span></span></div>
+        <div class="coins" aria-hidden="true">🪙🪙🪙</div>
+      </div>
+      <div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+
+      <div class="row-head">
+        <h2>Recent Quiz</h2>
+        <button class="arrow-btn" type="button" data-go="board" aria-label="Open leaderboard">→</button>
+      </div>
+      <ul id="recent" class="recent"></ul>
     </section>
 
-    <!-- Question screen -->
-    <section id="screen-quiz" class="card screen">
-      <header class="quiz-top">
-        <button id="btn-back" class="icon-btn" type="button" aria-label="Back to categories">←</button>
-        <span id="progress-label" class="progress-label">Question 1<small>/8</small></span>
-        <div class="timer" role="timer" aria-label="Time remaining">
+    <!-- ============ LEADERBOARD ============ -->
+    <section id="screen-board" class="screen" aria-label="Leaderboard">
+      <header class="top-bar">
+        <button class="back-btn" type="button" data-go="home" aria-label="Back">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+        </button>
+        <div>
+          <h1>Leaderboard</h1>
+          <p class="top-sub">Your best games</p>
+        </div>
+      </header>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" role="tab" type="button" data-period="today">Today</button>
+        <button class="tab" role="tab" type="button" data-period="weekly">Weekly</button>
+        <button class="tab" role="tab" type="button" data-period="all">All time</button>
+      </div>
+
+      <div id="podium" class="podium"></div>
+      <ol id="ranking" class="ranking"></ol>
+      <p id="board-empty" class="board-empty" hidden>No games in this period yet. Play a quiz to set a record!</p>
+    </section>
+
+    <!-- ============ PROFILE ============ -->
+    <section id="screen-profile" class="screen" aria-label="Profile">
+      <header class="top-bar">
+        <button class="back-btn" type="button" data-go="home" aria-label="Back">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+        </button>
+        <h1>Profile</h1>
+      </header>
+
+      <div class="profile-card">
+        <div class="avatar avatar-xl" aria-hidden="true">🧑</div>
+        <div>
+          <strong class="profile-name">Player</strong>
+          <span class="profile-gems"><span class="gem" aria-hidden="true"></span> <span id="profile-gems">0</span> gems</span>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><strong id="stat-played">0</strong><span>Quizzes played</span></div>
+        <div class="stat"><strong id="stat-accuracy">0%</strong><span>Accuracy</span></div>
+        <div class="stat"><strong id="stat-correct">0</strong><span>Correct answers</span></div>
+        <div class="stat"><strong id="stat-perfect">0</strong><span>Perfect rounds</span></div>
+      </div>
+
+      <div class="row-head"><h2>Best by category</h2></div>
+      <ul id="cat-stats" class="cat-stats"></ul>
+
+      <button id="btn-reset" class="btn-ghost reset-btn" type="button">Reset progress</button>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section id="screen-quiz" class="screen" aria-label="Quiz">
+      <header class="top-bar">
+        <button class="back-btn" type="button" id="btn-back" aria-label="Quit quiz">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+        </button>
+        <h1 id="quiz-title">Daily Quiz</h1>
+      </header>
+
+      <div class="q-row">
+        <span id="progress-label" class="q-count">Question 1<small>/10</small></span>
+        <div class="timer" role="timer" aria-label="Seconds remaining">
           <svg viewBox="0 0 44 44" class="timer-ring" aria-hidden="true">
             <circle cx="22" cy="22" r="19" class="ring-bg" />
             <circle cx="22" cy="22" r="19" class="ring-fg" id="timer-ring" />
           </svg>
           <span id="timer-text">15</span>
         </div>
-      </header>
-      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1" id="progress-bar">
+      </div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1" id="progress-bar">
         <div class="progress-fill" id="progress-fill"></div>
       </div>
 
-      <p id="category" class="category"></p>
       <h2 id="question" class="question"></h2>
+      <div id="q-image" class="q-image" aria-hidden="true"><span id="q-emoji"></span></div>
       <div id="options" class="options"></div>
+      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
 
-      <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
-      <button id="btn-next" class="btn btn-primary" hidden>Next</button>
-    </section>
-
-    <!-- Result screen -->
-    <section id="screen-result" class="card screen" aria-labelledby="result-title">
-      <div id="result-emoji" class="logo" aria-hidden="true">🏆</div>
-      <p id="result-category" class="category"></p>
-      <h2 id="result-title">Quiz complete!</h2>
-      <p class="score"><span id="score">0</span><span class="score-total">/ <span id="score-total">8</span></span></p>
-      <p id="result-msg" class="lead"></p>
-      <ol id="review" class="review"></ol>
-      <div class="result-actions">
-        <button id="btn-restart" class="btn btn-primary">Restart</button>
-        <button id="btn-home" class="btn btn-ghost">Choose another category</button>
+      <div class="screen-foot">
+        <button id="btn-next" class="btn-primary" type="button" disabled>Continue</button>
       </div>
     </section>
-  </main>
+
+    <!-- ============ RESULT ============ -->
+    <section id="screen-result" class="screen" aria-label="Results">
+      <header class="top-bar">
+        <button class="back-btn" type="button" data-go="home" aria-label="Home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+        </button>
+        <h1 id="result-category">Results</h1>
+      </header>
+
+      <div class="result-hero">
+        <div id="result-emoji" class="result-badge" aria-hidden="true">🏆</div>
+        <p class="result-title">Quiz complete!</p>
+        <p class="score"><span id="score">0</span><small>/<span id="score-total">10</span></small></p>
+        <p id="result-msg" class="result-msg"></p>
+        <p class="earned"><span class="gem" aria-hidden="true"></span> +<span id="earned">0</span> gems</p>
+      </div>
+
+      <ol id="review" class="review"></ol>
+
+      <div class="screen-foot stack">
+        <button id="btn-restart" class="btn-primary" type="button">Restart</button>
+        <button class="btn-ghost" type="button" data-go="home">Back to home</button>
+      </div>
+    </section>
+
+    <!-- ============ TAB BAR ============ -->
+    <nav id="tabbar" class="tabbar" aria-label="Main">
+      <button class="tab-item active" type="button" data-go="home">
+        <svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>
+        <span>Home</span>
+      </button>
+      <button class="tab-item" type="button" data-soon="Saved quizzes">
+        <svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" /></svg>
+        <span>Saved</span>
+      </button>
+      <button class="tab-item" type="button" data-go="board">
+        <svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M7 3h10v2h4v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 7.6 13 5 5 0 0 1 3 8V5h4zm0 4H5v1a3 3 0 0 0 2 2.8zm10 0v3.8A3 3 0 0 0 19 8V7z" /></svg>
+        <span>Board</span>
+      </button>
+      <button class="tab-item" type="button" data-go="profile">
+        <svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" /></svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
 
   <script src="questions.js"></script>
   <script src="app.js"></script>

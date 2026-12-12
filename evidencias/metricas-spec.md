@@ -9,7 +9,9 @@
 |---|---|
 | Início | 15:59 |
 | Último push | 17:33 (94 min) |
-| Fim (site público) | 17:49 (110 min); muda se houver novo deploy |
+| Fim (site público) | 17:49 (110 min brutos) |
+| Pausas | ~11 min, 17:33–17:44, confirmada pelo piloto |
+| Tempo líquido até ao site público | ~99 min |
 | URL Netlify | https://study-flashcards-spec.netlify.app |
 | Prompts | 23 (1 na sessão da constitution + 22 na sessão principal); 19 até ao último push |
 | Tempo ativo do agente | ~45 min (soma dos turnos); ~40 min até ao último push |

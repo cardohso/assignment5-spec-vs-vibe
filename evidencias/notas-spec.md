@@ -33,6 +33,6 @@ Uma linha por acontecimento, com a hora. Inclui as correções feitas à mão em
 - 17:53 — o piloto sugeriu esconder o selo no Netlify; a opção exige um plano pago. Por resolver
 - 17:59 — decisão do piloto: a app fica como está; o selo será removido mais tarde nas definições do Netlify
 - O transcript da sessão da constitution foi apagado com a sessão (16:00); só existem o comando enviado e o resumo do agente
-- Fim: 17:49 (site público) **[piloto confirmar; muda se houver novo deploy]**
+- Fim: 17:49 (site público)
 - URL Netlify: https://study-flashcards-spec.netlify.app
-- Pausas (minutos, se houve): **[piloto confirmar]** maiores intervalos entre a resposta do agente e o prompt seguinte: 11 min (17:33–17:44), 9 min (16:28–16:37), 7 min (16:38–16:46) e 6 min (16:02–16:09)
+- Pausas (minutos, se houve): ~11 min, 17:33–17:44, entre o push e o pedido de publicação no Netlify (confirmada pelo piloto). Os outros intervalos longos (16:02–16:09, 16:28–16:37 e 16:38–16:46) foram trabalho: examinar e, quando necessário, corrigir as specs

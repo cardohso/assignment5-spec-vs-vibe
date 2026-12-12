@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flash Quiz</title>
+  <meta name="description" content="A fast, timed multiple-choice quiz." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <!-- Start screen -->
+    <section id="screen-start" class="card screen active" aria-labelledby="title">
+      <div class="logo" aria-hidden="true">⚡</div>
+      <h1 id="title">Flash Quiz</h1>
+      <p class="lead">Answer fast. Each question has a <strong><span id="start-seconds">15</span>-second</strong> timer — run out of time and it counts as wrong.</p>
+      <ul class="meta">
+        <li><span id="start-count">8</span> questions</li>
+        <li>Multiple choice</li>
+        <li>Instant feedback</li>
+      </ul>
+      <button id="btn-start" class="btn btn-primary">Start quiz</button>
+    </section>
+
+    <!-- Question screen -->
+    <section id="screen-quiz" class="card screen">
+      <header class="quiz-top">
+        <span id="progress-label" class="progress-label">1 / 8</span>
+        <div class="timer" role="timer" aria-label="Time remaining">
+          <svg viewBox="0 0 44 44" class="timer-ring" aria-hidden="true">
+            <circle cx="22" cy="22" r="19" class="ring-bg" />
+            <circle cx="22" cy="22" r="19" class="ring-fg" id="timer-ring" />
+          </svg>
+          <span id="timer-text">15</span>
+        </div>
+      </header>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <p id="category" class="category"></p>
+      <h2 id="question" class="question"></h2>
+      <div id="options" class="options"></div>
+
+      <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+      <button id="btn-next" class="btn btn-primary" hidden>Next</button>
+    </section>
+
+    <!-- Result screen -->
+    <section id="screen-result" class="card screen" aria-labelledby="result-title">
+      <div id="result-emoji" class="logo" aria-hidden="true">🏆</div>
+      <h2 id="result-title">Quiz complete!</h2>
+      <p class="score"><span id="score">0</span><span class="score-total">/ <span id="score-total">8</span></span></p>
+      <p id="result-msg" class="lead"></p>
+      <ol id="review" class="review"></ol>
+      <button id="btn-restart" class="btn btn-primary">Restart</button>
+    </section>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

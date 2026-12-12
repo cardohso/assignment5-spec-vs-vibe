@@ -766,3 +766,20 @@ main .deck-name {
     padding: 0.875rem 0.75rem;
   }
 }
+
+/* Netlify badge: the free plan adds a fixed "Powered by Netlify"
+   iframe (about 202x64px) at the bottom right. Make room for it so
+   it never covers the bottom menu or the last buttons on the page. */
+body:has(#nl-badge-frame) main {
+  padding-bottom: 6rem;
+}
+
+@media (max-width: 760px) {
+  body:has(#nl-badge-frame) #menu {
+    padding-bottom: calc(0.375rem + 70px);
+  }
+
+  body:has(#nl-badge-frame) main {
+    padding-bottom: calc(7rem + 70px);
+  }
+}

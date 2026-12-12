@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Spec-Driven vs Vibe Coding — Relatório comparativo (Equipa 9)</title>
+<style>
+@page { size: A4; margin: 22mm 20mm 22mm 20mm;
+  @bottom-right { content: counter(page); font: 9pt "Helvetica Neue", Arial, sans-serif; color: #777; }
+  @bottom-left { content: "Assignment 5 · Equipa 9"; font: 9pt "Helvetica Neue", Arial, sans-serif; color: #777; }
+}
+@page :first { @bottom-right { content: none; } @bottom-left { content: none; } }
+html { font: 10.5pt/1.5 "Charter", "Georgia", serif; color: #1a1a1a; }
+body { margin: 0; }
+h1, h2, h3, h4, .cover, table, figcaption, .callout, .meta { font-family: "Helvetica Neue", Arial, sans-serif; }
+h1 { font-size: 20pt; margin: 0 0 6pt; }
+h2 { font-size: 14pt; margin: 20pt 0 6pt; border-bottom: 1px solid #ddd; padding-bottom: 3pt; break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 14pt 0 4pt; break-after: avoid; }
+h4 { font-size: 10.5pt; margin: 10pt 0 2pt; break-after: avoid; }
+p { margin: 0 0 7pt; text-align: justify; hyphens: auto; }
+ul, ol { margin: 0 0 7pt; padding-left: 18pt; }
+li { margin: 0 0 2pt; }
+table { border-collapse: collapse; width: 100%; font-size: 8.8pt; margin: 6pt 0 10pt; break-inside: avoid; }
+th, td { border-bottom: 1px solid #ddd; padding: 3.5pt 5pt; text-align: left; vertical-align: top; }
+th { background: #f3f3f1; font-weight: 600; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+figure { margin: 8pt 0 12pt; break-inside: avoid; }
+figure img { width: 100%; border: 1px solid #e5e5e5; }
+figcaption { font-size: 8.8pt; color: #555; margin-top: 4pt; }
+.cover { height: 245mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; }
+.cover .top { margin-top: 30mm; }
+.cover .uc { font-size: 11pt; color: #555; letter-spacing: .02em; }
+.cover h1 { font-size: 26pt; line-height: 1.15; margin: 10pt 0 8pt; }
+.cover .subtitle { font-size: 13pt; color: #444; }
+.cover .who { font-size: 10.5pt; line-height: 1.7; }
+.cover .who b { display: inline-block; min-width: 38mm; }
+.toc { break-after: page; font-family: "Helvetica Neue", Arial, sans-serif; }
+.toc ol { list-style: none; padding: 0; font-size: 10.5pt; line-height: 1.9; }
+.toc ol ol { padding-left: 14pt; font-size: 9.5pt; line-height: 1.6; color: #444; }
+.callout { background: #f6f6f4; border-left: 3px solid #257de0; padding: 7pt 10pt; margin: 8pt 0 10pt; font-size: 9.5pt; break-inside: avoid; }
+.callout.spec { border-left-color: #f47230; }
+.callout.todo { border-left-color: #c0392b; background: #fdf1ef; }
+.verdict { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9.5pt; background: #f6f6f4; padding: 4pt 8pt; border-radius: 3pt; margin: 4pt 0 10pt; break-inside: avoid; }
+.v { color: #257de0; font-weight: 600; } .s { color: #c4561c; font-weight: 600; }
+.small { font-size: 9pt; color: #444; }
+.refs p { text-align: left; padding-left: 18pt; text-indent: -18pt; font-size: 9.5pt; margin-bottom: 5pt; }
+.page-break { break-before: page; }
+code { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: #f3f3f1; padding: 0 2pt; border-radius: 2pt; }
+.fill { display: inline-block; min-width: 22mm; border-bottom: 1px dotted #999; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="top">
+    <div class="uc">Metodologias de Desenvolvimento de Software · 2026/2027</div>
+    <h1>Spec-Driven vs Vibe Coding:<br>o método ainda importa?</h1>
+    <div class="subtitle">Relatório comparativo do Assignment 5</div>
+  </div>
+  <div class="who">
+    <div><b>Equipa</b> 9 (Grupo 1: Quiz em Vibe Coding, Flashcards em Spec-Driven)</div>
+    <div><b>Membro 1</b> <span class="fill">[nome]</span> · nº <span class="fill">[número]</span></div>
+    <div><b>Membro 2</b> <span class="fill">[nome]</span> · nº <span class="fill">[número]</span></div>
+    <div><b>Data</b> 14 de dezembro de 2026</div>
+    <div style="margin-top:10pt"><b>Flash Quiz (Vibe)</b> https://flash-quiz-equipa9.netlify.app</div>
+    <div><b>Study Flashcards (Spec)</b> https://flashcards-equipa9.netlify.app</div>
+    <div><b>Repositório</b> github.com/cardohso/assignment5-spec-vs-vibe</div>
+  </div>
+</section>
+
+<section class="toc">
+  <h2 style="border:0">Índice</h2>
+  <ol>
+    <li>1. Introdução</li>
+    <li>2. Enquadramento</li>
+    <li>3. Método
+      <ol><li>3.1 Desenho da experiência · 3.2 Produtos · 3.3 O que se manteve constante · 3.4 Recolha de dados · 3.5 Protocolo de teste</li></ol></li>
+    <li>4. Resultados</li>
+    <li>5. Análise por eixo
+      <ol><li>5.1 Controlo e previsibilidade · 5.2 Retrabalho · 5.3 Qualidade e defeitos · 5.4 Valor da especificação · 5.5 Legibilidade e manutenção · 5.6 Coordenação da equipa · 5.7 Confiança no output da IA · 5.8 Velocidade</li></ol></li>
+    <li>6. Ameaças à validade</li>
+    <li>7. Conclusão</li>
+    <li>Referências</li>
+    <li>Anexos: A. Avaliação entre pares · B. Notas de legibilidade · C. Desvios ao protocolo · D. Evidências</li>
+  </ol>
+</section>
+
+<h2>1. Introdução</h2>
+<p>Com um agente de IA é hoje possível construir uma aplicação apenas a descrever o que se quer, sem plano e sem especificação. Esta prática ficou conhecida como <i>vibe coding</i> (Karpathy, 2025). A alternativa disciplinada é o <i>Spec-Driven Development</i> (SDD): primeiro especificar o que se quer, depois planear e dividir em tarefas, e só então pedir ao agente que implemente (GitHub, 2025a).</p>
+<p>Este trabalho pergunta: <b>na era dos agentes de IA, o método ainda importa?</b> Para responder, a equipa construiu duas aplicações web pequenas e comparáveis com o mesmo agente, uma com cada método. Registou telemetria durante o desenvolvimento e comparou as duas experiências em oito eixos fixos.</p>
+<p>A resposta curta da equipa é <b>sim, mas não pela razão que esperávamos</b>. O método não tornou o desenvolvimento mais rápido nem travou a vontade de acrescentar funcionalidades. O que mudou foi <i>onde</i> as decisões foram tomadas (de forma explícita, num documento, ou implícita, no código) e <i>onde</i> o retrabalho custou (em texto, antes do código, ou em código já feito). As secções seguintes mostram a evidência.</p>
+
+<h2>2. Enquadramento</h2>
+<h3>2.1 Vibe coding</h3>
+<p>Karpathy (2025) descreveu o vibe coding como "entregar-se às vibes" e esquecer que o código existe, e limitou-o explicitamente a projetos descartáveis de fim de semana. O primeiro estudo empírico da prática (Sarkar &amp; Drosos, 2025) mostra um ciclo de <i>prompt → executar → verificar por inspeção rápida → editar</i>. Mostra também que a experiência de programação não desaparece: passa para a gestão do contexto e a avaliação rápida do que o agente produz.</p>
+<h3>2.2 Spec-Driven Development</h3>
+<p>O SDD inverte a fonte de verdade: em vez do código, a <i>intenção</i> escrita (GitHub, 2025a). O GitHub Spec Kit, usado neste trabalho, organiza o processo em fases (<i>constitution → specify → plan → tasks → implement</i>), cada uma com um artefacto versionado (GitHub, 2025b). Böckeler (2025) distingue três níveis: <i>spec-first</i> (a spec orienta uma tarefa), <i>spec-anchored</i> (a spec é mantida ao longo da evolução) e <i>spec-as-source</i> (só se edita a spec). Avisa também que a geração não é determinística e que as specs tendem a desatualizar-se. O ciclo AI-DLC da AWS (Amazon Web Services, 2025) assenta na mesma ideia: a IA propõe e o humano valida em cada fase.</p>
+<h3>2.3 O que diz a evidência sobre IA e produtividade</h3>
+<p>A evidência não é consensual. Numa tarefa pequena e bem definida, o grupo com IA foi 55,8% mais rápido (Peng et al., 2023). Num ensaio aleatorizado com programadores experientes em projetos reais, a IA tornou-os 19% <i>mais lentos</i>, embora eles julgassem ter sido mais rápidos (Becker et al., 2025). O relatório DORA 2025 descreve a IA como um <i>amplificador</i> das práticas que a equipa já tem e identifica um paradoxo de confiança: o uso é generalizado, mas só uma minoria confia muito no resultado (DORA, 2025). Em qualidade, há sinais de mais duplicação e menos refatoração com o uso de assistentes (GitClear, 2025). Por trás de tudo isto está a distinção clássica de Brooks (1987) entre as dificuldades <i>acidentais</i> do software (escrever o código) e as <i>essenciais</i> (decidir o que construir). É a lente que usamos na conclusão.</p>
+
+<h2>3. Método</h2>
+<h3>3.1 Desenho da experiência</h3>
+<p>O enunciado define uma experiência <i>crossover</i> contrabalançada ao nível da turma. A equipa 9 (ID ímpar, Grupo 1) fez a Task A (Flash Quiz) em <b>Vibe Coding</b> e a Task B (Study Flashcards) em <b>Spec-Driven</b>. As duas apps foram desenvolvidas <b>em paralelo</b>, a 12/12/2026, cada uma por um membro diferente da equipa (piloto). Isto elimina o efeito de ordem dentro da equipa, mas mistura o efeito da pessoa com o do método (ver secção 6).</p>
+<h3>3.2 Produtos</h3>
+<p>As duas aplicações são SPAs estáticas, sem backend, publicadas no Netlify, com a mesma estrutura: lista de itens → interação com cada item → progresso → resumo final. Cada uma tem sete critérios de aceitação: A1–A7 para o Quiz (perguntas, timer, progresso, feedback, ecrã final, aspeto responsivo) e B1–B7 para as Flashcards (cartas, virar, marcar, baralhar, progresso, resumo, aspeto responsivo).</p>
+<h3>3.3 O que se manteve constante</h3>
+<table>
+<tr><th>Variável</th><th>Valor nas duas condições</th></tr>
+<tr><td>Agente / modelo</td><td>Claude Code com Claude Opus 5.5</td></tr>
+<tr><td>Pedido inicial</td><td>O texto dos critérios do enunciado, colado tal e qual, com o mesmo enquadramento (<code>docs/pedidos-iniciais.md</code>). No Vibe foi o primeiro prompt; no Spec, o input do <code>/speckit.specify</code>.</td></tr>
+<tr><td>Timebox</td><td>3 horas por app (nenhuma chegou ao limite)</td></tr>
+<tr><td>Plugins do agente</td><td><code>superpowers</code> e <code>i-have-adhd</code> ativos nas duas sessões; nenhum foi pedido pelos pilotos</td></tr>
+<tr><td>Ferramenta SDD</td><td>GitHub Spec Kit v1.5.0 (só no Spec)</td></tr>
+</table>
+<h3>3.4 Recolha de dados</h3>
+<p>Fixámos as definições <b>antes</b> de começar: <b>prompt</b> é cada mensagem do piloto ao agente; <b>episódio de retrabalho</b> é pedir para refazer, reverter ou descartar algo já produzido; <b>defeito</b> é uma violação de um critério ou um bug visível; <b>tempo</b> vai do primeiro prompt ao site publicado, descontando as pausas declaradas. Os dados vêm de:</p>
+<ul>
+<li>os <b>transcripts</b> das duas sessões (ficheiros <code>.jsonl</code> com a hora de cada mensagem);</li>
+<li>o <b>histórico de commits</b>;</li>
+<li>as <b>notas dos pilotos</b>, com os momentos marcantes;</li>
+<li>uma <b>retro individual</b> por piloto, com notas de esforço e frustração de 1 a 5 e impressões sobre os 8 eixos;</li>
+<li>o <b>Lighthouse 12</b> (mediana de 3 execuções em mobile) e contagens de código.</li>
+</ul>
+<p>A telemetria foi preenchida por um <b>observador único</b> (uma terceira sessão do Claude, separada das sessões de desenvolvimento) a partir destes registos, aplicando as mesmas definições às duas apps. O registo completo está em <code>telemetria/telemetria.md</code>.</p>
+<h3>3.5 Protocolo de teste</h3>
+<p>As duas apps foram testadas pelo observador no URL publicado, com a mesma checklist: os 7 critérios, em desktop (1280×800) e mobile (375×812), mais casos limite (respostas repetidas, timeout, sair a meio de uma pergunta, baralhar depois de marcar, restart). Quando havia defeitos, o piloto corrigia, publicava de novo e repetia-se o teste.</p>
+
+<h2>4. Resultados</h2>
+<figure>
+<img src="graficos-light.png" alt="Oito gráficos de barras a comparar Vibe e Spec em tempo, tempo até cumprir os critérios, prompts, retrabalho, defeitos, linhas de código e Lighthouse mobile.">
+<figcaption>Figura 1. Comparação das duas apps em oito métricas. Cada gráfico tem a sua própria escala. Fonte: <code>telemetria/telemetria.md</code>; versão interativa com tabela de dados em <code>relatorio/graficos.html</code>.</figcaption>
+</figure>
+<table>
+<tr><th>Métrica</th><th class="n">Vibe (Quiz)</th><th class="n">Spec (Flashcards)</th></tr>
+<tr><td>Tempo total líquido (bruto)</td><td class="n">72 min (76)</td><td class="n">99 min (110)</td></tr>
+<tr><td>Até cumprir os 7 critérios pela 1.ª vez</td><td class="n">4 min</td><td class="n">72 min<sup>a</sup></td></tr>
+<tr><td>Prompts (dos quais de desenvolvimento / aprovação)</td><td class="n">36 (15 / —)</td><td class="n">22 (— / 12)</td></tr>
+<tr><td>Episódios de retrabalho (dos quais só em documentos)</td><td class="n">6 (0)</td><td class="n">4 (1)</td></tr>
+<tr><td>Funcionalidades criadas e depois retiradas</td><td class="n">4</td><td class="n">0</td></tr>
+<tr><td>Defeitos detetados durante o desenvolvimento</td><td class="n">3</td><td class="n">4</td></tr>
+<tr><td>Critérios OK no 1.º teste / resultado final</td><td class="n">6/7 → 7/7</td><td class="n">6/7 → 7/7</td></tr>
+<tr><td>Testes automáticos</td><td class="n">0</td><td class="n">78</td></tr>
+<tr><td>Linhas da app (maior ficheiro JS)</td><td class="n">1994 (808)</td><td class="n">1273 (303)</td></tr>
+<tr><td>Linhas de testes / artefactos de spec</td><td class="n">— / —</td><td class="n">637 / 779</td></tr>
+<tr><td>Lighthouse mobile: Performance / Acessibilidade</td><td class="n">90 / 89</td><td class="n">100 / 100</td></tr>
+<tr><td>Esforço / frustração do piloto (1–5)</td><td class="n">1 / 2</td><td class="n">1 / 2</td></tr>
+</table>
+<p class="small"><sup>a</sup> A primeira versão das Flashcards tinha 6/7 critérios aos 29 min (faltava baralhar). Aos 38 min o piloto pediu um redesign completo, e os 7 critérios só passaram, já no novo design, aos 72 min.</p>
+<p>As duas apps <b>foram muito além dos critérios</b>. O Quiz ganhou 32 perguntas em 4 categorias, modos Daily Quiz e Blitz, um editor de quizzes, favoritos e um layout próprio para PC. As Flashcards ganharam homepage, histórico de sessões, menu de utilizador e revisão por grupo. Os tempos medem portanto "a app ao gosto do piloto", não "cumprir os critérios". No primeiro teste, as duas apps falharam o mesmo critério, o aspeto responsivo a 375px, pelo mesmo motivo: o selo "Powered by Netlify" do plano gratuito tapava o menu de baixo. Foi um problema do alojamento e não do método.</p>
+
+<h3>4.1 Linhas temporais</h3>
+<table>
+<tr><th style="width:12%">Hora</th><th style="width:44%">Vibe (Quiz)</th><th style="width:44%">Spec (Flashcards)</th></tr>
+<tr><td>15:49–16:02</td><td>App completa e testada pelo agente às 15:53; 15:58: estilo novo a partir de uma imagem de referência</td><td>15:59–16:02: constitution e spec (12 requisitos; 4 omissões do pedido decididas na spec)</td></tr>
+<tr><td>16:04–16:14</td><td>"Quero que fique igual a este" → cópia do design de referência; botões só decorativos; o agente propõe alternativas</td><td>16:09 plan · 16:13 tasks (17) · 16:18 testes automáticos acrescentados antes de haver código (22 tarefas)</td></tr>
+<tr><td>16:19–16:37</td><td>Saved, Daily Streak; Spin, Leaderboard, gemas e revisão de erradas criados e depois retirados</td><td>16:20–16:28: implementação v1 (6/7, 24 testes); 16:37: pedido de redesign e de funcionalidades novas</td></tr>
+<tr><td>16:39–17:06</td><td>Deploy preso ~10 min; 16:53 "é para PC e telemóvel?" → layout para PC; publicado às 17:06</td><td>16:46 design com referências; 16:51 spec → plan → tasks atualizados <i>antes</i> do código; 17:11 7/7 (30 testes)</td></tr>
+<tr><td>17:16–17:49</td><td>—</td><td>17:20 app completa (74 testes); 17:24 correção feita via spec → testes → código; 17:49 publicado</td></tr>
+</table>
+
+<h2>5. Análise por eixo</h2>
+<p class="small">Para cada eixo apresentamos uma evidência quantitativa, um episódio concreto (com a hora), a ligação à literatura e um veredito. <span class="v">Vibe</span> e <span class="s">Spec</span> identificam as condições.</p>
+
+<h3>5.1 Controlo e previsibilidade</h3>
+<p><b>Evidência.</b> No Vibe, 4 funcionalidades foram criadas e depois retiradas em 25 minutos (16:08–16:33). No Spec não houve nenhuma: as três direções de design rejeitadas às 16:46 eram propostas e não código. No Spec, 12 dos 22 prompts foram aprovações ("Sim, avança", "Sim, aprovado"). O controlo passou de dar instruções para validar em pontos de revisão, que é o modelo do AI-DLC (Amazon Web Services, 2025).</p>
+<p><b>Episódio.</b> No Vibe, o piloto pediu "copia o design que eu te mandei" (16:08), e o agente reproduziu também funcionalidades que a app não podia ter sem servidor. Só às 16:53 se percebeu que a app tinha sido desenhada apenas para telemóvel: a pergunta "é para PC e telemóvel?" nunca tinha sido decidida. No Spec, às 16:02, a spec fechou explicitamente quatro pontos que o pedido deixava em aberto (marcar avança para a carta seguinte, baralhar recomeça, tema das cartas, nada é guardado), e o piloto reviu-os antes de haver código.</p>
+<p><b>Leitura.</b> O piloto Vibe descreveu-o assim: "bastante controlo", mas "a previsibilidade foi pior", passou "muito tempo a reagir ao que ia aparecendo". O piloto Spec achou "mais fácil garantir que o agente cumpre" antes de haver código. Há porém um limite importante: a <i>constitution</i> do Spec dizia que funcionalidades não exigidas por nenhum critério "MUST NOT be added", e mesmo assim o redesign das 16:37 acrescentou homepage, histórico e menu. O agente respondeu que "a constituição pode ficar igual", e nenhum dos dois aplicou a regra. <b>O método escreveu a regra, mas não a fez cumprir.</b></p>
+<div class="verdict">Veredito: <span class="s">Spec</span> em previsibilidade, porque as decisões ficam explícitas e são revistas antes do código. Em controlo do âmbito, nenhum dos métodos ganhou: os dois pilotos foram muito além do pedido.</div>
+
+<h3>5.2 Retrabalho e recuos</h3>
+<p><b>Evidência.</b> <span class="v">Vibe</span>: 6 episódios, todos em código: 2 redesigns e 4 funcionalidades retiradas. <span class="s">Spec</span>: 4 episódios. Um deles (R1, 16:18, acrescentar testes) custou 2 minutos e tocou apenas em documentos. O maior (R2, redesign) foi feito pela ordem spec → plan → tasks → código.</p>
+<p><b>Episódio.</b> No Vibe, a revisão de perguntas erradas criada às 16:19 foi descartada às 16:33, depois de um mal-entendido sobre o que o separador "Saved" devia fazer (2 prompts gastos a esclarecer). No Spec, às 17:24, o piloto reparou que o histórico vinha com sessões fictícias. Estavam previstas na spec que ele próprio tinha aprovado. A correção seguiu a ordem spec → testes → código.</p>
+<p><b>Leitura.</b> O número de episódios não é muito diferente (6 contra 4). A diferença está no <i>custo</i> e no <i>sítio</i>: no Spec, uma parte do retrabalho aconteceu em texto, onde é barato. No Vibe aconteceu em código já escrito, com o risco de deixar restos. Isto é coerente com a observação de Böckeler (2025) de que o nível <i>spec-anchored</i> transfere a manutenção para a spec.</p>
+<div class="verdict">Veredito: <span class="s">Spec</span>, com menos retrabalho e mais barato. Mas os dois tiveram retrabalho causado pelo piloto ter mudado de ideias, e isso nenhum método evita.</div>
+
+<h3>5.3 Qualidade e defeitos</h3>
+<p><b>Evidência.</b> As duas apps terminaram com 7/7 no teste do observador. Durante o desenvolvimento houve 3 defeitos no Vibe (todos de layout) e 4 no Spec: 2 num protótipo, 1 num teste que "passava sem verificar nada" e 1 de alojamento. Todos os defeitos de código do Spec foram detetados pelo próprio agente. O Spec terminou com 78 testes automáticos; o Vibe com nenhum, porque a verificação foi o agente a testar a app no browser. O Lighthouse mobile deu Acessibilidade 89 ao Quiz (contraste insuficiente, botões sem nome acessível) e 100 às Flashcards.</p>
+<p><b>Episódio.</b> Às 17:18 o agente do Spec detetou que um dos seus próprios testes (F2) estava vazio e corrigiu-o. Os testes tornaram-se um objeto de verificação em si. No Vibe, o agente encontrou sozinho um corte no layout às 16:21, mas a falha de acessibilidade só apareceu na medição final.</p>
+<p><b>Leitura.</b> Nenhum dos métodos produziu bugs funcionais visíveis. A diferença está na <i>verificabilidade</i>: o Spec deixa uma rede de regressão (os testes) e uma ligação explícita entre requisito e teste. As Flashcards precisaram de uma ronda de teste a mais, mas por um erro de deploy humano (publicação da pasta errada) e não por um defeito de código.</p>
+<div class="verdict">Veredito: <span class="s">Spec</span>, por pouco em defeitos e com clareza em verificabilidade (testes) e acessibilidade.</div>
+
+<h3>5.4 Valor da especificação</h3>
+<p><b>Evidência.</b> Gerar os artefactos (constitution → tasks) custou cerca de <b>4 minutos de trabalho do agente</b>. O custo real foi o tempo de revisão humana entre fases (por exemplo, 7 minutos entre 16:02 e 16:09). Os artefactos somam 779 linhas, mais do que metade do código da app (1273).</p>
+<p><b>Episódio.</b> O piloto Vibe escreveu que sentiu falta de uma spec "na decisão das funcionalidades a incluir e na definição dos requisitos de teste". O piloto Spec achou-a "muito valiosa": "quanto menos liberdade o agente tinha para definir sozinho o que fazer, melhor foi o output". Mas a spec não substituiu o teste humano: as sessões fictícias (17:24) estavam na spec aprovada e só foram detetadas ao usar a app.</p>
+<p><b>Leitura.</b> O valor da spec não esteve em gerar código melhor à primeira. Esteve em <b>obrigar a decidir</b>: quatro omissões do pedido ficaram fechadas e visíveis às 16:02, enquanto no Vibe as mesmas decisões (PC ou telemóvel, o que é "Saved") apareceram tarde e custaram retrabalho. Os dois pilotos dizem que, numa próxima vez, especificariam também a interface desde o início, o que aponta o limite da spec funcional.</p>
+<div class="verdict">Veredito: ajudou mais do que atrasou. O custo de escrita é baixo com um agente; o custo real é o tempo de revisão humana, que é precisamente onde está o valor.</div>
+
+<h3>5.5 Legibilidade e manutenção do código</h3>
+<p><b>Evidência.</b> Para âmbitos finais parecidos, o Quiz tem 1994 linhas (o <code>app.js</code> sozinho tem 808) e as Flashcards têm 1273 (o <code>app.js</code> tem 303), ou seja, <b>36% menos código</b>. As duas apps têm a mesma estrutura de 4 ficheiros (HTML, CSS, JS e dados), escolhida pelo agente em ambos os casos. Os dois tratam o texto do utilizador de forma segura (<code>textContent</code>).</p>
+<p><b>Episódio.</b> O piloto Spec criticou a estrutura de "praticamente um ficheiro de cada tipo", que dificulta navegar no código à medida que o projeto cresce. É uma crítica que se aplica às duas apps. A correção do selo do Netlify nas Flashcards foi feita <i>fora</i> do Spec Kit, pela sessão Vibe, e a spec não a reflete. É um exemplo pequeno, mas real, de a spec ficar desatualizada (Böckeler, 2025).</p>
+<p><b>Notas de legibilidade.</b> <span class="fill">[Inserir as médias do Anexo B e uma frase de interpretação.]</span></p>
+<p><b>Leitura.</b> Mais código para o mesmo âmbito é consistente com a tendência para duplicação e menos refatoração em código gerado sem estrutura (GitClear, 2025). O Spec soma ainda os testes e a documentação, que são o que torna uma alteração futura mais segura.</p>
+<div class="verdict">Veredito: <span class="s">Spec</span> (provisório até às notas do Anexo B), por ter menos código e uma rede de testes. A estrutura de ficheiros é igualmente fraca nas duas.</div>
+
+<h3>5.6 Coordenação da equipa</h3>
+<p><b>Evidência.</b> Este é o eixo com evidência mais fraca, porque cada membro desenvolveu uma app sozinho (ver secção 6). Houve coordenação através do repositório comum: os dois pilotos fizeram push para o <code>main</code> ao mesmo tempo, e o agente Vibe teve de fazer rebase duas vezes sobre os commits do Spec, sem conflitos, porque as pastas eram diferentes.</p>
+<p><b>Episódio.</b> Quando o membro 1 corrigiu o selo do Netlify nas Flashcards, fê-lo sem consultar nem atualizar os artefactos do colega. É o cenário em que a spec deixa de ser a fonte de verdade.</p>
+<p><b>Leitura.</b> O piloto Vibe acha que "outra pessoa conseguiria continuar o trabalho" por o projeto ser pequeno. O piloto Spec acha que <code>spec.md</code>, <code>plan.md</code> e <code>tasks.md</code> dariam "o necessário para o projeto continuar", sobretudo a outra pessoa que trabalhe com um agente. O relatório DORA (2025) descreve a IA como amplificador das práticas da equipa: os artefactos do Spec são uma prática partilhável, enquanto o contexto do Vibe ficou apenas num transcript.</p>
+<div class="verdict">Veredito: potencial a favor do <span class="s">Spec</span> (artefactos partilháveis), mas a evidência é indireta.</div>
+
+<h3>5.7 Confiança no output da IA</h3>
+<p><b>Evidência.</b> O piloto Vibe "verificou apenas testando a app". O piloto Spec verificou cada iteração e tinha 78 testes. No entanto, as duas notas de esforço (1) e de frustração (2) foram iguais.</p>
+<p><b>Episódio.</b> Às 16:04, no Vibe, foi o próprio agente que travou o piloto, desaconselhando copiar uma app de terceiros e propondo um meio-termo. A confiança funcionou nos dois sentidos. No Spec, a confiança "reforçou-se ao longo do trabalho", mas o piloto reconhece que "algumas alterações só me ocorreram após eu testar a app".</p>
+<p><b>Leitura.</b> Becker et al. (2025) mostram que a perceção dos programadores sobre o efeito da IA pode estar errada no sentido oposto à realidade, e o DORA (2025) descreve um paradoxo de confiança. No Spec, a confiança assentava em artefactos verificáveis (testes, requisitos). No Vibe, assentava na experiência de usar a app.</p>
+<div class="verdict">Veredito: <span class="s">Spec</span>, porque dá uma base verificável à confiança. A confiança subjetiva foi igual nos dois.</div>
+
+<h3>5.8 Velocidade e tempo até estar pronto</h3>
+<p><b>Evidência.</b> O Vibe cumpriu os 7 critérios em <b>4 minutos</b>, um resultado na linha dos ganhos medidos por Peng et al. (2023) para tarefas pequenas e bem definidas. Terminou em 72 min líquidos, contra 99 do Spec (+27 min, ou +38%). O tempo extra do Spec inclui 78 testes e 779 linhas de artefactos.</p>
+<p><b>Episódio.</b> Depois dos 4 minutos, os restantes 68 minutos do Vibe foram gastos em design e em funcionalidades fora do pedido, incluindo as 4 que foram retiradas. O piloto avaliou o processo como "mais lento do que esperava para este nível de complexidade", apesar de ter dado esforço 1.</p>
+<p><b>Leitura.</b> A resposta depende do que se entende por "pronto". Se "pronto" for cumprir os critérios, o Vibe é muito mais rápido. Se for a app que o piloto queria, o Vibe continua mais rápido, mas por menos, e sem testes nem documentação. A diferença entre a perceção e o tempo medido do piloto Vibe vai no mesmo sentido do que foi observado por Becker et al. (2025).</p>
+<div class="verdict">Veredito: <span class="v">Vibe</span>, com clareza para cumprir critérios e por margem moderada para o produto final.</div>
+
+<h2>6. Ameaças à validade</h2>
+<h3>6.1 Ameaças pedidas pelo enunciado</h3>
+<ul>
+<li><b>Efeito de ordem e de aprendizagem.</b> Mitigado dentro da equipa, porque as apps foram feitas em paralelo. Ao nível da turma é controlado pelo contrabalanceamento entre grupos.</li>
+<li><b>Tarefas não idênticas.</b> O Quiz tem um timer e, por isso, mais estado para gerir. As Flashcards têm baralhar e marcar. Uma diferença de dificuldade pode explicar parte das diferenças em código e em tempo.</li>
+<li><b>Uma única tentativa (n=1).</b> Os resultados são um estudo de caso. Nenhuma diferença deve ser lida como um efeito geral do método.</li>
+<li><b>Familiaridade da equipa.</b> O Spec Kit era novo para a equipa, e o guia preparado usava uma opção que já não existia na v1.5.0. A curva de aprendizagem conta contra o Spec.</li>
+</ul>
+<h3>6.2 Ameaças específicas desta execução</h3>
+<ul>
+<li><b>Pilotos diferentes em cada método.</b> O estilo de cada pessoa (experiência, forma de escrever prompts, gosto visual) mistura-se com o efeito do método. É a maior ameaça deste desenho.</li>
+<li><b>Equipa dividida durante o desenvolvimento.</b> Desvia-se da regra "do not split the team" e enfraquece o eixo de coordenação.</li>
+<li><b>Âmbito muito além dos critérios nas duas apps.</b> Deixa de haver "esforço comparável" no sentido do enunciado. Os tempos medem a app ao gosto de cada piloto, e os dois âmbitos não são iguais.</li>
+<li><b>Imagens de referência de design nos dois lados.</b> O design foi conduzido por referências externas e não pelo método.</li>
+<li><b>Observador de IA da mesma família do agente.</b> As contagens (prompts, tempos) vêm dos registos, mas classificar retrabalho e defeitos é interpretação. As definições foram fixadas antes, e o mesmo observador aplicou-as às duas apps.</li>
+<li><b>Retros e notas com ajuda da IA.</b> As notas dos dois pilotos foram em parte reconstruídas por IA a partir dos transcripts. As retros foram escritas pelos pilotos, mas com perguntas e revisão de texto feitas pela IA. Nenhuma é totalmente independente.</li>
+<li><b>Desvios ao protocolo no Spec.</b> Um único commit da spec à implementação, em vez de um por fase. Um transcript perdido (o da sessão da constitution). Um prompt de plano diferente do previsto. Uma ativação automática da skill de brainstorming às 16:38, fora do fluxo do Spec Kit.</li>
+<li><b>Correções pós-desenvolvimento feitas pela sessão Vibe nas duas apps</b> (selo do Netlify). Nas Flashcards a correção ficou fora da spec.</li>
+<li><b>Apps pequenas.</b> O tamanho favorece o Vibe, e o benefício esperado do Spec (manutenção, trabalho em equipa) mal chega a aparecer em menos de duas horas.</li>
+</ul>
+<p>A lista completa de desvios, com a hora de cada um, está no Anexo C.</p>
+
+<h2>7. Conclusão</h2>
+<p><b>O método ainda importa? Para a nossa equipa, sim, mas não pelas razões que esperávamos.</b></p>
+<ol>
+<li><b>O método não tornou o desenvolvimento mais rápido.</b> O Vibe cumpriu os critérios em 4 minutos e acabou 27 minutos antes. Para um protótipo descartável, que é o uso que Karpathy (2025) tinha em mente, é difícil justificar o custo de especificar.</li>
+<li><b>O método não travou a vontade de acrescentar funcionalidades.</b> Os dois pilotos foram muito além do pedido. No Spec, a <i>constitution</i> proibia-o por escrito, e nem o humano nem o agente fizeram cumprir essa regra. Escrever uma regra não chega; alguém tem de a aplicar.</li>
+<li><b>O método mudou onde as decisões são tomadas.</b> No Spec, as ambiguidades do pedido foram fechadas por escrito e revistas antes do código. No Vibe, as mesmas decisões (PC ou telemóvel, o que é "Saved") apareceram tarde, no código, e custaram 4 funcionalidades retiradas.</li>
+<li><b>O método mudou onde o retrabalho custa e o que fica no fim.</b> O Spec terminou com menos 36% de código, 78 testes, acessibilidade a 100 e artefactos que outra pessoa ou outro agente podem retomar. O Vibe terminou com uma app que funciona, mas cujo único registo das decisões é um transcript.</li>
+</ol>
+<p>Na linguagem de Brooks (1987), os agentes de IA reduziram drasticamente a dificuldade <i>acidental</i> (escrever o código), e por isso a velocidade deixou de ser o argumento do método. A dificuldade <i>essencial</i>, decidir o que construir, continuou lá, e foi aí que o Spec-Driven fez diferença. Se a IA amplifica as práticas da equipa (DORA, 2025), o método é a prática que ela amplifica.</p>
+<p><b>Recomendação da equipa:</b> usar Vibe Coding para explorar e prototipar o que é para deitar fora. Usar Spec-Driven quando o resultado tem de ser mantido, partilhado ou verificado. Em ambos os casos, decidir o âmbito <i>antes</i> de abrir o agente, incluindo a interface (o ponto que os dois pilotos disseram que fariam diferente). Com n=1 e pilotos diferentes, esta conclusão é uma hipótese fundamentada para a nossa equipa, não uma medição geral.</p>
+
+<h2>Referências</h2>
+<div class="refs">
+<p>Amazon Web Services. (2025). <i>AI-Driven Development Life Cycle: Reimagining software engineering</i>. AWS DevOps &amp; Developer Productivity Blog. https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/</p>
+<p>Becker, J., Rush, N., Barnes, E., &amp; Rein, D. (2025). <i>Measuring the impact of early-2025 AI on experienced open-source developer productivity</i> (arXiv:2507.09089). METR. https://arxiv.org/abs/2507.09089</p>
+<p>Böckeler, B. (2025). <i>Understanding spec-driven development: Kiro, spec-kit, and Tessl</i>. martinfowler.com. https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html</p>
+<p>Brooks, F. P. (1987). No silver bullet: Essence and accidents of software engineering. <i>Computer, 20</i>(4), 10–19. https://doi.org/10.1109/MC.1987.1663532</p>
+<p>DORA. (2025). <i>2025 State of AI-assisted Software Development report</i>. Google Cloud. https://research.google/pubs/dora-2025-state-of-ai-assisted-software-development-report/</p>
+<p>GitClear. (2025). <i>AI Copilot code quality: 2025 research</i>. https://www.gitclear.com/ai_assistant_code_quality_2025_research</p>
+<p>GitHub. (2025a, 2 de setembro). <i>Spec-driven development with AI: Get started with a new open source toolkit</i>. The GitHub Blog. https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/</p>
+<p>GitHub. (2025b). <i>Spec Kit</i> (v1.5.0) [Software]. https://github.com/github/spec-kit</p>
+<p>Google. (2025). <i>Lighthouse</i> (v12) [Software]. https://developer.chrome.com/docs/lighthouse</p>
+<p>Karpathy, A. [@karpathy]. (2025, 2 de fevereiro). <i>There's a new kind of coding I call "vibe coding"</i> [Publicação]. X. https://x.com/karpathy/status/1886192184808149383</p>
+<p>MarkTechPost. (2026, 8 de maio). <i>9 best AI tools for spec-driven development in 2026</i>. https://www.marktechpost.com/2026/05/08/9-best-ai-tools-for-spec-driven-development-in-2026-kiro-bmad-gsd-and-more-compare/</p>
+<p>Peng, S., Kalliamvakou, E., Cihon, P., &amp; Demirer, M. (2023). <i>The impact of AI on developer productivity: Evidence from GitHub Copilot</i> (arXiv:2302.06590). https://doi.org/10.48550/arXiv.2302.06590</p>
+<p>Sarkar, A., &amp; Drosos, I. (2025). Vibe coding: Programming through conversation with artificial intelligence. In <i>Proceedings of the 36th Annual Conference of the Psychology of Programming Interest Group (PPIG 2025)</i>. https://arxiv.org/abs/2506.23253</p>
+<p>The BCMS. (2026). <i>Spec-driven development (SDD): The definitive 2026 guide</i>. https://www.thebcms.com/blog/spec-driven-development/</p>
+<p>Thoughtworks. (2025). <i>Spec-driven development</i> [Technology Radar]. https://www.thoughtworks.com/radar/techniques/spec-driven-development</p>
+</div>
+
+<h2 class="page-break">Anexo A. Avaliação entre pares</h2>
+<p>Escala: 1 = discordo totalmente … 4 = concordo totalmente. Cada membro avalia o colega.</p>
+<table>
+<tr><th>Afirmação</th><th class="n">Membro 1 avalia Membro 2</th><th class="n">Membro 2 avalia Membro 1</th></tr>
+<tr><td>Comparece às reuniões do grupo com regularidade e a horas</td><td class="n">[ ]</td><td class="n">[ ]</td></tr>
+<tr><td>Contribui de forma significativa para as discussões do grupo</td><td class="n">[ ]</td><td class="n">[ ]</td></tr>
+<tr><td>Cumpre as tarefas do grupo dentro do prazo</td><td class="n">[ ]</td><td class="n">[ ]</td></tr>
+<tr><td>Prepara o trabalho com qualidade</td><td class="n">[ ]</td><td class="n">[ ]</td></tr>
+<tr><td>Demonstra uma atitude cooperativa e de apoio</td><td class="n">[ ]</td><td class="n">[ ]</td></tr>
+<tr><td>Contribui significativamente para o sucesso do projeto</td><td class="n">[ ]</td><td class="n">[ ]</td></tr>
+<tr><th>Média</th><th class="n">[ ]</th><th class="n">[ ]</th></tr>
+</table>
+<p><b>Distribuição da nota da equipa</b> (a nota da equipa é a média das notas dos membros): Membro 1 <span class="fill">[ ]</span> · Membro 2 <span class="fill">[ ]</span></p>
+<p><b>Divisão do trabalho.</b> Membro 1: preparação do repositório e do protocolo, piloto do Quiz (Vibe), relatório. Membro 2: piloto das Flashcards (Spec-Driven), <span class="fill">[completar: outras tarefas]</span>.</p>
+
+<h2>Anexo B. Notas de legibilidade</h2>
+<p>Cada membro leu sozinho <code>quiz/app.js</code> e <code>flashcards/public/app.js</code> e deu uma nota de 1 a 5 (protocolo em <code>evidencias/legibilidade.md</code>). Viés a declarar: cada membro conhece melhor o código da app que conduziu.</p>
+<table>
+<tr><th>Critério</th><th class="n">M1 · Quiz</th><th class="n">M1 · Flashcards</th><th class="n">M2 · Quiz</th><th class="n">M2 · Flashcards</th></tr>
+<tr><td>Perceber o que o código faz</td><td class="n">[ ]</td><td class="n">[ ]</td><td class="n">[ ]</td><td class="n">[ ]</td></tr>
+<tr><td>Encontrar onde fazer uma alteração</td><td class="n">[ ]</td><td class="n">[ ]</td><td class="n">[ ]</td><td class="n">[ ]</td></tr>
+<tr><td>Nomes claros</td><td class="n">[ ]</td><td class="n">[ ]</td><td class="n">[ ]</td><td class="n">[ ]</td></tr>
+<tr><th>Nota global</th><th class="n">[ ]</th><th class="n">[ ]</th><th class="n">[ ]</th><th class="n">[ ]</th></tr>
+</table>
+
+<h2>Anexo C. Desvios ao protocolo</h2>
+<ol class="small">
+<li>A sessão Vibe foi aberta na raiz do repositório e não dentro de <code>quiz/</code>.</li>
+<li>As notas do Vibe foram reconstruídas pela IA a partir do transcript e do histórico de commits. O piloto confirmou o fim e as pausas.</li>
+<li>As retros foram escritas pelos pilotos com perguntas e revisão de texto feitas pela IA, sem alteração das opiniões.</li>
+<li>O primeiro deploy do Quiz ficou preso (16:39) e foi repetido; os ~10 min de espera contam para o tempo do Vibe.</li>
+<li>A correção do selo do Netlify foi feita depois do fim, nas duas apps, pela sessão Vibe (commits <code>fd18f57</code> e <code>bf92ac7</code>). Nas Flashcards ficou fora do Spec Kit.</li>
+<li>Spec: o agente da sessão da constitution leu o guia da experiência. As fases seguintes foram feitas numa sessão limpa.</li>
+<li>Spec: um único commit da spec à implementação; o transcript da sessão da constitution perdeu-se.</li>
+<li>Spec: o texto previsto para o <code>/speckit.plan</code> não foi usado (o plano escolheu a mesma stack).</li>
+<li>Plugins <code>superpowers</code> e <code>i-have-adhd</code> ativos nas duas sessões. Houve uma única ativação, automática: <code>superpowers:brainstorming</code> no Spec, às 16:38.</li>
+<li>Pausa do Spec (~11 min, 17:33–17:44) confirmada pelo piloto depois da sessão.</li>
+<li>O deploy final das Flashcards foi feito num site novo (<code>flashcards-equipa9</code>). A primeira tentativa publicou a pasta errada (404); a correção foi feita na 3.ª ronda de teste.</li>
+</ol>
+
+<h2>Anexo D. Evidências no repositório</h2>
+<table>
+<tr><th>Evidência</th><th>Localização</th></tr>
+<tr><td>Telemetria completa (logs de prompts, defeitos, rondas de teste)</td><td><code>telemetria/telemetria.md</code></td></tr>
+<tr><td>Transcript da sessão Spec (com timestamps)</td><td><code>evidencias/transcript-spec.jsonl</code>, <code>.md</code></td></tr>
+<tr><td>Notas e retros dos pilotos</td><td><code>evidencias/notas-*.md</code>, <code>evidencias/retro-*.md</code></td></tr>
+<tr><td>Artefactos do Spec Kit</td><td><code>flashcards/.specify/memory/constitution.md</code>, <code>flashcards/specs/001-study-flashcards/</code></td></tr>
+<tr><td>Testes automáticos</td><td><code>flashcards/tests/flashcards.spec.js</code></td></tr>
+<tr><td>Relatórios Lighthouse</td><td><code>evidencias/lighthouse/</code></td></tr>
+<tr><td>Gráficos</td><td><code>relatorio/graficos.html</code>, <code>graficos-light.png</code></td></tr>
+<tr><td>Plano e pedidos iniciais</td><td><code>docs/plano.md</code>, <code>docs/pedidos-iniciais.md</code></td></tr>
+</table>
+
+</body>
+</html>

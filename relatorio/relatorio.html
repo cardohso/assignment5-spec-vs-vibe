@@ -48,6 +48,8 @@ code { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: #
 .fill { display: inline-block; min-width: 22mm; border-bottom: 1px dotted #999; }
 .refs p { hyphens: manual; }
 .nw { white-space: nowrap; }
+table.flow { break-inside: auto; }
+table.flow tr { break-inside: avoid; }
 </style>
 </head>
 <body>
@@ -136,7 +138,7 @@ code { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: #
 <tr><td>Tempo total sem pausas (com pausas)</td><td class="n">72 min (76)</td><td class="n">99 min (110)</td></tr>
 <tr><td>Até cumprir os 7 critérios pela 1.ª vez</td><td class="n">4 min</td><td class="n">72 min<sup>a</sup></td></tr>
 <tr><td>Prompts (de desenvolvimento / só a aprovar)</td><td class="n">36 (15 / —)</td><td class="n">22 (— / 12)</td></tr>
-<tr><td>Vezes que houve retrabalho (só em documentos)</td><td class="n">6 (0)</td><td class="n">4 (1)</td></tr>
+<tr><td>Vezes que houve retrabalho<sup>b</sup></td><td class="n">6 (0)</td><td class="n">4 (1)</td></tr>
 <tr><td>Funcionalidades feitas e depois retiradas</td><td class="n">4</td><td class="n">0</td></tr>
 <tr><td>Defeitos encontrados durante o desenvolvimento</td><td class="n">3</td><td class="n">4</td></tr>
 <tr><td>Critérios OK no 1.º teste → no fim</td><td class="n">6/7 → 7/7</td><td class="n">6/7 → 7/7</td></tr>
@@ -147,11 +149,12 @@ code { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: #
 <tr><td>Esforço / frustração de quem fez a app (1–5)</td><td class="n">1 / 2</td><td class="n">1 / 2</td></tr>
 </table>
 <p class="small"><sup>a</sup> A primeira versão das Flashcards já cumpria 6 dos 7 critérios aos 29 min (faltava baralhar). Aos 38 min o responsável pelas Flashcards pediu um design novo, e os 7 critérios só passaram aos 72 min, já com esse design.</p>
+<p class="small"><sup>b</sup> Entre parênteses, quantas dessas vezes o retrabalho ficou só em documentos, sem tocar em código: nenhuma no Vibe e uma no Spec (acrescentar testes ao plano, antes de haver código).</p>
 <p>As duas apps <b>foram muito além do que era pedido</b>. O Quiz ganhou 32 perguntas em 4 categorias, modos Daily Quiz e Blitz, um editor de quizzes, favoritos e um layout próprio para PC. As Flashcards ganharam página inicial, histórico de sessões, menu de utilizador e revisão por grupo. Por isso, os tempos medem quanto demorou a chegar à app que cada um queria, e não só a cumprir os critérios.</p>
 <p>No primeiro teste, as duas apps falharam o mesmo critério pelo mesmo motivo: em telemóvel, o selo "Powered by Netlify" do plano gratuito tapava o menu de baixo. O problema era do alojamento, não do método.</p>
 
 <h3>4.1 O que aconteceu, hora a hora</h3>
-<table>
+<table class="flow">
 <tr><th style="width:12%">Hora</th><th style="width:44%">Vibe (Quiz)</th><th style="width:44%">Spec (Flashcards)</th></tr>
 <tr><td>15:49–16:02</td><td>15:53 app completa e testada pelo agente; 15:58 estilo novo a partir de uma imagem de referência</td><td>15:59–16:02 constitution e spec (12 requisitos; 4 pontos que o pedido não definia ficam decididos)</td></tr>
 <tr><td>16:04–16:14</td><td>"Quero que fique igual a este": o design é copiado e os botões ficam só decorativos; o agente propõe alternativas</td><td>16:09 plano · 16:13 tarefas (17) · 16:18 testes automáticos acrescentados antes de haver código (22 tarefas)</td></tr>
@@ -215,7 +218,7 @@ code { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: #
 <h2>6. Ameaças à validade</h2>
 <p>Um estudo com duas apps pequenas não prova regras gerais, mas pode dar pistas fiáveis se as suas limitações forem claras. Para cada ameaça, indicamos o que fizemos para a reduzir.</p>
 <h3>6.1 As que o enunciado pede</h3>
-<table>
+<table class="flow">
 <tr><th style="width:24%">Ameaça</th><th style="width:38%">O risco</th><th style="width:38%">O que fizemos</th></tr>
 <tr><td>Ordem e aprendizagem</td><td>O segundo método beneficiar do que se aprendeu no primeiro.</td><td>Fizemos as duas apps ao mesmo tempo, por isso nenhum método veio depois do outro. Na turma, os grupos trocam os métodos.</td></tr>
 <tr><td>Tarefas diferentes</td><td>O Quiz tem timer; as Flashcards têm baralhar e marcar.</td><td>As duas apps têm a mesma estrutura e o mesmo número de critérios, e testámo-las com a mesma lista.</td></tr>
@@ -223,7 +226,7 @@ code { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: #
 <tr><td>Experiência com a ferramenta</td><td>O Spec Kit era novo para nós.</td><td>Preparámos um guia antes de começar. Mesmo com esta desvantagem, o Spec terminou em menos de 2 horas.</td></tr>
 </table>
 <h3>6.2 As deste trabalho</h3>
-<table>
+<table class="flow">
 <tr><th style="width:24%">Ameaça</th><th style="width:38%">O risco</th><th style="width:38%">O que fizemos</th></tr>
 <tr><td>Uma pessoa diferente em cada método</td><td>A forma de trabalhar de cada um mistura-se com o efeito do método.</td><td>Usámos o mesmo agente, o mesmo pedido inicial e as mesmas regras de medição, e apoiámos as conclusões em números e não só em opiniões.</td></tr>
 <tr><td>Cada app feita por uma só pessoa</td><td>O enunciado pede para não dividir a equipa; há menos evidência sobre coordenação.</td><td>Trabalhámos no mesmo repositório e revimos juntos os resultados, os testes e este relatório.</td></tr>
@@ -238,13 +241,15 @@ code { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: #
 
 <h2>7. Conclusão</h2>
 <p><b>O método ainda importa? Sim. Com agentes de IA, o método já não serve para escrever código mais depressa. Serve para decidir melhor o que construir.</b></p>
+<p>Brooks (1987) ajuda a perceber porquê. Separava a parte <b>acidental</b> do software (escrever o código) da parte <b>essencial</b> (decidir o que construir). Vimos as duas nos nossos números. No Vibe, a parte acidental ficou resolvida em 4 minutos, o tempo que demorou a cumprir os 7 critérios; os 68 minutos seguintes foram passados sobretudo a decidir, já em cima do código, o que a app devia ter. No Spec, muitas dessas decisões ficaram em 779 linhas de documentos, escritas e revistas pelo caminho. Os agentes de IA tornaram a primeira parte muito mais fácil; a segunda continua a ser o trabalho principal, e é aí que o método ajuda.</p>
 <ol>
 <li><b>Para protótipos, o Vibe Coding é imbatível.</b> Cumpriu os 7 critérios em 4 minutos e acabou 27 minutos antes. Para explorar uma ideia ou fazer algo descartável, que é o uso que Karpathy (2025) tinha em mente, é a escolha certa.</li>
 <li><b>O Spec-Driven tornou as decisões visíveis.</b> O que o pedido não definia ficou decidido por escrito e revisto antes do código. No Vibe, as mesmas decisões apareceram mais tarde, já no código.</li>
 <li><b>O Spec-Driven deixou um produto mais sólido.</b> Menos 36% de código, 78 testes automáticos, acessibilidade a 100 e documentos que permitem a outra pessoa ou a outro agente continuar o trabalho.</li>
 <li><b>Os dois métodos precisam de disciplina humana.</b> Nos dois casos acrescentámos funcionalidades além do pedido. Um método ajuda a decidir, mas a decisão de parar continua a ser nossa.</li>
 </ol>
-<p>Brooks (1987) separava a parte acidental do software (escrever o código) da parte essencial (decidir o que construir). Os agentes de IA tornaram a primeira muito mais fácil; o Spec-Driven ajuda na segunda. Como a IA amplifica as práticas da equipa (DORA, 2025), escolher um bom método passa a valer ainda mais.</p>
+
+<p>Se a IA amplifica as práticas da equipa (DORA, 2025), escolher um bom método passa a valer ainda mais.</p>
 <p><b>O que recomendamos:</b></p>
 <ul>
 <li><b>Vibe Coding</b> para explorar ideias e fazer protótipos rápidos.</li>

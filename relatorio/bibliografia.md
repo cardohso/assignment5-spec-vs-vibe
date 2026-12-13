@@ -48,7 +48,10 @@
 13. **GitClear. (2025).** *AI Copilot code quality: 2025 data suggests 4x growth in code clones*. https://www.gitclear.com/ai_assistant_code_quality_2025_research **[verificar o título exato]**
     → Com o uso de IA, há mais código duplicado e mais código reescrito pouco depois de escrito, e menos refatoração. É um estudo de uma empresa do setor, por isso deve ser citado com cautela. Serve para o eixo "legibilidade e manutenção" (Quiz com 1994 linhas e Flashcards com 1273).
 
+14. **Ullrich, J., Koch, M., & Vogelsang, A. (2025).** From requirements to code: Understanding developer practices in LLM-assisted software engineering. In *2025 IEEE 33rd International Requirements Engineering Conference (RE)* (pp. 257–266). IEEE. https://doi.org/10.1109/RE63999.2025.00032 (versão aberta: https://arxiv.org/abs/2507.07548)
+    → Entrevistas a 18 profissionais de 14 empresas: os requisitos são muitas vezes demasiado abstratos para dar diretamente à IA e têm de ser divididos em tarefas e completados com decisões de design. Mostra que a ideia de Brooks continua atual. É um estudo de entrevistas e não compara Vibe com Spec. Serve para a conclusão.
+
 ## Ferramentas de medição usadas
 
-14. **Google. (2025).** *Lighthouse* (v12) [Software]. https://developer.chrome.com/docs/lighthouse
+15. **Google. (2025).** *Lighthouse* (v12) [Software]. https://developer.chrome.com/docs/lighthouse
     → A fonte das métricas de performance e acessibilidade. Serve para o Método e os Resultados.

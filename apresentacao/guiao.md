@@ -10,7 +10,7 @@ Segue a divisão do `docs/plano.md`. Os tempos são **acumulados**: usem o cron�
 | 6–8 | Três ideias principais | João | 2:00 | 8:00 |
 | 9 | Ameaças à validade | Vasco | 1:00 | 9:00 |
 | 10–11 | Conclusão | Os dois | 1:00 | 10:00 |
-| 12–13 | Referências, perguntas | — | só passar | — |
+| 12 | Referências (fica no ecrã durante as perguntas) | — | só passar | — |
 
 ---
 
